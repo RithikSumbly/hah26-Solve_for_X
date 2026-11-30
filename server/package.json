@@ -1,0 +1,39 @@
+{
+  "name": "mithridate-server",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Mithridate service: ingest, immune responses, rings, audit ledger, certificates.",
+  "bin": {
+    "mithridate-sensor": "./bin/mithridate-sensor.mjs"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/main.ts serve",
+    "seed": "node --disable-warning=ExperimentalWarning src/main.ts seed",
+    "keys": "node --disable-warning=ExperimentalWarning src/main.ts keys",
+    "platform": "node --disable-warning=ExperimentalWarning src/main.ts platform",
+    "sensor": "node --disable-warning=ExperimentalWarning src/sensor.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "openapi": "node --disable-warning=ExperimentalWarning src/main.ts openapi",
+    "ledger-kinds": "node --disable-warning=ExperimentalWarning src/main.ts ledger-kinds",
+    "generate": "npm run openapi && npm run ledger-kinds",
+    "bench:retrohunt": "node --disable-warning=ExperimentalWarning bench/retrohunt-bench.ts",
+    "crash-proof": "node --disable-warning=ExperimentalWarning test/crash/crash-proof.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@fastify/swagger": "^9.9.5",
+    "@simplewebauthn/server": "14.0.3",
+    "fastify": "^5.12.8",
+    "mithridate-transparency": "file:../transparency"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}

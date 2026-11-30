@@ -1,0 +1,23 @@
+{
+  "name": "mithridate-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mithridate MCP server: lets an MCP client drive the detection-engineering loop while people keep the approval.",
+  "bin": { "mithridate-mcp": "./bin/mithridate-mcp.mjs" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}

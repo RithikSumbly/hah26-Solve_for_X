@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+data/raw/
+.env
+.env.*
+*.log
+.DS_Store
+server/var/
+*.key
+
+# Operator console: demo keys written by deploy/demo (mode 0600)
+console/.env.local
+
+# Contaminated lab background (attack, harness and forwarder noise mixed); never shipped or used as benign. Rebuild with data/build.py.
+data/corpus/unknown.background.jsonl

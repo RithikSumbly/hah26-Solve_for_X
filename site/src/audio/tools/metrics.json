@@ -1,0 +1,121 @@
+{
+ "nan": false,
+ "peak_db": -7.069208785301516,
+ "true_peak_db": -7.063681410250858,
+ "dc": 3.276749435481038e-07,
+ "lufs_whole": -23.9541065346124,
+ "lufs_active": -23.391195088727283,
+ "lufs_idle_tail": -28.413096071874886,
+ "lufs_idle_bed60": -36.78458108893062,
+ "lufs_active_bed60": -20.212246006876963,
+ "lufs_bed_only_walk_active": -23.73815342789217,
+ "hf_ratio_db": -85.86802289592875,
+ "median_freq": 166.88232421875,
+ "hf_ratio_idle_db": -139.29799075953423,
+ "click_ratio": 7.931332049035851,
+ "comp_max_gr_db": 0.31246852626173177,
+ "pad_prominence_db": 15.20641043420391,
+ "drift_cents_per_s": -0.009590459260669761,
+ "drift_span_cents": 7.756707507271208,
+ "centroid_slope_cents_per_s": 0.10989590658851478,
+ "centroid_range": [
+  274.8203588841779,
+  292.72679923717624
+ ],
+ "loops": [
+  [
+   "bed_water_a",
+   0.3476548667132541,
+   0.525777753523638
+  ],
+  [
+   "bed_water_b",
+   0.1448873202463159,
+   0.9725749058277051
+  ],
+  [
+   "bed_room",
+   1.5195183414619675,
+   -0.2871374861472491
+  ],
+  [
+   "swirl",
+   0.39511109393948757,
+   -0.018265013383902632
+  ]
+ ],
+ "grid_error_ms_max": 0.33333333333492493,
+ "event_only_peak_db": -7.21794019435023,
+ "event_peaks": {
+  "swell": [
+   -10.8,
+   3
+  ],
+  "inj": [
+   -33.2,
+   1
+  ],
+  "born": [
+   -20.9,
+   7
+  ],
+  "destroyed": [
+   -19.8,
+   4
+  ],
+  "tick": [
+   -27.1,
+   24
+  ],
+  "winner-bell": [
+   -27.2,
+   1
+  ],
+  "certificate": [
+   -20.7,
+   1
+  ],
+  "gate-shadow": [
+   -26.9,
+   1
+  ],
+  "ring-human": [
+   -20.0,
+   1
+  ],
+  "thock": [
+   -7.1,
+   1
+  ],
+  "bell1": [
+   -9.5,
+   1
+  ],
+  "bell2": [
+   -10.8,
+   1
+  ],
+  "rollback": [
+   -28.2,
+   1
+  ],
+  "hover": [
+   -34.9,
+   7
+  ]
+ },
+ "spot_repeats": 0,
+ "spot_trace_idle": [
+  "spot-farDrop",
+  "spot-bubble",
+  "spot-farDrop",
+  "spot-pressure",
+  "spot-bubble"
+ ],
+ "spot_gaps": [
+  9.2,
+  15.7,
+  9.2,
+  15.1
+ ]
+}

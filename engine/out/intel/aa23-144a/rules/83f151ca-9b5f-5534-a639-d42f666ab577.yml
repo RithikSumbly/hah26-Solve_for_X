@@ -1,0 +1,23 @@
+title: 'Foreign reg.exe behaviour from incident 46523765'
+id: 83f151ca-9b5f-5534-a639-d42f666ab577
+status: experimental
+description: 'Bred by Mithridate from 1 seed event of incident 465237650acf. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'
+author: 'Mithridate engine 0.4.2 (response seed 1)'
+tags:
+  - attack.t1003
+  - attack.t1016
+  - attack.t1069.001
+  - attack.t1069.002
+  - attack.t1082
+  - attack.t1555
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|re|i: 'r["^]{0,8}e["^]{0,8}a["^]{0,8}l["^]{0,8}v["^]{0,8}n["^]{0,8}c'
+    OriginalFileName: 'reg.exe'
+  condition: selection
+falsepositives:
+  - 'None in benign training events (negative selection). Holdout results are in the certificate.'
+level: medium

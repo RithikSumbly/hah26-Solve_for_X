@@ -1,0 +1,20 @@
+title: 'Foreign cmd.exe behaviour from incident 20833b6a'
+id: 52daeb3b-c364-5e1f-99a5-c2e1c5fb096e
+status: experimental
+description: 'Bred by Mithridate from 1 seed event of incident 20833b6a9f90. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'
+author: 'Mithridate engine 0.4.2 (response seed 1)'
+tags:
+  - attack.t1059.003
+  - attack.t1082
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains|all:
+        - 'caption'
+        - 'filesystem'
+  condition: selection
+falsepositives:
+  - 'None in benign training events (negative selection). Holdout results are in the certificate.'
+level: medium

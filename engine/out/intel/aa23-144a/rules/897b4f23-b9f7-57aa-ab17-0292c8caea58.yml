@@ -1,0 +1,25 @@
+title: 'Foreign WMIC.exe behaviour from incident 0879d65d'
+id: 897b4f23-b9f7-57aa-ab17-0292c8caea58
+status: experimental
+description: 'Bred by Mithridate from 1 seed event of incident 0879d65d4c00. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'
+author: 'Mithridate engine 0.4.2 (response seed 1)'
+tags:
+  - attack.t1016
+  - attack.t1047
+  - attack.t1059.003
+  - attack.t1069.001
+  - attack.t1069.002
+  - attack.t1082
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains: 'baseboard'
+  selection_alt1:
+    - OriginalFileName: 'wmic.exe'
+    - CommandLine|contains: 'wmic'
+  condition: selection and selection_alt1
+falsepositives:
+  - 'None in benign training events (negative selection). Holdout results are in the certificate.'
+level: medium

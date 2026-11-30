@@ -1,0 +1,27 @@
+{
+ "ok": true,
+ "mismatches": [],
+ "fields": [
+  "Image",
+  "OriginalFileName",
+  "Product",
+  "Company",
+  "Description",
+  "FileVersion",
+  "CommandLine",
+  "CurrentDirectory",
+  "User",
+  "IntegrityLevel",
+  "Hashes",
+  "LogonId",
+  "ParentImage",
+  "ParentCommandLine",
+  "ParentUser",
+  "ProcessId",
+  "ParentProcessId",
+  "ProcessGuid",
+  "ParentProcessGuid",
+  "Computer",
+  "UtcTime"
+ ]
+}

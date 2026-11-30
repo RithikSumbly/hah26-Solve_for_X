@@ -1,0 +1,30 @@
+{
+  "name": "mithridate-transparency",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RFC 6962 Merkle transparency log, C2SP signed checkpoints and witness cosignatures, in-toto/DSSE/SLSA rule attestations, and a browser-safe verifier.",
+  "type": "module",
+  "license": "SEE LICENSE IN ../LICENSE",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./verify": "./src/verify.ts"
+  },
+  "engines": { "node": ">=23.6" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "vectors": "cd go && go run . vectors > ../vectors/go-vectors.json",
+    "demo": "node scripts/demo.ts",
+    "verify": "node src/cli.ts verify"
+  },
+  "dependencies": {
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

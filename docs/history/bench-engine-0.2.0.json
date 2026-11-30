@@ -1,0 +1,7236 @@
+{
+ "summary": {
+  "seed": 1,
+  "engine": "mithridate-engine 0.2.0",
+  "generatedAt": "2026-11-29T20:44:07.560Z",
+  "corpus": [
+   {
+    "name": "data/corpus/benign.train.jsonl",
+    "sha256": "d30d00434c01102cb04774922c30a8cac84865f95f8936dc43317c8ed5a42e65",
+    "events": 6141
+   },
+   {
+    "name": "data/corpus/benign.holdout.jsonl",
+    "sha256": "d5251fb5c56c74f993e509f2c09de87e343e83a2e2e19527ac816edaf5983069",
+    "events": 6313
+   },
+   {
+    "name": "data/rules/sigmahq (sorted path+sha256 digest)",
+    "sha256": "30889df8d4b6f49cbaa185cd88561ade6dea555f4bbb04ccf4d72970297c2b57",
+    "events": 1193
+   },
+   {
+    "name": "data/corpus/attacks/T1003.001__lsass-dump.jsonl",
+    "sha256": "85ab03ee8095bd3a87450086aba5f160680b5cd1d905c9f5cabb3fc8e38bd3de",
+    "events": 17
+   },
+   {
+    "name": "data/corpus/attacks/T1003.001__otrf-comsvcs-minidump.jsonl",
+    "sha256": "f35533e5baaaf4839379704e725b6cef1e332d5428e10f20f66a5ac85de8954a",
+    "events": 1
+   },
+   {
+    "name": "data/corpus/attacks/T1036.003__renamed-system-binary.jsonl",
+    "sha256": "5df99ec8400056904b44298e304844661ae45c3495aa9ba4a40968b68fa3c201",
+    "events": 7
+   },
+   {
+    "name": "data/corpus/attacks/T1047__otrf-wmic-xsl.jsonl",
+    "sha256": "a0d13ad2a505218266db37d5890afa66556e5009bd5abc903527a8c80a8e3cc5",
+    "events": 1
+   },
+   {
+    "name": "data/corpus/attacks/T1047__wmic-atomics.jsonl",
+    "sha256": "bcdc0bbae6f3d41d18185e2b28eefdd684d15be1c8832ea9293d2df47d9f0c31",
+    "events": 16
+   },
+   {
+    "name": "data/corpus/attacks/T1053.005__otrf-empire-schtasks.jsonl",
+    "sha256": "59ffa09987772db991bba2eb7a9cc8102830b8e9f1be744e148ce78cfd4b8e8c",
+    "events": 1
+   },
+   {
+    "name": "data/corpus/attacks/T1053.005__schtasks-create.jsonl",
+    "sha256": "c47f208b09f958436210dfadc57e8bba088ab11b4c8097d6165cefc57e531091",
+    "events": 14
+   },
+   {
+    "name": "data/corpus/attacks/T1059.001__download-cradle.jsonl",
+    "sha256": "5406cd9febeda0d2c546d1a1f22d2348313413d1a89902252b7ee9a877f77b69",
+    "events": 30
+   },
+   {
+    "name": "data/corpus/attacks/T1059.001__encoded-hidden-powershell.jsonl",
+    "sha256": "ae8efefd219a16c887f4645a7f3f6beabeeda0cd9a05917adf041d373253113d",
+    "events": 60
+   },
+   {
+    "name": "data/corpus/attacks/T1059.001__encoded-powershell.jsonl",
+    "sha256": "90dfa3c81dda11282144ce08e350ea79f649286cddbbd1508a6dc7283ee369ca",
+    "events": 1
+   },
+   {
+    "name": "data/corpus/attacks/T1059.001__obfuscated-powershell.jsonl",
+    "sha256": "4034fac4712af8835e9781707f1c924bd6ec6f46f708d6cf5943ca05056b6309",
+    "events": 23
+   },
+   {
+    "name": "data/corpus/attacks/T1070.001__wevtutil-clear.jsonl",
+    "sha256": "c4aa1fd5b01c5f8c31b397bcb58414237dcd02fa842fc31e422b919c10d76ef4",
+    "events": 3
+   },
+   {
+    "name": "data/corpus/attacks/T1105__certutil-urlcache.jsonl",
+    "sha256": "14e057411564b2adb370383927daaea8b34d5ab99f1b977beff723c82dcbab42",
+    "events": 15
+   },
+   {
+    "name": "data/corpus/attacks/T1140__certutil-decode.jsonl",
+    "sha256": "ffe5b684440140908a95cd60da6665ca59b050d2d87ac8015f0a1c0f8626cbc0",
+    "events": 6
+   },
+   {
+    "name": "data/corpus/attacks/T1197__bitsadmin.jsonl",
+    "sha256": "339e012a3211b51728106c426937308ce0b11f3216c25c272229087acf51f654",
+    "events": 9
+   },
+   {
+    "name": "data/corpus/attacks/T1197__otrf-bitsadmin-download.jsonl",
+    "sha256": "1107e34ad228e473b6b6a1da18a088fbf6149e2386c8a008a7cf14b2ab929b76",
+    "events": 1
+   },
+   {
+    "name": "data/corpus/attacks/T1218.003__otrf-cmstp-uac.jsonl",
+    "sha256": "09ec4f4e0155357e509d19a7ad25fd868969bc31dd777945d80756e4435532dc",
+    "events": 1
+   },
+   {
+    "name": "data/corpus/attacks/T1218.005__mshta.jsonl",
+    "sha256": "39d6cbacd5ace2a426405bef3d7f6581b33bee687363909a5e4c221be4c3d3ef",
+    "events": 39
+   },
+   {
+    "name": "data/corpus/attacks/T1218.005__otrf-mshta-javascript-sct.jsonl",
+    "sha256": "47795dc78f63ce01484e65019f3bcc062139b9d6959c31ea2baf630efaeeeabd",
+    "events": 1
+   },
+   {
+    "name": "data/corpus/attacks/T1218.005__otrf-mshta-vbscript-hta.jsonl",
+    "sha256": "940e362afa97c247a86a5dff8fbdf3ca2c2bfa49f5d61a50632ef9ca370fc83d",
+    "events": 1
+   },
+   {
+    "name": "data/corpus/attacks/T1218.010__otrf-regsvr32-sct.jsonl",
+    "sha256": "29d3971d0722fdac48a3855aba3d7cbee2f208442313e8349ba8bfc84c12008b",
+    "events": 1
+   },
+   {
+    "name": "data/corpus/attacks/T1218.010__regsvr32-scrobj.jsonl",
+    "sha256": "6f91d37f25c02e16490eeb0edeb03133c3b5a818f1a237d0c1657f7b45698970",
+    "events": 26
+   },
+   {
+    "name": "data/corpus/attacks/T1218.011__rundll32-mshtml-and-dll.jsonl",
+    "sha256": "c90477d32025655f068d09a238649846575267f08c46a15ca0b31a224a2ce8eb",
+    "events": 33
+   },
+   {
+    "name": "data/corpus/attacks/T1490__shadow-copy-delete.jsonl",
+    "sha256": "e6ace854e8e2735d097f1030ef9d5748e5aa37073b1317e31cf5a1bcd75590ec",
+    "events": 12
+   },
+   {
+    "name": "data/corpus/attacks/T1548.002__otrf-fodhelper.jsonl",
+    "sha256": "d60d1876c42773b81fe31db9238c4ecd462203a54caf67daae514e3d1d9873da",
+    "events": 2
+   },
+   {
+    "name": "data/corpus/attacks/T1548.002__uac-bypass-fodhelper-eventvwr.jsonl",
+    "sha256": "91fdaa59d961e8cc8e34ced477822fe4a0b97034109870aa86dc7f834b62eaa4",
+    "events": 20
+   },
+   {
+    "name": "data/corpus/attacks/T1562.001__defender-disable-atomics.jsonl",
+    "sha256": "1e59e27e926fefc3aa5b40ddd94b8827b3d95e607258ed94a8b55059fbc119e2",
+    "events": 21
+   },
+   {
+    "name": "data/corpus/attacks/T1562.001__defender-tamper.jsonl",
+    "sha256": "b2cf8e3d697c8e4e187ee7ed2b4c37bda99e0f51c8be17ead5e7c5d0eb3138db",
+    "events": 4
+   }
+  ],
+  "files": 28,
+  "attackEvents": 366,
+  "innateFlagged": 124,
+  "sigmahqOriginalsCaught": {
+   "any": 287,
+   "mediumPlus": 275
+  },
+  "verdicts": {
+   "known": 15,
+   "shadow": 10,
+   "reject": 3
+  },
+  "freshVariants": {
+   "ours": {
+    "tested": 1179,
+    "caught": 1115,
+    "recall": 0.9457167090754877
+   },
+   "sigmahqAny": {
+    "tested": 1179,
+    "caught": 799,
+    "recall": 0.6776929601357082
+   },
+   "sigmahqMediumPlus": {
+    "tested": 1179,
+    "caught": 790,
+    "recall": 0.6700593723494487
+   }
+  },
+  "heldOutFamily": {
+   "ours": {
+    "tested": 221,
+    "caught": 157,
+    "recall": 0.7104072398190046
+   },
+   "sigmahqAny": {
+    "tested": 221,
+    "caught": 151,
+    "recall": 0.6832579185520362
+   }
+  },
+  "perFileComparison": {
+   "knownRows": {
+    "oursBetter": 1,
+    "ties": 12,
+    "sigmahqBetter": 2
+   },
+   "gapRows": {
+    "oursBetter": 13,
+    "ties": 0,
+    "sigmahqBetter": 0
+   }
+  },
+  "freshVariantsKnownRows": {
+   "ours": {
+    "tested": 647,
+    "caught": 623,
+    "recall": 0.9629057187017002
+   },
+   "sigmahqAny": {
+    "tested": 647,
+    "caught": 645,
+    "recall": 0.9969088098918083
+   },
+   "sigmahqMediumPlus": {
+    "tested": 647,
+    "caught": 636,
+    "recall": 0.9829984544049459
+   }
+  },
+  "holdout": {
+   "events": 6313,
+   "oursTotalHits": 1,
+   "oursRulesWithHits": 1,
+   "sigmahqAnyRuleUniqueEventsHit": 236,
+   "sigmahqMediumPlusUniqueEventsHit": 30
+  },
+  "variants": {
+   "run": 1,
+   "shadow": 1,
+   "comparison": {
+    "oursBetter": 1,
+    "ties": 0,
+    "sigmahqBetter": 0
+   }
+  },
+  "secondSample": {
+   "rows": 21,
+   "events": 558,
+   "caught": 50,
+   "sameProgramEvents": 301,
+   "sameProgramCaught": 39
+  },
+  "timing": {
+   "contextMs": 921,
+   "totalMs": 27094,
+   "medianResponseMs": 265,
+   "innateEvalMs": 6668,
+   "exposureCurveMs": 7613
+  },
+  "innate": {
+   "split": {
+    "salt": "mithridate-split:",
+    "A": [
+     "T1218.003",
+     "T1197",
+     "T1490",
+     "T1036.003",
+     "T1047",
+     "T1140",
+     "T1548.002",
+     "T1105"
+    ],
+    "B": [
+     "T1218.010",
+     "T1003.001",
+     "T1053.005",
+     "T1070.001",
+     "T1059.001",
+     "T1218.005",
+     "T1562.001",
+     "T1218.011"
+    ],
+    "eventsA": 90,
+    "eventsB": 276
+   },
+   "selection": [
+    {
+     "label": "v2 (engine 0.1.0)",
+     "options": {
+      "model": "v2"
+     },
+     "halfA": [
+      {
+       "alpha": 0.001,
+       "caught": 0,
+       "total": 90
+      },
+      {
+       "alpha": 0.0025,
+       "caught": 3,
+       "total": 90
+      },
+      {
+       "alpha": 0.005,
+       "caught": 8,
+       "total": 90
+      },
+      {
+       "alpha": 0.01,
+       "caught": 16,
+       "total": 90
+      },
+      {
+       "alpha": 0.02,
+       "caught": 30,
+       "total": 90
+      },
+      {
+       "alpha": 0.05,
+       "caught": 47,
+       "total": 90
+      }
+     ]
+    },
+    {
+     "label": "v3, conditional pair, fisher",
+     "options": {
+      "model": "v3",
+      "pair": "conditional",
+      "combine": "fisher"
+     },
+     "halfA": [
+      {
+       "alpha": 0.001,
+       "caught": 1,
+       "total": 90
+      },
+      {
+       "alpha": 0.0025,
+       "caught": 2,
+       "total": 90
+      },
+      {
+       "alpha": 0.005,
+       "caught": 14,
+       "total": 90
+      },
+      {
+       "alpha": 0.01,
+       "caught": 24,
+       "total": 90
+      },
+      {
+       "alpha": 0.02,
+       "caught": 36,
+       "total": 90
+      },
+      {
+       "alpha": 0.05,
+       "caught": 57,
+       "total": 90
+      }
+     ]
+    },
+    {
+     "label": "v3, conditional pair, cauchy",
+     "options": {
+      "model": "v3",
+      "pair": "conditional",
+      "combine": "cauchy"
+     },
+     "halfA": [
+      {
+       "alpha": 0.001,
+       "caught": 5,
+       "total": 90
+      },
+      {
+       "alpha": 0.0025,
+       "caught": 7,
+       "total": 90
+      },
+      {
+       "alpha": 0.005,
+       "caught": 9,
+       "total": 90
+      },
+      {
+       "alpha": 0.01,
+       "caught": 11,
+       "total": 90
+      },
+      {
+       "alpha": 0.02,
+       "caught": 16,
+       "total": 90
+      },
+      {
+       "alpha": 0.05,
+       "caught": 45,
+       "total": 90
+      }
+     ]
+    },
+    {
+     "label": "v3, conditional pair, tippett",
+     "options": {
+      "model": "v3",
+      "pair": "conditional",
+      "combine": "tippett"
+     },
+     "halfA": [
+      {
+       "alpha": 0.001,
+       "caught": 5,
+       "total": 90
+      },
+      {
+       "alpha": 0.0025,
+       "caught": 7,
+       "total": 90
+      },
+      {
+       "alpha": 0.005,
+       "caught": 9,
+       "total": 90
+      },
+      {
+       "alpha": 0.01,
+       "caught": 10,
+       "total": 90
+      },
+      {
+       "alpha": 0.02,
+       "caught": 12,
+       "total": 90
+      },
+      {
+       "alpha": 0.05,
+       "caught": 45,
+       "total": 90
+      }
+     ]
+    },
+    {
+     "label": "v3, conditional pair, surprisal",
+     "options": {
+      "model": "v3",
+      "pair": "conditional",
+      "combine": "surprisal"
+     },
+     "halfA": [
+      {
+       "alpha": 0.001,
+       "caught": 1,
+       "total": 90
+      },
+      {
+       "alpha": 0.0025,
+       "caught": 1,
+       "total": 90
+      },
+      {
+       "alpha": 0.005,
+       "caught": 1,
+       "total": 90
+      },
+      {
+       "alpha": 0.01,
+       "caught": 22,
+       "total": 90
+      },
+      {
+       "alpha": 0.02,
+       "caught": 37,
+       "total": 90
+      },
+      {
+       "alpha": 0.05,
+       "caught": 69,
+       "total": 90
+      }
+     ]
+    },
+    {
+     "label": "v3, pmi pair, fisher (chosen)",
+     "options": {
+      "model": "v3",
+      "pair": "pmi",
+      "combine": "fisher"
+     },
+     "halfA": [
+      {
+       "alpha": 0.001,
+       "caught": 3,
+       "total": 90
+      },
+      {
+       "alpha": 0.0025,
+       "caught": 4,
+       "total": 90
+      },
+      {
+       "alpha": 0.005,
+       "caught": 14,
+       "total": 90
+      },
+      {
+       "alpha": 0.01,
+       "caught": 26,
+       "total": 90
+      },
+      {
+       "alpha": 0.02,
+       "caught": 35,
+       "total": 90
+      },
+      {
+       "alpha": 0.05,
+       "caught": 68,
+       "total": 90
+      }
+     ]
+    },
+    {
+     "label": "v3, pmi pair, cauchy",
+     "options": {
+      "model": "v3",
+      "pair": "pmi",
+      "combine": "cauchy"
+     },
+     "halfA": [
+      {
+       "alpha": 0.001,
+       "caught": 5,
+       "total": 90
+      },
+      {
+       "alpha": 0.0025,
+       "caught": 7,
+       "total": 90
+      },
+      {
+       "alpha": 0.005,
+       "caught": 9,
+       "total": 90
+      },
+      {
+       "alpha": 0.01,
+       "caught": 12,
+       "total": 90
+      },
+      {
+       "alpha": 0.02,
+       "caught": 15,
+       "total": 90
+      },
+      {
+       "alpha": 0.05,
+       "caught": 50,
+       "total": 90
+      }
+     ]
+    },
+    {
+     "label": "v3, pmi pair, tippett",
+     "options": {
+      "model": "v3",
+      "pair": "pmi",
+      "combine": "tippett"
+     },
+     "halfA": [
+      {
+       "alpha": 0.001,
+       "caught": 5,
+       "total": 90
+      },
+      {
+       "alpha": 0.0025,
+       "caught": 7,
+       "total": 90
+      },
+      {
+       "alpha": 0.005,
+       "caught": 9,
+       "total": 90
+      },
+      {
+       "alpha": 0.01,
+       "caught": 10,
+       "total": 90
+      },
+      {
+       "alpha": 0.02,
+       "caught": 12,
+       "total": 90
+      },
+      {
+       "alpha": 0.05,
+       "caught": 45,
+       "total": 90
+      }
+     ]
+    },
+    {
+     "label": "v3, pmi pair, surprisal",
+     "options": {
+      "model": "v3",
+      "pair": "pmi",
+      "combine": "surprisal"
+     },
+     "halfA": [
+      {
+       "alpha": 0.001,
+       "caught": 1,
+       "total": 90
+      },
+      {
+       "alpha": 0.0025,
+       "caught": 1,
+       "total": 90
+      },
+      {
+       "alpha": 0.005,
+       "caught": 3,
+       "total": 90
+      },
+      {
+       "alpha": 0.01,
+       "caught": 25,
+       "total": 90
+      },
+      {
+       "alpha": 0.02,
+       "caught": 44,
+       "total": 90
+      },
+      {
+       "alpha": 0.05,
+       "caught": 69,
+       "total": 90
+      }
+     ]
+    }
+   ],
+   "curves": [
+    {
+     "label": "v2 (engine 0.1.0)",
+     "options": {
+      "seed": 1,
+      "model": "v2"
+     },
+     "fitMs": 231,
+     "scoreUsPerEvent": 62,
+     "points": [
+      {
+       "alpha": 0.001,
+       "threshold": 26.015691225297672,
+       "oofRate": 0.0011398794984530207,
+       "all": {
+        "caught": 0,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 0,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 0,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 0,
+        "total": 79
+       },
+       "macroTechnique": 0,
+       "holdout": {
+        "caught": 16,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.0025,
+       "threshold": 23.850286953263307,
+       "oofRate": 0.0026054388536069046,
+       "all": {
+        "caught": 3,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 3,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 0,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 0,
+        "total": 79
+       },
+       "macroTechnique": 0.019345238095238096,
+       "holdout": {
+        "caught": 37,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.005,
+       "threshold": 22.469736134572337,
+       "oofRate": 0.0050480377788633774,
+       "all": {
+        "caught": 18,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 8,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 10,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 1,
+        "total": 79
+       },
+       "macroTechnique": 0.04720857899117168,
+       "holdout": {
+        "caught": 61,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.01,
+       "threshold": 20.522619615607006,
+       "oofRate": 0.010096075557726755,
+       "all": {
+        "caught": 48,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 16,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 32,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 4,
+        "total": 79
+       },
+       "macroTechnique": 0.15842227908201442,
+       "holdout": {
+        "caught": 151,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.02,
+       "threshold": 18.297526444038052,
+       "oofRate": 0.020029311187103077,
+       "all": {
+        "caught": 81,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 30,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 51,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 6,
+        "total": 79
+       },
+       "macroTechnique": 0.28232106043426175,
+       "holdout": {
+        "caught": 236,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.05,
+       "threshold": 14.641439311421413,
+       "oofRate": 0.04999185800358248,
+       "all": {
+        "caught": 208,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 47,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 161,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 23,
+        "total": 79
+       },
+       "macroTechnique": 0.5068399071548848,
+       "holdout": {
+        "caught": 506,
+        "total": 6313
+       }
+      }
+     ]
+    },
+    {
+     "label": "v3 (default)",
+     "options": {
+      "seed": 1,
+      "model": "v3"
+     },
+     "fitMs": 308,
+     "scoreUsPerEvent": 84,
+     "points": [
+      {
+       "alpha": 0.001,
+       "threshold": 35.405008334100884,
+       "oofRate": 0.0011398794984530207,
+       "all": {
+        "caught": 32,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 3,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 29,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 0,
+        "total": 79
+       },
+       "macroTechnique": 0.08315976177818284,
+       "holdout": {
+        "caught": 4,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.0025,
+       "threshold": 34.00595195231902,
+       "oofRate": 0.0026054388536069046,
+       "all": {
+        "caught": 43,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 4,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 39,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 1,
+        "total": 79
+       },
+       "macroTechnique": 0.11293533553642666,
+       "holdout": {
+        "caught": 12,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.005,
+       "threshold": 32.52885223374983,
+       "oofRate": 0.0050480377788633774,
+       "all": {
+        "caught": 68,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 14,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 54,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 1,
+        "total": 79
+       },
+       "macroTechnique": 0.17273171293776518,
+       "holdout": {
+        "caught": 54,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.01,
+       "threshold": 30.060547525462503,
+       "oofRate": 0.010096075557726755,
+       "all": {
+        "caught": 124,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 26,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 98,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 2,
+        "total": 79
+       },
+       "macroTechnique": 0.2680419340490699,
+       "holdout": {
+        "caught": 113,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.02,
+       "threshold": 26.690745308527625,
+       "oofRate": 0.020029311187103077,
+       "all": {
+        "caught": 198,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 35,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 163,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 15,
+        "total": 79
+       },
+       "macroTechnique": 0.4552987118817652,
+       "holdout": {
+        "caught": 176,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.05,
+       "threshold": 20.96406394402303,
+       "oofRate": 0.04999185800358248,
+       "all": {
+        "caught": 290,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 68,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 222,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 49,
+        "total": 79
+       },
+       "macroTechnique": 0.7616146237348947,
+       "holdout": {
+        "caught": 578,
+        "total": 6313
+       }
+      }
+     ]
+    },
+    {
+     "label": "v3 without context (account and integrity)",
+     "options": {
+      "seed": 1,
+      "model": "v3",
+      "components": [
+       "image",
+       "pair",
+       "tokens",
+       "shape",
+       "location",
+       "indicators"
+      ]
+     },
+     "fitMs": 317,
+     "scoreUsPerEvent": 82,
+     "points": [
+      {
+       "alpha": 0.001,
+       "threshold": 32.833320204688704,
+       "oofRate": 0.0011398794984530207,
+       "all": {
+        "caught": 30,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 1,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 29,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 0,
+        "total": 79
+       },
+       "macroTechnique": 0.0449322485506696,
+       "holdout": {
+        "caught": 4,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.0025,
+       "threshold": 30.794982813018628,
+       "oofRate": 0.0026054388536069046,
+       "all": {
+        "caught": 43,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 1,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 42,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 0,
+        "total": 79
+       },
+       "macroTechnique": 0.061062852839168624,
+       "holdout": {
+        "caught": 8,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.005,
+       "threshold": 28.04377930730244,
+       "oofRate": 0.0050480377788633774,
+       "all": {
+        "caught": 109,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 21,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 88,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 2,
+        "total": 79
+       },
+       "macroTechnique": 0.21357085029393041,
+       "holdout": {
+        "caught": 89,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.01,
+       "threshold": 25.904578383704294,
+       "oofRate": 0.010096075557726755,
+       "all": {
+        "caught": 155,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 29,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 126,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 7,
+        "total": 79
+       },
+       "macroTechnique": 0.28666519675128,
+       "holdout": {
+        "caught": 118,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.02,
+       "threshold": 23.09875733257795,
+       "oofRate": 0.020029311187103077,
+       "all": {
+        "caught": 204,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 37,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 167,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 15,
+        "total": 79
+       },
+       "macroTechnique": 0.4678593733593073,
+       "holdout": {
+        "caught": 209,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.05,
+       "threshold": 18.602893541909282,
+       "oofRate": 0.04999185800358248,
+       "all": {
+        "caught": 289,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 66,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 223,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 50,
+        "total": 79
+       },
+       "macroTechnique": 0.7616331917681689,
+       "holdout": {
+        "caught": 594,
+        "total": 6313
+       }
+      }
+     ]
+    },
+    {
+     "label": "v3 without indicators",
+     "options": {
+      "seed": 1,
+      "model": "v3",
+      "components": [
+       "image",
+       "pair",
+       "tokens",
+       "shape",
+       "location",
+       "context"
+      ]
+     },
+     "fitMs": 310,
+     "scoreUsPerEvent": 80,
+     "points": [
+      {
+       "alpha": 0.001,
+       "threshold": 33.23082346145032,
+       "oofRate": 0.0011398794984530207,
+       "all": {
+        "caught": 19,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 4,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 15,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 1,
+        "total": 79
+       },
+       "macroTechnique": 0.09341630591630591,
+       "holdout": {
+        "caught": 4,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.0025,
+       "threshold": 32.09534386393096,
+       "oofRate": 0.0026054388536069046,
+       "all": {
+        "caught": 21,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 4,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 17,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 1,
+        "total": 79
+       },
+       "macroTechnique": 0.10008297258297258,
+       "holdout": {
+        "caught": 15,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.005,
+       "threshold": 30.354021356498325,
+       "oofRate": 0.0050480377788633774,
+       "all": {
+        "caught": 25,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 5,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 20,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 1,
+        "total": 79
+       },
+       "macroTechnique": 0.11125944317120787,
+       "holdout": {
+        "caught": 65,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.01,
+       "threshold": 27.761377276934947,
+       "oofRate": 0.010096075557726755,
+       "all": {
+        "caught": 37,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 10,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 27,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 1,
+        "total": 79
+       },
+       "macroTechnique": 0.1505261147521209,
+       "holdout": {
+        "caught": 106,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.02,
+       "threshold": 24.595358525627603,
+       "oofRate": 0.020029311187103077,
+       "all": {
+        "caught": 94,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 26,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 68,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 10,
+        "total": 79
+       },
+       "macroTechnique": 0.3522717771805497,
+       "holdout": {
+        "caught": 171,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.05,
+       "threshold": 18.00672602383979,
+       "oofRate": 0.04999185800358248,
+       "all": {
+        "caught": 266,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 71,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 195,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 57,
+        "total": 79
+       },
+       "macroTechnique": 0.7899283652109201,
+       "holdout": {
+        "caught": 678,
+        "total": 6313
+       }
+      }
+     ]
+    },
+    {
+     "label": "v3 without location",
+     "options": {
+      "seed": 1,
+      "model": "v3",
+      "components": [
+       "image",
+       "pair",
+       "tokens",
+       "shape",
+       "indicators",
+       "context"
+      ]
+     },
+     "fitMs": 343,
+     "scoreUsPerEvent": 81,
+     "points": [
+      {
+       "alpha": 0.001,
+       "threshold": 28.675261790807337,
+       "oofRate": 0.0011398794984530207,
+       "all": {
+        "caught": 89,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 5,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 84,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 2,
+        "total": 79
+       },
+       "macroTechnique": 0.12481379909492876,
+       "holdout": {
+        "caught": 12,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.0025,
+       "threshold": 28.054896620321472,
+       "oofRate": 0.0026054388536069046,
+       "all": {
+        "caught": 100,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 10,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 90,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 2,
+        "total": 79
+       },
+       "macroTechnique": 0.15101993944580594,
+       "holdout": {
+        "caught": 14,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.005,
+       "threshold": 26.577853263776465,
+       "oofRate": 0.0050480377788633774,
+       "all": {
+        "caught": 135,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 17,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 118,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 6,
+        "total": 79
+       },
+       "macroTechnique": 0.22382477350064,
+       "holdout": {
+        "caught": 23,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.01,
+       "threshold": 24.22779681403679,
+       "oofRate": 0.010096075557726755,
+       "all": {
+        "caught": 172,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 28,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 144,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 10,
+        "total": 79
+       },
+       "macroTechnique": 0.30479743877232174,
+       "holdout": {
+        "caught": 104,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.02,
+       "threshold": 22.09583685186466,
+       "oofRate": 0.020029311187103077,
+       "all": {
+        "caught": 207,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 38,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 169,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 17,
+        "total": 79
+       },
+       "macroTechnique": 0.46763757054604105,
+       "holdout": {
+        "caught": 247,
+        "total": 6313
+       }
+      },
+      {
+       "alpha": 0.05,
+       "threshold": 18.194956554722808,
+       "oofRate": 0.049829018075232046,
+       "all": {
+        "caught": 294,
+        "total": 366
+       },
+       "halfA": {
+        "caught": 68,
+        "total": 90
+       },
+       "halfB": {
+        "caught": 226,
+        "total": 276
+       },
+       "sigmahqMissed": {
+        "caught": 54,
+        "total": 79
+       },
+       "macroTechnique": 0.7740683274385984,
+       "holdout": {
+        "caught": 587,
+        "total": 6313
+       }
+      }
+     ]
+    }
+   ],
+   "chosen": "v3 (default)",
+   "examples": [
+    {
+     "file": "T1053.005__otrf-empire-schtasks.jsonl",
+     "eventId": "d611214d5f26f3ba",
+     "novel": true,
+     "score": 41.27,
+     "threshold": 30.06,
+     "reasons": [
+      "The command line carries encoded content; schtasks.exe never did in 43 benign runs, and 88 of 6,141 benign events do. (<0.1% of benign events are as unusual.)",
+      "Rarest arguments for schtasks.exe (a signed Windows binary that can run other code or move files (LOLBAS)): \"-noni\" (never in benign training); \"convert\" (never in benign training); \"debug\" (never in benign training). (<0.1% of benign events are as unusual.)",
+      "powershell.exe never started schtasks.exe; it started 5 other programs 22 times. (1.7% of benign events are as unusual.)",
+      "schtasks.exe ran at High integrity as an interactive user; 5 of its 43 benign runs did. (3.7% of benign events are as unusual.)",
+      "Foreign: 41.3 bits against a threshold of 30.1 bits, which 1% of benign training events exceed out of fold (<0.1% are at least this foreign)."
+     ]
+    },
+    {
+     "file": "T1003.001__lsass-dump.jsonl",
+     "eventId": "8dcf09eb74f542fd",
+     "novel": false,
+     "score": 17.95,
+     "threshold": 30.06,
+     "reasons": [
+      "Rarest arguments for powershell.exe (a command shell): names a dmp file (never in benign training); \"cmd\" (never in benign training); \"exist\" (never in benign training). (0.9% of benign events are as unusual.)",
+      "Within self: 18.0 bits against a threshold of 30.1 bits."
+     ]
+    }
+   ]
+  },
+  "secondaryResponse": {
+   "steps": 8,
+   "bothMatured": 5,
+   "secondaryOnly": 3,
+   "naiveOnly": 0,
+   "neither": 0,
+   "generations": {
+    "secondaryFewer": 0,
+    "tie": 5,
+    "naiveFewer": 0
+   },
+   "candidates": {
+    "secondaryFewer": 2,
+    "tie": 1,
+    "naiveFewer": 2
+   },
+   "selectionMs": {
+    "secondaryMedian": 12,
+    "naiveMedian": 11
+   },
+   "totalMs": {
+    "secondaryMedian": 136,
+    "naiveMedian": 91
+   },
+   "fromMemory": 7,
+   "qualityPass": {
+    "secondary": 6,
+    "naive": 5
+   }
+  },
+  "exposureCurves": [
+   {
+    "technique": "T1003.001",
+    "files": [
+     "T1003.001__lsass-dump.jsonl",
+     "T1003.001__otrf-comsvcs-minidump.jsonl"
+    ],
+    "steps": [
+     {
+      "exposure": 1,
+      "file": "T1003.001__lsass-dump.jsonl",
+      "kind": "primary",
+      "run": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": null,
+       "ms": 403,
+       "selectionMs": 0,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 84,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 6,
+       "newSeeds": 6
+      },
+      "naive": null,
+      "memoryUpdated": true,
+      "ruleId": "8e7106fb-8569-5ca8-8f29-b629d34cf1cb",
+      "yaml": "title: 'Foreign notprocdump.exe behaviour from incident 60443016'\nid: 8e7106fb-8569-5ca8-8f29-b629d34cf1cb\nstatus: experimental\ndescription: 'Bred by Mithridate from 6 seed events of incident 60443016e7eb. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1003.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - '-accepteula'\n        - '.dmp'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": null,
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1003.001__lsass-dump.jsonl",
+        "caught": 8,
+        "total": 17,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1003.001__otrf-comsvcs-minidump.jsonl",
+        "caught": 0,
+        "total": 1,
+        "detected": false,
+        "exposed": false
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 8,
+       "total": 18
+      },
+      "filesDetected": 1
+     },
+     {
+      "exposure": 2,
+      "file": "T1003.001__otrf-comsvcs-minidump.jsonl",
+      "kind": "secondary",
+      "run": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": true,
+       "ms": 93,
+       "selectionMs": 9,
+       "generations": 1,
+       "firstCompleteGeneration": 0,
+       "born": 2,
+       "bornAtComplete": 2,
+       "holdoutHits": 0,
+       "seeds": 7,
+       "newSeeds": 1
+      },
+      "naive": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": false,
+       "ms": 81,
+       "selectionMs": 3,
+       "generations": 1,
+       "firstCompleteGeneration": 0,
+       "born": 1,
+       "bornAtComplete": 1,
+       "holdoutHits": 0,
+       "seeds": 7,
+       "newSeeds": 1
+      },
+      "memoryUpdated": true,
+      "ruleId": "d3458115-3f31-587f-9830-a3b6b26f61ee",
+      "yaml": "title: 'Matured notprocdump.exe antibody from memory 8e7106fb, incident e9a977fb'\nid: d3458115-3f31-587f-9830-a3b6b26f61ee\nstatus: experimental\ndescription: 'Matured by Mithridate from memory antibody 8e7106fb-8569-5ca8-8f29-b629d34cf1cb to bind 1 new seed event of incident e9a977fbf9a3 while keeping its 6 earlier seed events. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants of every seed.'\nauthor: 'Mithridate engine 0.2.0 (secondary response, seed 1)'\ntags:\n  - attack.t1003.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: '.dmp'\n  selection_alt1:\n    - CommandLine|contains: '-accepteula'\n    - CommandLine|contains: '.dmp'\n  condition: selection and selection_alt1\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": null,
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1003.001__lsass-dump.jsonl",
+        "caught": 17,
+        "total": 17,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1003.001__otrf-comsvcs-minidump.jsonl",
+        "caught": 1,
+        "total": 1,
+        "detected": true,
+        "exposed": true
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 18,
+       "total": 18
+      },
+      "filesDetected": 2
+     }
+    ],
+    "exposuresToDetectAll": 2,
+    "outOfSample": {
+     "files": 1,
+     "detected": 0
+    }
+   },
+   {
+    "technique": "T1047",
+    "files": [
+     "T1047__otrf-wmic-xsl.jsonl",
+     "T1047__wmic-atomics.jsonl"
+    ],
+    "steps": [
+     {
+      "exposure": 1,
+      "file": "T1047__otrf-wmic-xsl.jsonl",
+      "kind": "primary",
+      "run": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": false,
+       "fromMemory": null,
+       "ms": 333,
+       "selectionMs": 0,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 118,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 1,
+       "newSeeds": 1
+      },
+      "naive": null,
+      "memoryUpdated": false,
+      "ruleId": null,
+      "yaml": null,
+      "rejectedYaml": "title: 'Foreign WMIC.exe behaviour from incident 236f238b'\nid: 1b611ebb-5541-555e-853a-c75e8a2d921d\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 236f238bcbf0. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1047\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - '.xsl'\n        - '/FORMAT'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1047__otrf-wmic-xsl.jsonl",
+        "caught": 0,
+        "total": 1,
+        "detected": false,
+        "exposed": true
+       },
+       {
+        "file": "T1047__wmic-atomics.jsonl",
+        "caught": 0,
+        "total": 16,
+        "detected": false,
+        "exposed": false
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 0,
+       "total": 17
+      },
+      "filesDetected": 0
+     },
+     {
+      "exposure": 2,
+      "file": "T1047__wmic-atomics.jsonl",
+      "kind": "primary",
+      "run": {
+       "verdict": "shadow",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": null,
+       "ms": 213,
+       "selectionMs": 0,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 53,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 2,
+       "newSeeds": 2
+      },
+      "naive": null,
+      "memoryUpdated": true,
+      "ruleId": "f72b6594-1c52-5008-aeb7-cd0dd8597cc2",
+      "yaml": "title: 'Foreign cmd.exe behaviour from incident b11cf797'\nid: f72b6594-1c52-5008-aeb7-cd0dd8597cc2\nstatus: experimental\ndescription: 'Bred by Mithridate from 2 seed events of incident b11cf7973ce9. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1047\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - 'caption'\n        - 'wmic'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": null,
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1047__otrf-wmic-xsl.jsonl",
+        "caught": 0,
+        "total": 1,
+        "detected": false,
+        "exposed": true
+       },
+       {
+        "file": "T1047__wmic-atomics.jsonl",
+        "caught": 4,
+        "total": 16,
+        "detected": true,
+        "exposed": true
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 4,
+       "total": 17
+      },
+      "filesDetected": 1
+     }
+    ],
+    "exposuresToDetectAll": null,
+    "outOfSample": {
+     "files": 1,
+     "detected": 0
+    }
+   },
+   {
+    "technique": "T1053.005",
+    "files": [
+     "T1053.005__otrf-empire-schtasks.jsonl",
+     "T1053.005__schtasks-create.jsonl"
+    ],
+    "steps": [
+     {
+      "exposure": 1,
+      "file": "T1053.005__otrf-empire-schtasks.jsonl",
+      "kind": "primary",
+      "run": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": null,
+       "ms": 231,
+       "selectionMs": 0,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 136,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 1,
+       "newSeeds": 1
+      },
+      "naive": null,
+      "memoryUpdated": true,
+      "ruleId": "36aef346-7a68-5682-84a0-43e92b328850",
+      "yaml": "title: 'Foreign schtasks.exe behaviour from incident 13a44b5b'\nid: 36aef346-7a68-5682-84a0-43e92b328850\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 13a44b5b06d1. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1053.005\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - '/TR'\n        - 'hidden'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": null,
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1053.005__otrf-empire-schtasks.jsonl",
+        "caught": 1,
+        "total": 1,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1053.005__schtasks-create.jsonl",
+        "caught": 0,
+        "total": 14,
+        "detected": false,
+        "exposed": false
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 1,
+       "total": 15
+      },
+      "filesDetected": 1
+     },
+     {
+      "exposure": 2,
+      "file": "T1053.005__schtasks-create.jsonl",
+      "kind": "secondary",
+      "run": {
+       "verdict": "reject",
+       "matured": true,
+       "qualityPass": false,
+       "fromMemory": true,
+       "ms": 93,
+       "selectionMs": 12,
+       "generations": 1,
+       "firstCompleteGeneration": 0,
+       "born": 4,
+       "bornAtComplete": 4,
+       "holdoutHits": 2,
+       "seeds": 2,
+       "newSeeds": 1
+      },
+      "naive": {
+       "verdict": "reject",
+       "matured": false,
+       "qualityPass": false,
+       "fromMemory": null,
+       "ms": 53,
+       "selectionMs": 5,
+       "generations": 1,
+       "firstCompleteGeneration": null,
+       "born": 24,
+       "bornAtComplete": null,
+       "holdoutHits": null,
+       "seeds": 2,
+       "newSeeds": 1
+      },
+      "memoryUpdated": false,
+      "ruleId": "36aef346-7a68-5682-84a0-43e92b328850",
+      "yaml": "title: 'Foreign schtasks.exe behaviour from incident 13a44b5b'\nid: 36aef346-7a68-5682-84a0-43e92b328850\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 13a44b5b06d1. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1053.005\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - '/TR'\n        - 'hidden'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": "title: 'Matured schtasks.exe antibody from memory 36aef346, incident 82c4b002'\nid: 4b673b15-164d-5a77-8b5d-2c55db577050\nstatus: experimental\ndescription: 'Matured by Mithridate from memory antibody 36aef346-7a68-5682-84a0-43e92b328850 to bind 1 new seed event of incident 82c4b0028e2e while keeping its 1 earlier seed events. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants of every seed.'\nauthor: 'Mithridate engine 0.2.0 (secondary response, seed 1)'\ntags:\n  - attack.t1053.005\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection_alt1:\n    - CommandLine|contains: '/TR'\n    - CommandLine|contains: '/RP'\n  selection_alt2:\n    - CommandLine|contains: 'hidden'\n    - CommandLine|contains: '/RP'\n  condition: selection_alt1 and selection_alt2\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1053.005__otrf-empire-schtasks.jsonl",
+        "caught": 1,
+        "total": 1,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1053.005__schtasks-create.jsonl",
+        "caught": 0,
+        "total": 14,
+        "detected": false,
+        "exposed": true
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 1,
+       "total": 15
+      },
+      "filesDetected": 1
+     }
+    ],
+    "exposuresToDetectAll": null,
+    "outOfSample": {
+     "files": 1,
+     "detected": 0
+    }
+   },
+   {
+    "technique": "T1059.001",
+    "files": [
+     "T1059.001__download-cradle.jsonl",
+     "T1059.001__encoded-hidden-powershell.jsonl",
+     "T1059.001__encoded-powershell.jsonl",
+     "T1059.001__obfuscated-powershell.jsonl"
+    ],
+    "steps": [
+     {
+      "exposure": 1,
+      "file": "T1059.001__download-cradle.jsonl",
+      "kind": "primary",
+      "run": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": null,
+       "ms": 316,
+       "selectionMs": 0,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 110,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 9,
+       "newSeeds": 9
+      },
+      "naive": null,
+      "memoryUpdated": true,
+      "ruleId": "fea0e449-5480-5a2a-9b65-624cbd9e6421",
+      "yaml": "title: 'Foreign cmd.exe behaviour from incident 01b260b9'\nid: fea0e449-5480-5a2a-9b65-624cbd9e6421\nstatus: experimental\ndescription: 'Bred by Mithridate from 9 seed events of incident 01b260b9c2aa. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1059.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - 'New-Object'\n        - 'powershell.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": null,
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1059.001__download-cradle.jsonl",
+        "caught": 27,
+        "total": 30,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1059.001__encoded-hidden-powershell.jsonl",
+        "caught": 2,
+        "total": 60,
+        "detected": true,
+        "exposed": false
+       },
+       {
+        "file": "T1059.001__encoded-powershell.jsonl",
+        "caught": 0,
+        "total": 1,
+        "detected": false,
+        "exposed": false
+       },
+       {
+        "file": "T1059.001__obfuscated-powershell.jsonl",
+        "caught": 0,
+        "total": 23,
+        "detected": false,
+        "exposed": false
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 29,
+       "total": 114
+      },
+      "filesDetected": 2
+     },
+     {
+      "exposure": 2,
+      "file": "T1059.001__encoded-hidden-powershell.jsonl",
+      "kind": "secondary",
+      "run": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": true,
+       "ms": 1035,
+       "selectionMs": 369,
+       "generations": 1,
+       "firstCompleteGeneration": 0,
+       "born": 24,
+       "bornAtComplete": 24,
+       "holdoutHits": 0,
+       "seeds": 26,
+       "newSeeds": 17
+      },
+      "naive": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": false,
+       "ms": 729,
+       "selectionMs": 64,
+       "generations": 1,
+       "firstCompleteGeneration": 0,
+       "born": 24,
+       "bornAtComplete": 24,
+       "holdoutHits": 0,
+       "seeds": 26,
+       "newSeeds": 17
+      },
+      "memoryUpdated": true,
+      "ruleId": "4f56ba76-c8b5-5a43-8bbf-b69c976bb45b",
+      "yaml": "title: 'Matured cmd.exe antibody from memory fea0e449, incident e84d9f78'\nid: 4f56ba76-c8b5-5a43-8bbf-b69c976bb45b\nstatus: experimental\ndescription: 'Matured by Mithridate from memory antibody fea0e449-5480-5a2a-9b65-624cbd9e6421 to bind 17 new seed events of incident e84d9f78366a while keeping its 9 earlier seed events. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants of every seed.'\nauthor: 'Mithridate engine 0.2.0 (secondary response, seed 1)'\ntags:\n  - attack.t1059.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection_alt1:\n    - CommandLine|contains: 'New-Object'\n    - CommandLine|contains: '-EncodedCommand'\n  selection_alt2:\n    - CommandLine|contains: 'powershell.exe'\n    - CommandLine|contains: '-EncodedCommand'\n  condition: selection_alt1 and selection_alt2\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": null,
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1059.001__download-cradle.jsonl",
+        "caught": 27,
+        "total": 30,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1059.001__encoded-hidden-powershell.jsonl",
+        "caught": 57,
+        "total": 60,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1059.001__encoded-powershell.jsonl",
+        "caught": 0,
+        "total": 1,
+        "detected": false,
+        "exposed": false
+       },
+       {
+        "file": "T1059.001__obfuscated-powershell.jsonl",
+        "caught": 22,
+        "total": 23,
+        "detected": true,
+        "exposed": false
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 106,
+       "total": 114
+      },
+      "filesDetected": 3
+     },
+     {
+      "exposure": 3,
+      "file": "T1059.001__encoded-powershell.jsonl",
+      "kind": "secondary",
+      "run": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": true,
+       "ms": 711,
+       "selectionMs": 184,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 16,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 27,
+       "newSeeds": 1
+      },
+      "naive": {
+       "verdict": "known",
+       "matured": false,
+       "qualityPass": false,
+       "fromMemory": null,
+       "ms": 339,
+       "selectionMs": 0,
+       "generations": 1,
+       "firstCompleteGeneration": null,
+       "born": 0,
+       "bornAtComplete": null,
+       "holdoutHits": null,
+       "seeds": 27,
+       "newSeeds": 1
+      },
+      "memoryUpdated": true,
+      "ruleId": "796ffc66-37d8-5056-b95a-4d7f85542972",
+      "yaml": "title: 'Matured cmd.exe antibody from memory 4f56ba76, incident c1f90a25'\nid: 796ffc66-37d8-5056-b95a-4d7f85542972\nstatus: experimental\ndescription: 'Matured by Mithridate from memory antibody 4f56ba76-c8b5-5a43-8bbf-b69c976bb45b to bind 1 new seed event of incident c1f90a259143 while keeping its 26 earlier seed events. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants of every seed.'\nauthor: 'Mithridate engine 0.2.0 (secondary response, seed 1)'\ntags:\n  - attack.t1059.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: 'PowerShell'\n  selection_alt1:\n    - CommandLine|contains: 'New-Object'\n    - CommandLine|contains: '-EncodedCommand'\n    - CommandLine|contains: '-Exec bypass'\n  condition: selection and selection_alt1\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": null,
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1059.001__download-cradle.jsonl",
+        "caught": 27,
+        "total": 30,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1059.001__encoded-hidden-powershell.jsonl",
+        "caught": 59,
+        "total": 60,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1059.001__encoded-powershell.jsonl",
+        "caught": 1,
+        "total": 1,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1059.001__obfuscated-powershell.jsonl",
+        "caught": 22,
+        "total": 23,
+        "detected": true,
+        "exposed": false
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 109,
+       "total": 114
+      },
+      "filesDetected": 4
+     },
+     {
+      "exposure": 4,
+      "file": "T1059.001__obfuscated-powershell.jsonl",
+      "kind": "secondary",
+      "run": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": true,
+       "ms": 763,
+       "selectionMs": 158,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 13,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 28,
+       "newSeeds": 1
+      },
+      "naive": {
+       "verdict": "known",
+       "matured": false,
+       "qualityPass": false,
+       "fromMemory": null,
+       "ms": 407,
+       "selectionMs": 0,
+       "generations": 1,
+       "firstCompleteGeneration": null,
+       "born": 0,
+       "bornAtComplete": null,
+       "holdoutHits": null,
+       "seeds": 28,
+       "newSeeds": 1
+      },
+      "memoryUpdated": true,
+      "ruleId": "8ae9ba42-ffd8-5d01-bcb1-c224f6ba0a90",
+      "yaml": "title: 'Matured cmd.exe antibody from memory 796ffc66, incident cf0d1c4f'\nid: 8ae9ba42-ffd8-5d01-bcb1-c224f6ba0a90\nstatus: experimental\ndescription: 'Matured by Mithridate from memory antibody 796ffc66-37d8-5056-b95a-4d7f85542972 to bind 1 new seed event of incident cf0d1c4ffe3e while keeping its 27 earlier seed events. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants of every seed.'\nauthor: 'Mithridate engine 0.2.0 (secondary response, seed 1)'\ntags:\n  - attack.t1059.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: 'PowerShell'\n  selection_alt1:\n    - CommandLine|contains: 'New-Object'\n    - CommandLine|contains: '-EncodedCommand'\n    - CommandLine|contains: '-Exec bypass'\n    - CommandLine|contains: 'Hello'\n  condition: selection and selection_alt1\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": null,
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1059.001__download-cradle.jsonl",
+        "caught": 30,
+        "total": 30,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1059.001__encoded-hidden-powershell.jsonl",
+        "caught": 59,
+        "total": 60,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1059.001__encoded-powershell.jsonl",
+        "caught": 1,
+        "total": 1,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1059.001__obfuscated-powershell.jsonl",
+        "caught": 23,
+        "total": 23,
+        "detected": true,
+        "exposed": true
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 113,
+       "total": 114
+      },
+      "filesDetected": 4
+     }
+    ],
+    "exposuresToDetectAll": 3,
+    "outOfSample": {
+     "files": 3,
+     "detected": 2
+    }
+   },
+   {
+    "technique": "T1197",
+    "files": [
+     "T1197__bitsadmin.jsonl",
+     "T1197__otrf-bitsadmin-download.jsonl"
+    ],
+    "steps": [
+     {
+      "exposure": 1,
+      "file": "T1197__bitsadmin.jsonl",
+      "kind": "primary",
+      "run": {
+       "verdict": "shadow",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": null,
+       "ms": 395,
+       "selectionMs": 0,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 113,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 2,
+       "newSeeds": 2
+      },
+      "naive": null,
+      "memoryUpdated": true,
+      "ruleId": "c6915cac-830f-50c2-a29e-97f63c78a701",
+      "yaml": "title: 'Foreign cmd.exe behaviour from incident 62fd6a67'\nid: c6915cac-830f-50c2-a29e-97f63c78a701\nstatus: experimental\ndescription: 'Bred by Mithridate from 2 seed events of incident 62fd6a67b625. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1197\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: '.ps1'\n    ParentImage|endswith: '\\powershell.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": null,
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1197__bitsadmin.jsonl",
+        "caught": 3,
+        "total": 9,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1197__otrf-bitsadmin-download.jsonl",
+        "caught": 0,
+        "total": 1,
+        "detected": false,
+        "exposed": false
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 3,
+       "total": 10
+      },
+      "filesDetected": 1
+     },
+     {
+      "exposure": 2,
+      "file": "T1197__otrf-bitsadmin-download.jsonl",
+      "kind": "secondary",
+      "run": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": false,
+       "fromMemory": true,
+       "ms": 88,
+       "selectionMs": 11,
+       "generations": 1,
+       "firstCompleteGeneration": 0,
+       "born": 6,
+       "bornAtComplete": 6,
+       "holdoutHits": 4,
+       "seeds": 3,
+       "newSeeds": 1
+      },
+      "naive": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": false,
+       "ms": 98,
+       "selectionMs": 20,
+       "generations": 1,
+       "firstCompleteGeneration": 0,
+       "born": 24,
+       "bornAtComplete": 24,
+       "holdoutHits": 0,
+       "seeds": 3,
+       "newSeeds": 1
+      },
+      "memoryUpdated": false,
+      "ruleId": "c6915cac-830f-50c2-a29e-97f63c78a701",
+      "yaml": "title: 'Foreign cmd.exe behaviour from incident 62fd6a67'\nid: c6915cac-830f-50c2-a29e-97f63c78a701\nstatus: experimental\ndescription: 'Bred by Mithridate from 2 seed events of incident 62fd6a67b625. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1197\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: '.ps1'\n    ParentImage|endswith: '\\powershell.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": "title: 'Matured cmd.exe antibody from memory c6915cac, incident 00079174'\nid: 2d3fa5c2-4f09-564e-b922-1958e8e6d242\nstatus: experimental\ndescription: 'Matured by Mithridate from memory antibody c6915cac-830f-50c2-a29e-97f63c78a701 to bind 1 new seed event of incident 0007917466f1 while keeping its 2 earlier seed events. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants of every seed.'\nauthor: 'Mithridate engine 0.2.0 (secondary response, seed 1)'\ntags:\n  - attack.t1197\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: '.ps1'\n  selection_alt1:\n    - ParentImage|endswith: '\\powershell.exe'\n    - CommandLine|contains: '.ps1'\n  condition: selection and selection_alt1\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1197__bitsadmin.jsonl",
+        "caught": 3,
+        "total": 9,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1197__otrf-bitsadmin-download.jsonl",
+        "caught": 0,
+        "total": 1,
+        "detected": false,
+        "exposed": true
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 3,
+       "total": 10
+      },
+      "filesDetected": 1
+     }
+    ],
+    "exposuresToDetectAll": null,
+    "outOfSample": {
+     "files": 1,
+     "detected": 0
+    }
+   },
+   {
+    "technique": "T1218.005",
+    "files": [
+     "T1218.005__mshta.jsonl",
+     "T1218.005__otrf-mshta-javascript-sct.jsonl",
+     "T1218.005__otrf-mshta-vbscript-hta.jsonl"
+    ],
+    "steps": [
+     {
+      "exposure": 1,
+      "file": "T1218.005__mshta.jsonl",
+      "kind": "primary",
+      "run": {
+       "verdict": "reject",
+       "matured": true,
+       "qualityPass": false,
+       "fromMemory": null,
+       "ms": 99,
+       "selectionMs": 0,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 30,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 7,
+       "newSeeds": 7
+      },
+      "naive": null,
+      "memoryUpdated": false,
+      "ruleId": null,
+      "yaml": null,
+      "rejectedYaml": "title: 'Foreign mshta.exe behaviour from incident 34c5c6c2'\nid: b0db2266-e993-54fd-bfe3-e221858c8292\nstatus: experimental\ndescription: 'Bred by Mithridate from 7 seed events of incident 34c5c6c2d57d. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1218.005\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: '.hta'\n    OriginalFileName: 'MSHTA.EXE'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1218.005__mshta.jsonl",
+        "caught": 0,
+        "total": 39,
+        "detected": false,
+        "exposed": true
+       },
+       {
+        "file": "T1218.005__otrf-mshta-javascript-sct.jsonl",
+        "caught": 0,
+        "total": 1,
+        "detected": false,
+        "exposed": false
+       },
+       {
+        "file": "T1218.005__otrf-mshta-vbscript-hta.jsonl",
+        "caught": 0,
+        "total": 1,
+        "detected": false,
+        "exposed": false
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 0,
+       "total": 41
+      },
+      "filesDetected": 0
+     },
+     {
+      "exposure": 2,
+      "file": "T1218.005__otrf-mshta-javascript-sct.jsonl",
+      "kind": "primary",
+      "run": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": false,
+       "fromMemory": null,
+       "ms": 124,
+       "selectionMs": 0,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 118,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 1,
+       "newSeeds": 1
+      },
+      "naive": null,
+      "memoryUpdated": false,
+      "ruleId": null,
+      "yaml": null,
+      "rejectedYaml": "title: 'Foreign mshta.exe behaviour from incident 3ecc88e7'\nid: e5529a50-e882-5de5-9d67-0e5632340a95\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 3ecc88e77f68. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1218.005\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: '.sct'\n    OriginalFileName: 'MSHTA.EXE'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1218.005__mshta.jsonl",
+        "caught": 0,
+        "total": 39,
+        "detected": false,
+        "exposed": true
+       },
+       {
+        "file": "T1218.005__otrf-mshta-javascript-sct.jsonl",
+        "caught": 0,
+        "total": 1,
+        "detected": false,
+        "exposed": true
+       },
+       {
+        "file": "T1218.005__otrf-mshta-vbscript-hta.jsonl",
+        "caught": 0,
+        "total": 1,
+        "detected": false,
+        "exposed": false
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 0,
+       "total": 41
+      },
+      "filesDetected": 0
+     },
+     {
+      "exposure": 3,
+      "file": "T1218.005__otrf-mshta-vbscript-hta.jsonl",
+      "kind": "primary",
+      "run": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": false,
+       "fromMemory": null,
+       "ms": 140,
+       "selectionMs": 0,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 127,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 1,
+       "newSeeds": 1
+      },
+      "naive": null,
+      "memoryUpdated": false,
+      "ruleId": null,
+      "yaml": null,
+      "rejectedYaml": "title: 'Foreign mshta.exe behaviour from incident 0deaaae9'\nid: 68938fac-fe55-5f93-9bd9-5bf4f71810bb\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 0deaaae938d0. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1218.005\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - 'CreateObject'\n        - 'Get-Service'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1218.005__mshta.jsonl",
+        "caught": 0,
+        "total": 39,
+        "detected": false,
+        "exposed": true
+       },
+       {
+        "file": "T1218.005__otrf-mshta-javascript-sct.jsonl",
+        "caught": 0,
+        "total": 1,
+        "detected": false,
+        "exposed": true
+       },
+       {
+        "file": "T1218.005__otrf-mshta-vbscript-hta.jsonl",
+        "caught": 0,
+        "total": 1,
+        "detected": false,
+        "exposed": true
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 0,
+       "total": 41
+      },
+      "filesDetected": 0
+     }
+    ],
+    "exposuresToDetectAll": null,
+    "outOfSample": {
+     "files": 2,
+     "detected": 0
+    }
+   },
+   {
+    "technique": "T1218.010",
+    "files": [
+     "T1218.010__otrf-regsvr32-sct.jsonl",
+     "T1218.010__regsvr32-scrobj.jsonl"
+    ],
+    "steps": [
+     {
+      "exposure": 1,
+      "file": "T1218.010__otrf-regsvr32-sct.jsonl",
+      "kind": "primary",
+      "run": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": null,
+       "ms": 167,
+       "selectionMs": 0,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 116,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 1,
+       "newSeeds": 1
+      },
+      "naive": null,
+      "memoryUpdated": true,
+      "ruleId": "6534ec2b-1274-5c55-99ce-7d0e27e22b5f",
+      "yaml": "title: 'Foreign regsvr32.exe behaviour from incident a68fb310'\nid: 6534ec2b-1274-5c55-99ce-7d0e27e22b5f\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident a68fb31063fe. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1218.010\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: '.sct'\n    ParentImage|endswith: '\\powershell.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": null,
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1218.010__otrf-regsvr32-sct.jsonl",
+        "caught": 1,
+        "total": 1,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1218.010__regsvr32-scrobj.jsonl",
+        "caught": 6,
+        "total": 26,
+        "detected": true,
+        "exposed": false
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 7,
+       "total": 27
+      },
+      "filesDetected": 2
+     },
+     {
+      "exposure": 2,
+      "file": "T1218.010__regsvr32-scrobj.jsonl",
+      "kind": "secondary",
+      "run": {
+       "verdict": "shadow",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": true,
+       "ms": 83,
+       "selectionMs": 12,
+       "generations": 1,
+       "firstCompleteGeneration": 0,
+       "born": 7,
+       "bornAtComplete": 7,
+       "holdoutHits": 0,
+       "seeds": 4,
+       "newSeeds": 3
+      },
+      "naive": {
+       "verdict": "shadow",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": false,
+       "ms": 83,
+       "selectionMs": 11,
+       "generations": 1,
+       "firstCompleteGeneration": 0,
+       "born": 24,
+       "bornAtComplete": 24,
+       "holdoutHits": 0,
+       "seeds": 4,
+       "newSeeds": 3
+      },
+      "memoryUpdated": true,
+      "ruleId": "86cb13de-99e2-5ff4-abae-a540ea171904",
+      "yaml": "title: 'Matured regsvr32.exe antibody from memory 6534ec2b, incident d941ef8c'\nid: 86cb13de-99e2-5ff4-abae-a540ea171904\nstatus: experimental\ndescription: 'Matured by Mithridate from memory antibody 6534ec2b-1274-5c55-99ce-7d0e27e22b5f to bind 3 new seed events of incident d941ef8c1094 while keeping its 1 earlier seed events. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants of every seed.'\nauthor: 'Mithridate engine 0.2.0 (secondary response, seed 1)'\ntags:\n  - attack.t1218.010\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith: '\\powershell.exe'\n  selection_alt1:\n    - CommandLine|contains: '.sct'\n    - CommandLine|contains: 'AllTheThingsx86.dll'\n  condition: selection and selection_alt1\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": null,
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1218.010__otrf-regsvr32-sct.jsonl",
+        "caught": 1,
+        "total": 1,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1218.010__regsvr32-scrobj.jsonl",
+        "caught": 9,
+        "total": 26,
+        "detected": true,
+        "exposed": true
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 10,
+       "total": 27
+      },
+      "filesDetected": 2
+     }
+    ],
+    "exposuresToDetectAll": 1,
+    "outOfSample": {
+     "files": 1,
+     "detected": 1
+    }
+   },
+   {
+    "technique": "T1548.002",
+    "files": [
+     "T1548.002__otrf-fodhelper.jsonl",
+     "T1548.002__uac-bypass-fodhelper-eventvwr.jsonl"
+    ],
+    "steps": [
+     {
+      "exposure": 1,
+      "file": "T1548.002__otrf-fodhelper.jsonl",
+      "kind": "primary",
+      "run": {
+       "verdict": "reject",
+       "matured": true,
+       "qualityPass": false,
+       "fromMemory": null,
+       "ms": 26,
+       "selectionMs": 0,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 5,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 1,
+       "newSeeds": 1
+      },
+      "naive": null,
+      "memoryUpdated": false,
+      "ruleId": null,
+      "yaml": null,
+      "rejectedYaml": "title: 'Foreign fodhelper.exe behaviour from incident 374a1b21'\nid: 3eb86602-2318-5ddd-a756-28f33e849dfb\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 374a1b215d44. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1548.002\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith: '\\powershell.exe'\n    Image|endswith: '\\fodhelper.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1548.002__otrf-fodhelper.jsonl",
+        "caught": 0,
+        "total": 2,
+        "detected": false,
+        "exposed": true
+       },
+       {
+        "file": "T1548.002__uac-bypass-fodhelper-eventvwr.jsonl",
+        "caught": 0,
+        "total": 20,
+        "detected": false,
+        "exposed": false
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 0,
+       "total": 22
+      },
+      "filesDetected": 0
+     },
+     {
+      "exposure": 2,
+      "file": "T1548.002__uac-bypass-fodhelper-eventvwr.jsonl",
+      "kind": "primary",
+      "run": {
+       "verdict": "reject",
+       "matured": true,
+       "qualityPass": false,
+       "fromMemory": null,
+       "ms": 32,
+       "selectionMs": 0,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 5,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 1,
+       "newSeeds": 1
+      },
+      "naive": null,
+      "memoryUpdated": false,
+      "ruleId": null,
+      "yaml": null,
+      "rejectedYaml": "title: 'Foreign fodhelper.exe behaviour from incident f0c4ed6b'\nid: 6b73e874-909b-5410-9e87-14b837f5ab33\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident f0c4ed6b601b. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1548.002\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith: '\\cmd.exe'\n    Image|endswith: '\\fodhelper.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1548.002__otrf-fodhelper.jsonl",
+        "caught": 0,
+        "total": 2,
+        "detected": false,
+        "exposed": true
+       },
+       {
+        "file": "T1548.002__uac-bypass-fodhelper-eventvwr.jsonl",
+        "caught": 0,
+        "total": 20,
+        "detected": false,
+        "exposed": true
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 0,
+       "total": 22
+      },
+      "filesDetected": 0
+     }
+    ],
+    "exposuresToDetectAll": null,
+    "outOfSample": {
+     "files": 1,
+     "detected": 0
+    }
+   },
+   {
+    "technique": "T1562.001",
+    "files": [
+     "T1562.001__defender-disable-atomics.jsonl",
+     "T1562.001__defender-tamper.jsonl"
+    ],
+    "steps": [
+     {
+      "exposure": 1,
+      "file": "T1562.001__defender-disable-atomics.jsonl",
+      "kind": "primary",
+      "run": {
+       "verdict": "shadow",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": null,
+       "ms": 203,
+       "selectionMs": 0,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 101,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 3,
+       "newSeeds": 3
+      },
+      "naive": null,
+      "memoryUpdated": true,
+      "ruleId": "b4e90cc4-43fd-5025-858f-d6790906b6ad",
+      "yaml": "title: 'Foreign reg.exe behaviour from incident 369040e9'\nid: b4e90cc4-43fd-5025-858f-d6790906b6ad\nstatus: experimental\ndescription: 'Bred by Mithridate from 3 seed events of incident 369040e9dd76. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1562.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: 'REG_DWORD'\n    Image|endswith: '\\reg.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": null,
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1562.001__defender-disable-atomics.jsonl",
+        "caught": 13,
+        "total": 21,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1562.001__defender-tamper.jsonl",
+        "caught": 0,
+        "total": 4,
+        "detected": false,
+        "exposed": false
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 13,
+       "total": 25
+      },
+      "filesDetected": 1
+     },
+     {
+      "exposure": 2,
+      "file": "T1562.001__defender-tamper.jsonl",
+      "kind": "secondary",
+      "run": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": false,
+       "ms": 178,
+       "selectionMs": 104,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 84,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 6,
+       "newSeeds": 3
+      },
+      "naive": {
+       "verdict": "known",
+       "matured": true,
+       "qualityPass": true,
+       "fromMemory": false,
+       "ms": 79,
+       "selectionMs": 6,
+       "generations": 8,
+       "firstCompleteGeneration": null,
+       "born": 1,
+       "bornAtComplete": null,
+       "holdoutHits": 0,
+       "seeds": 6,
+       "newSeeds": 3
+      },
+      "memoryUpdated": true,
+      "ruleId": "7131a234-352d-52f4-8275-ac798ec588a5",
+      "yaml": "title: 'Matured reg.exe antibody from memory b4e90cc4, incident 2ec4f7d0'\nid: 7131a234-352d-52f4-8275-ac798ec588a5\nstatus: experimental\ndescription: 'Matured by Mithridate from memory antibody b4e90cc4-43fd-5025-858f-d6790906b6ad to bind 3 new seed events of incident 2ec4f7d0e453 while keeping its 3 earlier seed events. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants of every seed.'\nauthor: 'Mithridate engine 0.2.0 (secondary response, seed 1)'\ntags:\n  - attack.t1562.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: 'add'\n    ParentImage|endswith: '\\cmd.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+      "rejectedYaml": null,
+      "selfHits": 0,
+      "selfEvents": 6141,
+      "coverage": [
+       {
+        "file": "T1562.001__defender-disable-atomics.jsonl",
+        "caught": 13,
+        "total": 21,
+        "detected": true,
+        "exposed": true
+       },
+       {
+        "file": "T1562.001__defender-tamper.jsonl",
+        "caught": 3,
+        "total": 4,
+        "detected": true,
+        "exposed": true
+       }
+      ],
+      "techniqueCoverage": {
+       "caught": 16,
+       "total": 25
+      },
+      "filesDetected": 2
+     }
+    ],
+    "exposuresToDetectAll": 2,
+    "outOfSample": {
+     "files": 1,
+     "detected": 0
+    }
+   }
+  ],
+  "exposureSummary": [
+   {
+    "technique": "T1003.001",
+    "files": 2,
+    "exposuresToDetectAll": 2,
+    "finalFilesDetected": 2,
+    "finalEventCoverage": {
+     "caught": 18,
+     "total": 18
+    },
+    "selfHitsMax": 0,
+    "outOfSample": {
+     "files": 1,
+     "detected": 0
+    }
+   },
+   {
+    "technique": "T1047",
+    "files": 2,
+    "exposuresToDetectAll": null,
+    "finalFilesDetected": 1,
+    "finalEventCoverage": {
+     "caught": 4,
+     "total": 17
+    },
+    "selfHitsMax": 0,
+    "outOfSample": {
+     "files": 1,
+     "detected": 0
+    }
+   },
+   {
+    "technique": "T1053.005",
+    "files": 2,
+    "exposuresToDetectAll": null,
+    "finalFilesDetected": 1,
+    "finalEventCoverage": {
+     "caught": 1,
+     "total": 15
+    },
+    "selfHitsMax": 0,
+    "outOfSample": {
+     "files": 1,
+     "detected": 0
+    }
+   },
+   {
+    "technique": "T1059.001",
+    "files": 4,
+    "exposuresToDetectAll": 3,
+    "finalFilesDetected": 4,
+    "finalEventCoverage": {
+     "caught": 113,
+     "total": 114
+    },
+    "selfHitsMax": 0,
+    "outOfSample": {
+     "files": 3,
+     "detected": 2
+    }
+   },
+   {
+    "technique": "T1197",
+    "files": 2,
+    "exposuresToDetectAll": null,
+    "finalFilesDetected": 1,
+    "finalEventCoverage": {
+     "caught": 3,
+     "total": 10
+    },
+    "selfHitsMax": 0,
+    "outOfSample": {
+     "files": 1,
+     "detected": 0
+    }
+   },
+   {
+    "technique": "T1218.005",
+    "files": 3,
+    "exposuresToDetectAll": null,
+    "finalFilesDetected": 0,
+    "finalEventCoverage": {
+     "caught": 0,
+     "total": 41
+    },
+    "selfHitsMax": 0,
+    "outOfSample": {
+     "files": 2,
+     "detected": 0
+    }
+   },
+   {
+    "technique": "T1218.010",
+    "files": 2,
+    "exposuresToDetectAll": 1,
+    "finalFilesDetected": 2,
+    "finalEventCoverage": {
+     "caught": 10,
+     "total": 27
+    },
+    "selfHitsMax": 0,
+    "outOfSample": {
+     "files": 1,
+     "detected": 1
+    }
+   },
+   {
+    "technique": "T1548.002",
+    "files": 2,
+    "exposuresToDetectAll": null,
+    "finalFilesDetected": 0,
+    "finalEventCoverage": {
+     "caught": 0,
+     "total": 22
+    },
+    "selfHitsMax": 0,
+    "outOfSample": {
+     "files": 1,
+     "detected": 0
+    }
+   },
+   {
+    "technique": "T1562.001",
+    "files": 2,
+    "exposuresToDetectAll": 2,
+    "finalFilesDetected": 2,
+    "finalEventCoverage": {
+     "caught": 16,
+     "total": 25
+    },
+    "selfHitsMax": 0,
+    "outOfSample": {
+     "files": 1,
+     "detected": 0
+    }
+   }
+  ],
+  "generalisation": {
+   "tables": [
+    {
+     "technique": "T1003.001",
+     "files": [
+      "T1003.001__lsass-dump.jsonl",
+      "T1003.001__otrf-comsvcs-minidump.jsonl"
+     ],
+     "cells": [
+      [
+       null,
+       {
+        "caught": 0,
+        "total": 1
+       }
+      ],
+      [
+       {
+        "caught": 3,
+        "total": 17
+       },
+       null
+      ]
+     ],
+     "crossFile": {
+      "caught": 3,
+      "total": 18
+     },
+     "filesWithRule": 2
+    },
+    {
+     "technique": "T1047",
+     "files": [
+      "T1047__otrf-wmic-xsl.jsonl",
+      "T1047__wmic-atomics.jsonl"
+     ],
+     "cells": [
+      [
+       null,
+       {
+        "caught": 0,
+        "total": 16
+       }
+      ],
+      [
+       {
+        "caught": 0,
+        "total": 1
+       },
+       null
+      ]
+     ],
+     "crossFile": {
+      "caught": 0,
+      "total": 17
+     },
+     "filesWithRule": 2
+    },
+    {
+     "technique": "T1053.005",
+     "files": [
+      "T1053.005__otrf-empire-schtasks.jsonl",
+      "T1053.005__schtasks-create.jsonl"
+     ],
+     "cells": [
+      [
+       null,
+       {
+        "caught": 0,
+        "total": 14
+       }
+      ],
+      [
+       {
+        "caught": 0,
+        "total": 1
+       },
+       null
+      ]
+     ],
+     "crossFile": {
+      "caught": 0,
+      "total": 15
+     },
+     "filesWithRule": 2
+    },
+    {
+     "technique": "T1059.001",
+     "files": [
+      "T1059.001__download-cradle.jsonl",
+      "T1059.001__encoded-hidden-powershell.jsonl",
+      "T1059.001__encoded-powershell.jsonl",
+      "T1059.001__obfuscated-powershell.jsonl"
+     ],
+     "cells": [
+      [
+       null,
+       {
+        "caught": 2,
+        "total": 60
+       },
+       {
+        "caught": 0,
+        "total": 1
+       },
+       {
+        "caught": 0,
+        "total": 23
+       }
+      ],
+      [
+       {
+        "caught": 0,
+        "total": 30
+       },
+       null,
+       {
+        "caught": 0,
+        "total": 1
+       },
+       {
+        "caught": 0,
+        "total": 23
+       }
+      ],
+      [
+       {
+        "caught": 3,
+        "total": 30
+       },
+       {
+        "caught": 0,
+        "total": 60
+       },
+       null,
+       {
+        "caught": 1,
+        "total": 23
+       }
+      ],
+      [
+       {
+        "caught": 0,
+        "total": 30
+       },
+       {
+        "caught": 31,
+        "total": 60
+       },
+       {
+        "caught": 0,
+        "total": 1
+       },
+       null
+      ]
+     ],
+     "crossFile": {
+      "caught": 37,
+      "total": 342
+     },
+     "filesWithRule": 4
+    },
+    {
+     "technique": "T1197",
+     "files": [
+      "T1197__bitsadmin.jsonl",
+      "T1197__otrf-bitsadmin-download.jsonl"
+     ],
+     "cells": [
+      [
+       null,
+       {
+        "caught": 0,
+        "total": 1
+       }
+      ],
+      [
+       {
+        "caught": 3,
+        "total": 9
+       },
+       null
+      ]
+     ],
+     "crossFile": {
+      "caught": 3,
+      "total": 10
+     },
+     "filesWithRule": 2
+    },
+    {
+     "technique": "T1218.005",
+     "files": [
+      "T1218.005__mshta.jsonl",
+      "T1218.005__otrf-mshta-javascript-sct.jsonl",
+      "T1218.005__otrf-mshta-vbscript-hta.jsonl"
+     ],
+     "cells": [
+      [
+       null,
+       {
+        "caught": 0,
+        "total": 1
+       },
+       {
+        "caught": 0,
+        "total": 1
+       }
+      ],
+      [
+       {
+        "caught": 0,
+        "total": 39
+       },
+       null,
+       {
+        "caught": 0,
+        "total": 1
+       }
+      ],
+      [
+       {
+        "caught": 0,
+        "total": 39
+       },
+       {
+        "caught": 0,
+        "total": 1
+       },
+       null
+      ]
+     ],
+     "crossFile": {
+      "caught": 0,
+      "total": 82
+     },
+     "filesWithRule": 3
+    },
+    {
+     "technique": "T1218.010",
+     "files": [
+      "T1218.010__otrf-regsvr32-sct.jsonl",
+      "T1218.010__regsvr32-scrobj.jsonl"
+     ],
+     "cells": [
+      [
+       null,
+       {
+        "caught": 6,
+        "total": 26
+       }
+      ],
+      [
+       {
+        "caught": 0,
+        "total": 1
+       },
+       null
+      ]
+     ],
+     "crossFile": {
+      "caught": 6,
+      "total": 27
+     },
+     "filesWithRule": 2
+    },
+    {
+     "technique": "T1548.002",
+     "files": [
+      "T1548.002__otrf-fodhelper.jsonl",
+      "T1548.002__uac-bypass-fodhelper-eventvwr.jsonl"
+     ],
+     "cells": [
+      [
+       null,
+       {
+        "caught": 1,
+        "total": 20
+       }
+      ],
+      [
+       {
+        "caught": 0,
+        "total": 2
+       },
+       null
+      ]
+     ],
+     "crossFile": {
+      "caught": 1,
+      "total": 22
+     },
+     "filesWithRule": 2
+    },
+    {
+     "technique": "T1562.001",
+     "files": [
+      "T1562.001__defender-disable-atomics.jsonl",
+      "T1562.001__defender-tamper.jsonl"
+     ],
+     "cells": [
+      [
+       null,
+       {
+        "caught": 0,
+        "total": 4
+       }
+      ],
+      [
+       {
+        "caught": 0,
+        "total": 21
+       },
+       null
+      ]
+     ],
+     "crossFile": {
+      "caught": 0,
+      "total": 25
+     },
+     "filesWithRule": 2
+    }
+   ],
+   "crossFile": {
+    "caught": 50,
+    "total": 558
+   }
+  },
+  "dose": {
+   "variants": 499,
+   "agreement": 499,
+   "coldMs": {
+    "median": 0.716,
+    "max": 5.042
+   },
+   "warmMs": {
+    "median": 0.401,
+    "p95": 1.774,
+    "max": 6.68
+   },
+   "bound": 499,
+   "note": "Each call includes the variant event, the antibody (clause by clause), all SigmaHQ rules, the injection scan and the novelty score. Cold = first call per antibody (compiles it). Measured on this machine."
+  }
+ },
+ "rows": [
+  {
+   "file": "T1003.001__lsass-dump.jsonl",
+   "technique": "T1003.001",
+   "events": 17,
+   "sigmahqOriginals": {
+    "any": 17,
+    "mediumPlus": 17
+   },
+   "innateFlagged": 0,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Not deployed: new coverage over SigmaHQ 0, needs > 0. 0 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+   ],
+   "seeds": 6,
+   "seedProgram": "notprocdump.exe",
+   "rule": "title: 'Foreign notprocdump.exe behaviour from incident 60443016'\nid: 8e7106fb-8569-5ca8-8f29-b629d34cf1cb\nstatus: experimental\ndescription: 'Bred by Mithridate from 6 seed events of incident 60443016e7eb. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1003.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - '-accepteula'\n        - '.dmp'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "8e7106fb-8569-5ca8-8f29-b629d34cf1cb",
+   "certificate": "out/bench/certificates/T1003.001__lsass-dump.json",
+   "seedRecall": 1,
+   "freshVariants": 40,
+   "ours": {
+    "tested": 40,
+    "caught": 40,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 40,
+    "caught": 40,
+    "recall": 1
+   },
+   "sigmahqMediumPlus": {
+    "tested": 40,
+    "caught": 40,
+    "recall": 1
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 4,
+     "ours": 4,
+     "sigmahq": 4,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 1,
+    "mediumRules": 5
+   },
+   "secondSample": {
+    "files": 1,
+    "events": 1,
+    "caught": 0,
+    "sameProgramEvents": 0,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 0,
+   "result": "tie",
+   "ms": 2784
+  },
+  {
+   "file": "T1003.001__otrf-comsvcs-minidump.jsonl",
+   "technique": "T1003.001",
+   "events": 1,
+   "sigmahqOriginals": {
+    "any": 1,
+    "mediumPlus": 1
+   },
+   "innateFlagged": 0,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Not deployed: mutant count 28, needs >= 30. Too few variants to trust yet. Dose it again.",
+    "For comparison: Not deployed: new coverage over SigmaHQ 0, needs > 0. 0 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+   ],
+   "seeds": 1,
+   "seedProgram": "rundll32.exe",
+   "rule": "title: 'Foreign rundll32.exe behaviour from incident e9a977fb'\nid: bd9f3a8f-4b55-58a9-89ba-5133634afdf6\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident e9a977fbf9a3. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1003.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - '.dmp'\n        - 'MiniDump'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "bd9f3a8f-4b55-58a9-89ba-5133634afdf6",
+   "certificate": "out/bench/certificates/T1003.001__otrf-comsvcs-minidump.json",
+   "seedRecall": 1,
+   "freshVariants": 28,
+   "ours": {
+    "tested": 28,
+    "caught": 28,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 28,
+    "caught": 28,
+    "recall": 1
+   },
+   "sigmahqMediumPlus": {
+    "tested": 28,
+    "caught": 28,
+    "recall": 1
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 4,
+     "ours": 4,
+     "sigmahq": 4,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 0,
+    "mediumRules": 6
+   },
+   "secondSample": {
+    "files": 1,
+    "events": 17,
+    "caught": 3,
+    "sameProgramEvents": 1,
+    "sameProgramCaught": 1
+   },
+   "sigmahqMissedVariants": 0,
+   "result": "tie",
+   "ms": 110
+  },
+  {
+   "file": "T1036.003__renamed-system-binary.jsonl",
+   "technique": "T1036.003",
+   "events": 7,
+   "sigmahqOriginals": {
+    "any": 7,
+    "mediumPlus": 7
+   },
+   "innateFlagged": 6,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Not deployed: new coverage over SigmaHQ 0, needs > 0. 0 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+   ],
+   "seeds": 1,
+   "seedProgram": "lsm.exe",
+   "rule": "title: 'Foreign lsm.exe behaviour from incident 82fefa8d'\nid: 1bc68ee8-7c32-54a8-9654-f8d884afc312\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 82fefa8dc05e. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1036.003\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|re|i: 'e\\^?c\\^?h\\^?o'\n    OriginalFileName: 'Cmd.Exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "1bc68ee8-7c32-54a8-9654-f8d884afc312",
+   "certificate": "out/bench/certificates/T1036.003__renamed-system-binary.json",
+   "seedRecall": 1,
+   "freshVariants": 37,
+   "ours": {
+    "tested": 37,
+    "caught": 37,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 37,
+    "caught": 37,
+    "recall": 1
+   },
+   "sigmahqMediumPlus": {
+    "tested": 37,
+    "caught": 37,
+    "recall": 1
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 1,
+    "caught": 1,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 1,
+    "caught": 1,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 1,
+     "ours": 1,
+     "sigmahq": 1,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 1,
+    "lowRules": 0,
+    "mediumRules": 3
+   },
+   "secondSample": {
+    "files": 0,
+    "events": 0,
+    "caught": 0,
+    "sameProgramEvents": 0,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 0,
+   "result": "tie",
+   "ms": 496
+  },
+  {
+   "file": "T1047__otrf-wmic-xsl.jsonl",
+   "technique": "T1047",
+   "events": 1,
+   "sigmahqOriginals": {
+    "any": 1,
+    "mediumPlus": 1
+   },
+   "innateFlagged": 0,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Not deployed: mutant count 28, needs >= 30. Too few variants to trust yet. Dose it again.",
+    "For comparison: Not deployed: new coverage over SigmaHQ 0, needs > 0. 0 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+   ],
+   "seeds": 1,
+   "seedProgram": "wmic.exe",
+   "rule": "title: 'Foreign WMIC.exe behaviour from incident 236f238b'\nid: 1b611ebb-5541-555e-853a-c75e8a2d921d\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 236f238bcbf0. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1047\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - '.xsl'\n        - '/FORMAT'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "1b611ebb-5541-555e-853a-c75e8a2d921d",
+   "certificate": "out/bench/certificates/T1047__otrf-wmic-xsl.json",
+   "seedRecall": 1,
+   "freshVariants": 28,
+   "ours": {
+    "tested": 28,
+    "caught": 28,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 28,
+    "caught": 28,
+    "recall": 1
+   },
+   "sigmahqMediumPlus": {
+    "tested": 28,
+    "caught": 28,
+    "recall": 1
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 4,
+     "ours": 4,
+     "sigmahq": 4,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 0,
+    "mediumRules": 4
+   },
+   "secondSample": {
+    "files": 1,
+    "events": 16,
+    "caught": 0,
+    "sameProgramEvents": 8,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 0,
+   "result": "tie",
+   "ms": 338
+  },
+  {
+   "file": "T1047__wmic-atomics.jsonl",
+   "technique": "T1047",
+   "events": 16,
+   "sigmahqOriginals": {
+    "any": 8,
+    "mediumPlus": 7
+   },
+   "innateFlagged": 4,
+   "verdict": "shadow",
+   "reasons": [
+    "Passed all 8 checks. Released to shadow: recorded, alerting off."
+   ],
+   "seeds": 2,
+   "seedProgram": "cmd.exe",
+   "rule": "title: 'Foreign cmd.exe behaviour from incident b11cf797'\nid: f72b6594-1c52-5008-aeb7-cd0dd8597cc2\nstatus: experimental\ndescription: 'Bred by Mithridate from 2 seed events of incident b11cf7973ce9. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1047\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - 'caption'\n        - 'wmic'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "f72b6594-1c52-5008-aeb7-cd0dd8597cc2",
+   "certificate": "out/bench/certificates/T1047__wmic-atomics.json",
+   "seedRecall": 1,
+   "freshVariants": 44,
+   "ours": {
+    "tested": 44,
+    "caught": 44,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 44,
+    "caught": 14,
+    "recall": 0.3181818181818182
+   },
+   "sigmahqMediumPlus": {
+    "tested": 44,
+    "caught": 14,
+    "recall": 0.3181818181818182
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 8,
+    "caught": 8,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 8,
+    "caught": 2,
+    "recall": 0.25
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 8,
+     "ours": 8,
+     "sigmahq": 2,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 1,
+    "lowRules": 0,
+    "mediumRules": 3
+   },
+   "secondSample": {
+    "files": 1,
+    "events": 1,
+    "caught": 0,
+    "sameProgramEvents": 0,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 30,
+   "result": "ours better",
+   "ms": 212
+  },
+  {
+   "file": "T1053.005__otrf-empire-schtasks.jsonl",
+   "technique": "T1053.005",
+   "events": 1,
+   "sigmahqOriginals": {
+    "any": 1,
+    "mediumPlus": 1
+   },
+   "innateFlagged": 1,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Not deployed: new coverage over SigmaHQ 0, needs > 0. 0 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+   ],
+   "seeds": 1,
+   "seedProgram": "schtasks.exe",
+   "rule": "title: 'Foreign schtasks.exe behaviour from incident 13a44b5b'\nid: 36aef346-7a68-5682-84a0-43e92b328850\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 13a44b5b06d1. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1053.005\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - '/TR'\n        - 'hidden'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "36aef346-7a68-5682-84a0-43e92b328850",
+   "certificate": "out/bench/certificates/T1053.005__otrf-empire-schtasks.json",
+   "seedRecall": 1,
+   "freshVariants": 48,
+   "ours": {
+    "tested": 48,
+    "caught": 48,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 48,
+    "caught": 48,
+    "recall": 1
+   },
+   "sigmahqMediumPlus": {
+    "tested": 48,
+    "caught": 48,
+    "recall": 1
+   },
+   "heldOutFamily": "rename",
+   "heldOutOurs": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": true
+    },
+    {
+     "family": "argorder",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 2,
+    "mediumPlus": 1,
+    "lowRules": 1,
+    "mediumRules": 9
+   },
+   "secondSample": {
+    "files": 1,
+    "events": 14,
+    "caught": 0,
+    "sameProgramEvents": 8,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 0,
+   "result": "tie",
+   "ms": 262
+  },
+  {
+   "file": "T1053.005__schtasks-create.jsonl",
+   "technique": "T1053.005",
+   "events": 14,
+   "sigmahqOriginals": {
+    "any": 4,
+    "mediumPlus": 3
+   },
+   "innateFlagged": 5,
+   "verdict": "shadow",
+   "reasons": [
+    "Passed all 8 checks. Released to shadow: recorded, alerting off."
+   ],
+   "seeds": 1,
+   "seedProgram": "schtasks.exe",
+   "rule": "title: 'Foreign schtasks.exe behaviour from incident 82c4b002'\nid: f5557a99-d532-5d29-acd5-9430cdbf8505\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 82c4b0028e2e. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1053.005\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - '/RP'\n        - '/Delete'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "f5557a99-d532-5d29-acd5-9430cdbf8505",
+   "certificate": "out/bench/certificates/T1053.005__schtasks-create.json",
+   "seedRecall": 1,
+   "freshVariants": 48,
+   "ours": {
+    "tested": 48,
+    "caught": 48,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 48,
+    "caught": 12,
+    "recall": 0.25
+   },
+   "sigmahqMediumPlus": {
+    "tested": 48,
+    "caught": 12,
+    "recall": 0.25
+   },
+   "heldOutFamily": "rename",
+   "heldOutOurs": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": true
+    },
+    {
+     "family": "argorder",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 0,
+    "mediumRules": 2
+   },
+   "secondSample": {
+    "files": 1,
+    "events": 1,
+    "caught": 0,
+    "sameProgramEvents": 1,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 36,
+   "result": "ours better",
+   "ms": 525
+  },
+  {
+   "file": "T1059.001__download-cradle.jsonl",
+   "technique": "T1059.001",
+   "events": 30,
+   "sigmahqOriginals": {
+    "any": 30,
+    "mediumPlus": 29
+   },
+   "innateFlagged": 16,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Not deployed: new coverage over SigmaHQ 0, needs > 0. 0 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+   ],
+   "seeds": 9,
+   "seedProgram": "cmd.exe",
+   "rule": "title: 'Foreign cmd.exe behaviour from incident 01b260b9'\nid: fea0e449-5480-5a2a-9b65-624cbd9e6421\nstatus: experimental\ndescription: 'Bred by Mithridate from 9 seed events of incident 01b260b9c2aa. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1059.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - 'New-Object'\n        - 'powershell.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "fea0e449-5480-5a2a-9b65-624cbd9e6421",
+   "certificate": "out/bench/certificates/T1059.001__download-cradle.json",
+   "seedRecall": 1,
+   "freshVariants": 48,
+   "ours": {
+    "tested": 48,
+    "caught": 48,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 48,
+    "caught": 48,
+    "recall": 1
+   },
+   "sigmahqMediumPlus": {
+    "tested": 48,
+    "caught": 48,
+    "recall": 1
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 1,
+    "lowRules": 0,
+    "mediumRules": 11
+   },
+   "secondSample": {
+    "files": 3,
+    "events": 84,
+    "caught": 2,
+    "sameProgramEvents": 27,
+    "sameProgramCaught": 1
+   },
+   "sigmahqMissedVariants": 0,
+   "result": "tie",
+   "ms": 324
+  },
+  {
+   "file": "T1059.001__encoded-hidden-powershell.jsonl",
+   "technique": "T1059.001",
+   "events": 60,
+   "sigmahqOriginals": {
+    "any": 59,
+    "mediumPlus": 59
+   },
+   "innateFlagged": 38,
+   "verdict": "shadow",
+   "reasons": [
+    "Passed all 8 checks. Released to shadow: recorded, alerting off."
+   ],
+   "seeds": 1,
+   "seedProgram": "cmd.exe",
+   "rule": "title: 'Foreign cmd.exe behaviour from incident e84d9f78'\nid: 218a888a-93bc-5b7d-9a63-224b39254d36\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident e84d9f78366a. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1059.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - 'New-Object'\n        - 'WindowStyle'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "218a888a-93bc-5b7d-9a63-224b39254d36",
+   "certificate": "out/bench/certificates/T1059.001__encoded-hidden-powershell.json",
+   "seedRecall": 1,
+   "freshVariants": 40,
+   "ours": {
+    "tested": 40,
+    "caught": 40,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 40,
+    "caught": 13,
+    "recall": 0.325
+   },
+   "sigmahqMediumPlus": {
+    "tested": 40,
+    "caught": 13,
+    "recall": 0.325
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 4,
+    "caught": 1,
+    "recall": 0.25
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 4,
+     "ours": 4,
+     "sigmahq": 1,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 1,
+    "lowRules": 0,
+    "mediumRules": 4
+   },
+   "secondSample": {
+    "files": 3,
+    "events": 54,
+    "caught": 0,
+    "sameProgramEvents": 18,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 27,
+   "result": "ours better",
+   "ms": 458
+  },
+  {
+   "file": "T1059.001__encoded-powershell.jsonl",
+   "technique": "T1059.001",
+   "events": 1,
+   "sigmahqOriginals": {
+    "any": 1,
+    "mediumPlus": 1
+   },
+   "innateFlagged": 1,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Not deployed: new coverage over SigmaHQ 0, needs > 0. 0 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+   ],
+   "seeds": 1,
+   "seedProgram": "powershell.exe",
+   "rule": "title: 'Foreign powershell.exe behaviour from incident c1f90a25'\nid: 2e9ee24d-7a58-565f-8469-be429fc4bbc0\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident c1f90a259143. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1059.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    Image|endswith: '\\powershell.exe'\n  selection_alt1:\n    - CommandLine|wide|base64offset|contains: 'Hello'\n    - CommandLine|contains: 'Hello'\n  condition: selection and selection_alt1\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "2e9ee24d-7a58-565f-8469-be429fc4bbc0",
+   "certificate": "out/bench/certificates/T1059.001__encoded-powershell.json",
+   "seedRecall": 1,
+   "freshVariants": 48,
+   "ours": {
+    "tested": 48,
+    "caught": 36,
+    "recall": 0.75
+   },
+   "sigmahqAny": {
+    "tested": 48,
+    "caught": 48,
+    "recall": 1
+   },
+   "sigmahqMediumPlus": {
+    "tested": 48,
+    "caught": 48,
+    "recall": 1
+   },
+   "heldOutFamily": "rename",
+   "heldOutOurs": {
+    "tested": 12,
+    "caught": 0,
+    "recall": 0
+   },
+   "heldOutSigmahq": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 0,
+     "sigmahq": 12,
+     "heldOut": true
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 10,
+    "mediumPlus": 0,
+    "lowRules": 1,
+    "mediumRules": 6
+   },
+   "secondSample": {
+    "files": 3,
+    "events": 113,
+    "caught": 4,
+    "sameProgramEvents": 77,
+    "sameProgramCaught": 4
+   },
+   "sigmahqMissedVariants": 0,
+   "result": "SigmaHQ better",
+   "ms": 433
+  },
+  {
+   "file": "T1059.001__obfuscated-powershell.jsonl",
+   "technique": "T1059.001",
+   "events": 23,
+   "sigmahqOriginals": {
+    "any": 23,
+    "mediumPlus": 22
+   },
+   "innateFlagged": 16,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Not deployed: new coverage over SigmaHQ 0, needs > 0. 0 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+   ],
+   "seeds": 13,
+   "seedProgram": "powershell.exe",
+   "rule": "title: 'Foreign powershell.exe behaviour from incident cf0d1c4f'\nid: 0183b863-ca5a-55ef-a110-c110bd422021\nstatus: experimental\ndescription: 'Bred by Mithridate from 13 seed events of incident cf0d1c4ffe3e. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1059.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: 'Unrestricted'\n    Image|endswith: '\\powershell.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "0183b863-ca5a-55ef-a110-c110bd422021",
+   "certificate": "out/bench/certificates/T1059.001__obfuscated-powershell.json",
+   "seedRecall": 1,
+   "freshVariants": 82,
+   "ours": {
+    "tested": 82,
+    "caught": 70,
+    "recall": 0.8536585365853658
+   },
+   "sigmahqAny": {
+    "tested": 82,
+    "caught": 82,
+    "recall": 1
+   },
+   "sigmahqMediumPlus": {
+    "tested": 82,
+    "caught": 82,
+    "recall": 1
+   },
+   "heldOutFamily": "rename",
+   "heldOutOurs": {
+    "tested": 12,
+    "caught": 0,
+    "recall": 0
+   },
+   "heldOutSigmahq": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 0,
+     "sigmahq": 12,
+     "heldOut": true
+    },
+    {
+     "family": "argorder",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 10,
+     "ours": 10,
+     "sigmahq": 10,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 10,
+    "mediumPlus": 0,
+    "lowRules": 1,
+    "mediumRules": 8
+   },
+   "secondSample": {
+    "files": 3,
+    "events": 91,
+    "caught": 31,
+    "sameProgramEvents": 64,
+    "sameProgramCaught": 31
+   },
+   "sigmahqMissedVariants": 0,
+   "result": "SigmaHQ better",
+   "ms": 1140
+  },
+  {
+   "file": "T1070.001__wevtutil-clear.jsonl",
+   "technique": "T1070.001",
+   "events": 3,
+   "sigmahqOriginals": {
+    "any": 2,
+    "mediumPlus": 2
+   },
+   "innateFlagged": 1,
+   "verdict": "shadow",
+   "reasons": [
+    "Passed all 8 checks. Released to shadow: recorded, alerting off."
+   ],
+   "seeds": 1,
+   "seedProgram": "cmd.exe",
+   "rule": "title: 'Foreign cmd.exe behaviour from incident 5a27cbcf'\nid: b65d0aae-da90-5c44-a7c0-91d96f5c03fc\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 5a27cbcfec8d. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1070.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith: '\\powershell.exe'\n    CommandLine|contains: 'wevtutil'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "b65d0aae-da90-5c44-a7c0-91d96f5c03fc",
+   "certificate": "out/bench/certificates/T1070.001__wevtutil-clear.json",
+   "seedRecall": 1,
+   "freshVariants": 40,
+   "ours": {
+    "tested": 40,
+    "caught": 40,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 40,
+    "caught": 13,
+    "recall": 0.325
+   },
+   "sigmahqMediumPlus": {
+    "tested": 40,
+    "caught": 13,
+    "recall": 0.325
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 4,
+    "caught": 1,
+    "recall": 0.25
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 4,
+     "ours": 4,
+     "sigmahq": 1,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 1,
+    "lowRules": 0,
+    "mediumRules": 3
+   },
+   "secondSample": {
+    "files": 0,
+    "events": 0,
+    "caught": 0,
+    "sameProgramEvents": 0,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 27,
+   "result": "ours better",
+   "ms": 201
+  },
+  {
+   "file": "T1105__certutil-urlcache.jsonl",
+   "technique": "T1105",
+   "events": 15,
+   "sigmahqOriginals": {
+    "any": 13,
+    "mediumPlus": 12
+   },
+   "innateFlagged": 13,
+   "verdict": "shadow",
+   "reasons": [
+    "Passed all 8 checks. Released to shadow: recorded, alerting off."
+   ],
+   "seeds": 2,
+   "seedProgram": "cmd.exe",
+   "rule": "title: 'Foreign cmd.exe behaviour from incident d49f1183'\nid: 29bed88a-c53a-5e29-82c5-a48a1ec1cc34\nstatus: experimental\ndescription: 'Bred by Mithridate from 2 seed events of incident d49f1183fe9d. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1105\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - 'urlcache'\n        - 'certutil'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "29bed88a-c53a-5e29-82c5-a48a1ec1cc34",
+   "certificate": "out/bench/certificates/T1105__certutil-urlcache.json",
+   "seedRecall": 1,
+   "freshVariants": 40,
+   "ours": {
+    "tested": 40,
+    "caught": 40,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 40,
+    "caught": 13,
+    "recall": 0.325
+   },
+   "sigmahqMediumPlus": {
+    "tested": 40,
+    "caught": 13,
+    "recall": 0.325
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 4,
+    "caught": 1,
+    "recall": 0.25
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 4,
+     "ours": 4,
+     "sigmahq": 1,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 1,
+    "lowRules": 0,
+    "mediumRules": 3
+   },
+   "secondSample": {
+    "files": 0,
+    "events": 0,
+    "caught": 0,
+    "sameProgramEvents": 0,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 27,
+   "result": "ours better",
+   "ms": 391
+  },
+  {
+   "file": "T1140__certutil-decode.jsonl",
+   "technique": "T1140",
+   "events": 6,
+   "sigmahqOriginals": {
+    "any": 6,
+    "mediumPlus": 6
+   },
+   "innateFlagged": 0,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Not deployed: new coverage over SigmaHQ 0, needs > 0. 0 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+   ],
+   "seeds": 4,
+   "seedProgram": "certutil.exe",
+   "rule": "title: 'Foreign certutil.exe behaviour from incident 74d2a508'\nid: 7ca6cd20-9939-59f9-8c45-0326e95aac1e\nstatus: experimental\ndescription: 'Bred by Mithridate from 4 seed events of incident 74d2a5087529. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1140\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: '.txt'\n    OriginalFileName: 'CertUtil.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "7ca6cd20-9939-59f9-8c45-0326e95aac1e",
+   "certificate": "out/bench/certificates/T1140__certutil-decode.json",
+   "seedRecall": 1,
+   "freshVariants": 48,
+   "ours": {
+    "tested": 48,
+    "caught": 48,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 48,
+    "caught": 48,
+    "recall": 1
+   },
+   "sigmahqMediumPlus": {
+    "tested": 48,
+    "caught": 48,
+    "recall": 1
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 0,
+    "mediumRules": 10
+   },
+   "secondSample": {
+    "files": 0,
+    "events": 0,
+    "caught": 0,
+    "sameProgramEvents": 0,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 0,
+   "result": "tie",
+   "ms": 80
+  },
+  {
+   "file": "T1197__bitsadmin.jsonl",
+   "technique": "T1197",
+   "events": 9,
+   "sigmahqOriginals": {
+    "any": 3,
+    "mediumPlus": 3
+   },
+   "innateFlagged": 2,
+   "verdict": "shadow",
+   "reasons": [
+    "Passed all 8 checks. Released to shadow: recorded, alerting off."
+   ],
+   "seeds": 2,
+   "seedProgram": "cmd.exe",
+   "rule": "title: 'Foreign cmd.exe behaviour from incident 62fd6a67'\nid: c6915cac-830f-50c2-a29e-97f63c78a701\nstatus: experimental\ndescription: 'Bred by Mithridate from 2 seed events of incident 62fd6a67b625. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1197\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: '.ps1'\n    ParentImage|endswith: '\\powershell.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "c6915cac-830f-50c2-a29e-97f63c78a701",
+   "certificate": "out/bench/certificates/T1197__bitsadmin.json",
+   "seedRecall": 1,
+   "freshVariants": 44,
+   "ours": {
+    "tested": 44,
+    "caught": 44,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 44,
+    "caught": 14,
+    "recall": 0.3181818181818182
+   },
+   "sigmahqMediumPlus": {
+    "tested": 44,
+    "caught": 14,
+    "recall": 0.3181818181818182
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 8,
+    "caught": 8,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 8,
+    "caught": 2,
+    "recall": 0.25
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 8,
+     "ours": 8,
+     "sigmahq": 2,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 1,
+    "lowRules": 0,
+    "mediumRules": 3
+   },
+   "secondSample": {
+    "files": 1,
+    "events": 1,
+    "caught": 0,
+    "sameProgramEvents": 0,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 30,
+   "result": "ours better",
+   "ms": 395
+  },
+  {
+   "file": "T1197__otrf-bitsadmin-download.jsonl",
+   "technique": "T1197",
+   "events": 1,
+   "sigmahqOriginals": {
+    "any": 1,
+    "mediumPlus": 1
+   },
+   "innateFlagged": 1,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Passed all 8 checks. Released to shadow: recorded, alerting off."
+   ],
+   "seeds": 1,
+   "seedProgram": "bitsadmin.exe",
+   "rule": "title: 'Foreign bitsadmin.exe behaviour from incident 00079174'\nid: d5276b6e-6221-59ad-a183-abc897ddbe47\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 0007917466f1. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1197\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - 'priority'\n        - '.ps1'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "d5276b6e-6221-59ad-a183-abc897ddbe47",
+   "certificate": "out/bench/certificates/T1197__otrf-bitsadmin-download.json",
+   "seedRecall": 1,
+   "freshVariants": 40,
+   "ours": {
+    "tested": 40,
+    "caught": 40,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 40,
+    "caught": 38,
+    "recall": 0.95
+   },
+   "sigmahqMediumPlus": {
+    "tested": 40,
+    "caught": 38,
+    "recall": 0.95
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 10,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 4,
+     "ours": 4,
+     "sigmahq": 4,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 0,
+    "mediumRules": 6
+   },
+   "secondSample": {
+    "files": 1,
+    "events": 9,
+    "caught": 3,
+    "sameProgramEvents": 6,
+    "sameProgramCaught": 1
+   },
+   "sigmahqMissedVariants": 2,
+   "result": "ours better",
+   "ms": 515,
+   "variant": {
+    "derivedFrom": "d0a014434c2989aa",
+    "family": "whitespace",
+    "mutantId": "mcff11667f67bb81",
+    "commandLine": "bitsadmin.exe  \t/transfer /Download \t/priority Foreground https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/atomics/T1197/T1197.md   C:\\Users",
+    "verdict": "shadow",
+    "reasons": [
+     "Passed all 8 checks. Released to shadow: recorded, alerting off."
+    ],
+    "rule": "title: 'Foreign bitsadmin.exe behaviour from incident 73f10025'\nid: e92f273e-0a08-5af6-85ef-59f1b850b8c5\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 73f100257bfc. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1197\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - 'priority'\n        - '.ps1'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+    "certificate": "out/bench/certificates/T1197__otrf-bitsadmin-download__variant.json",
+    "ours": {
+     "tested": 40,
+     "caught": 40,
+     "recall": 1
+    },
+    "sigmahqAny": {
+     "tested": 40,
+     "caught": 5,
+     "recall": 0.125
+    },
+    "holdoutHits": 0,
+    "holdoutUpper95": 0.0004752098843655948,
+    "result": "ours better",
+    "ms": 450
+   }
+  },
+  {
+   "file": "T1218.003__otrf-cmstp-uac.jsonl",
+   "technique": "T1218.003",
+   "events": 1,
+   "sigmahqOriginals": {
+    "any": 1,
+    "mediumPlus": 1
+   },
+   "innateFlagged": 0,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Not deployed: new coverage over SigmaHQ 0, needs > 0. 0 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+   ],
+   "seeds": 1,
+   "seedProgram": "cmstp.exe",
+   "rule": "title: 'Foreign cmstp.exe behaviour from incident 568479f8'\nid: df933766-f1f9-5e1a-9a1e-99f6daf7acef\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 568479f89b30. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1218.003\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith: '\\powershell.exe'\n    CommandLine|contains: '.inf'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "df933766-f1f9-5e1a-9a1e-99f6daf7acef",
+   "certificate": "out/bench/certificates/T1218.003__otrf-cmstp-uac.json",
+   "seedRecall": 1,
+   "freshVariants": 40,
+   "ours": {
+    "tested": 40,
+    "caught": 40,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 40,
+    "caught": 40,
+    "recall": 1
+   },
+   "sigmahqMediumPlus": {
+    "tested": 40,
+    "caught": 40,
+    "recall": 1
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 4,
+     "ours": 4,
+     "sigmahq": 4,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 0,
+    "mediumRules": 4
+   },
+   "secondSample": {
+    "files": 0,
+    "events": 0,
+    "caught": 0,
+    "sameProgramEvents": 0,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 0,
+   "result": "tie",
+   "ms": 265
+  },
+  {
+   "file": "T1218.005__mshta.jsonl",
+   "technique": "T1218.005",
+   "events": 39,
+   "sigmahqOriginals": {
+    "any": 32,
+    "mediumPlus": 30
+   },
+   "innateFlagged": 1,
+   "verdict": "reject",
+   "reasons": [
+    "Not deployed: mutant count 28, needs >= 30. Too few variants to trust yet. Dose it again."
+   ],
+   "seeds": 7,
+   "seedProgram": "mshta.exe",
+   "rule": "title: 'Foreign mshta.exe behaviour from incident 34c5c6c2'\nid: b0db2266-e993-54fd-bfe3-e221858c8292\nstatus: experimental\ndescription: 'Bred by Mithridate from 7 seed events of incident 34c5c6c2d57d. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1218.005\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: '.hta'\n    OriginalFileName: 'MSHTA.EXE'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "b0db2266-e993-54fd-bfe3-e221858c8292",
+   "certificate": "out/bench/certificates/T1218.005__mshta.json",
+   "seedRecall": 1,
+   "freshVariants": 28,
+   "ours": {
+    "tested": 28,
+    "caught": 28,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 28,
+    "caught": 12,
+    "recall": 0.42857142857142855
+   },
+   "sigmahqMediumPlus": {
+    "tested": 28,
+    "caught": 12,
+    "recall": 0.42857142857142855
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 4,
+    "caught": 0,
+    "recall": 0
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 4,
+     "ours": 4,
+     "sigmahq": 0,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 0,
+    "mediumRules": 3
+   },
+   "secondSample": {
+    "files": 2,
+    "events": 2,
+    "caught": 0,
+    "sameProgramEvents": 2,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 16,
+   "result": "ours better",
+   "ms": 99
+  },
+  {
+   "file": "T1218.005__otrf-mshta-javascript-sct.jsonl",
+   "technique": "T1218.005",
+   "events": 1,
+   "sigmahqOriginals": {
+    "any": 1,
+    "mediumPlus": 1
+   },
+   "innateFlagged": 1,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Not deployed: mutant count 28, needs >= 30. Too few variants to trust yet. Dose it again.",
+    "For comparison: Not deployed: new coverage over SigmaHQ 0, needs > 0. 0 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+   ],
+   "seeds": 1,
+   "seedProgram": "mshta.exe",
+   "rule": "title: 'Foreign mshta.exe behaviour from incident 3ecc88e7'\nid: e5529a50-e882-5de5-9d67-0e5632340a95\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 3ecc88e77f68. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1218.005\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: '.sct'\n    OriginalFileName: 'MSHTA.EXE'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "e5529a50-e882-5de5-9d67-0e5632340a95",
+   "certificate": "out/bench/certificates/T1218.005__otrf-mshta-javascript-sct.json",
+   "seedRecall": 1,
+   "freshVariants": 28,
+   "ours": {
+    "tested": 28,
+    "caught": 28,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 28,
+    "caught": 28,
+    "recall": 1
+   },
+   "sigmahqMediumPlus": {
+    "tested": 28,
+    "caught": 28,
+    "recall": 1
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 4,
+     "ours": 4,
+     "sigmahq": 4,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 0,
+    "mediumRules": 7
+   },
+   "secondSample": {
+    "files": 2,
+    "events": 40,
+    "caught": 0,
+    "sameProgramEvents": 36,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 0,
+   "result": "tie",
+   "ms": 129
+  },
+  {
+   "file": "T1218.005__otrf-mshta-vbscript-hta.jsonl",
+   "technique": "T1218.005",
+   "events": 1,
+   "sigmahqOriginals": {
+    "any": 1,
+    "mediumPlus": 1
+   },
+   "innateFlagged": 0,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Not deployed: mutant count 28, needs >= 30. Too few variants to trust yet. Dose it again.",
+    "For comparison: Not deployed: new coverage over SigmaHQ 0, needs > 0. 0 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+   ],
+   "seeds": 1,
+   "seedProgram": "mshta.exe",
+   "rule": "title: 'Foreign mshta.exe behaviour from incident 0deaaae9'\nid: 68938fac-fe55-5f93-9bd9-5bf4f71810bb\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 0deaaae938d0. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1218.005\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - 'CreateObject'\n        - 'Get-Service'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "68938fac-fe55-5f93-9bd9-5bf4f71810bb",
+   "certificate": "out/bench/certificates/T1218.005__otrf-mshta-vbscript-hta.json",
+   "seedRecall": 1,
+   "freshVariants": 28,
+   "ours": {
+    "tested": 28,
+    "caught": 28,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 28,
+    "caught": 28,
+    "recall": 1
+   },
+   "sigmahqMediumPlus": {
+    "tested": 28,
+    "caught": 28,
+    "recall": 1
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 4,
+     "ours": 4,
+     "sigmahq": 4,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 0,
+    "mediumRules": 7
+   },
+   "secondSample": {
+    "files": 2,
+    "events": 40,
+    "caught": 0,
+    "sameProgramEvents": 36,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 0,
+   "result": "tie",
+   "ms": 141
+  },
+  {
+   "file": "T1218.010__otrf-regsvr32-sct.jsonl",
+   "technique": "T1218.010",
+   "events": 1,
+   "sigmahqOriginals": {
+    "any": 1,
+    "mediumPlus": 1
+   },
+   "innateFlagged": 1,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Not deployed: new coverage over SigmaHQ 0, needs > 0. 0 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+   ],
+   "seeds": 1,
+   "seedProgram": "regsvr32.exe",
+   "rule": "title: 'Foreign regsvr32.exe behaviour from incident a68fb310'\nid: 6534ec2b-1274-5c55-99ce-7d0e27e22b5f\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident a68fb31063fe. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1218.010\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: '.sct'\n    ParentImage|endswith: '\\powershell.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "6534ec2b-1274-5c55-99ce-7d0e27e22b5f",
+   "certificate": "out/bench/certificates/T1218.010__otrf-regsvr32-sct.json",
+   "seedRecall": 1,
+   "freshVariants": 40,
+   "ours": {
+    "tested": 40,
+    "caught": 40,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 40,
+    "caught": 40,
+    "recall": 1
+   },
+   "sigmahqMediumPlus": {
+    "tested": 40,
+    "caught": 40,
+    "recall": 1
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 4,
+    "caught": 4,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 4,
+     "ours": 4,
+     "sigmahq": 4,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 0,
+    "mediumRules": 8
+   },
+   "secondSample": {
+    "files": 1,
+    "events": 26,
+    "caught": 6,
+    "sameProgramEvents": 13,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 0,
+   "result": "tie",
+   "ms": 171
+  },
+  {
+   "file": "T1218.010__regsvr32-scrobj.jsonl",
+   "technique": "T1218.010",
+   "events": 26,
+   "sigmahqOriginals": {
+    "any": 13,
+    "mediumPlus": 13
+   },
+   "innateFlagged": 5,
+   "verdict": "shadow",
+   "reasons": [
+    "Passed all 8 checks. Released to shadow: recorded, alerting off."
+   ],
+   "seeds": 9,
+   "seedProgram": "cmd.exe",
+   "rule": "title: 'Foreign cmd.exe behaviour from incident d941ef8c'\nid: a9410a4f-0c32-5c77-93b9-1437be340e10\nstatus: experimental\ndescription: 'Bred by Mithridate from 9 seed events of incident d941ef8c1094. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1218.010\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: 'atomics'\n    ParentImage|endswith: '\\powershell.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "a9410a4f-0c32-5c77-93b9-1437be340e10",
+   "certificate": "out/bench/certificates/T1218.010__regsvr32-scrobj.json",
+   "seedRecall": 1,
+   "freshVariants": 48,
+   "ours": {
+    "tested": 48,
+    "caught": 48,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 48,
+    "caught": 15,
+    "recall": 0.3125
+   },
+   "sigmahqMediumPlus": {
+    "tested": 48,
+    "caught": 15,
+    "recall": 0.3125
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 12,
+    "caught": 3,
+    "recall": 0.25
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 3,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 1,
+    "lowRules": 0,
+    "mediumRules": 3
+   },
+   "secondSample": {
+    "files": 1,
+    "events": 1,
+    "caught": 0,
+    "sameProgramEvents": 0,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 33,
+   "result": "ours better",
+   "ms": 405
+  },
+  {
+   "file": "T1218.011__rundll32-mshtml-and-dll.jsonl",
+   "technique": "T1218.011",
+   "events": 33,
+   "sigmahqOriginals": {
+    "any": 26,
+    "mediumPlus": 26
+   },
+   "innateFlagged": 8,
+   "verdict": "shadow",
+   "reasons": [
+    "Passed all 8 checks. Released to shadow: recorded, alerting off."
+   ],
+   "seeds": 5,
+   "seedProgram": "rundll32.exe",
+   "rule": "title: 'Foreign rundll32.exe behaviour from incident 4ff18302'\nid: 73a836f7-1e32-5727-b3a6-d4c3724da603\nstatus: experimental\ndescription: 'Bred by Mithridate from 5 seed events of incident 4ff183026dbc. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1218.011\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    OriginalFileName: 'RUNDLL32.EXE'\n    ParentImage|endswith: '\\cmd.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "73a836f7-1e32-5727-b3a6-d4c3724da603",
+   "certificate": "out/bench/certificates/T1218.011__rundll32-mshtml-and-dll.json",
+   "seedRecall": 1,
+   "freshVariants": 48,
+   "ours": {
+    "tested": 48,
+    "caught": 48,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 48,
+    "caught": 15,
+    "recall": 0.3125
+   },
+   "sigmahqMediumPlus": {
+    "tested": 48,
+    "caught": 15,
+    "recall": 0.3125
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 12,
+    "caught": 3,
+    "recall": 0.25
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 3,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 0,
+    "mediumRules": 4
+   },
+   "secondSample": {
+    "files": 0,
+    "events": 0,
+    "caught": 0,
+    "sameProgramEvents": 0,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 33,
+   "result": "ours better",
+   "ms": 74
+  },
+  {
+   "file": "T1490__shadow-copy-delete.jsonl",
+   "technique": "T1490",
+   "events": 12,
+   "sigmahqOriginals": {
+    "any": 7,
+    "mediumPlus": 7
+   },
+   "innateFlagged": 0,
+   "verdict": "shadow",
+   "reasons": [
+    "Passed all 8 checks. Released to shadow: recorded, alerting off."
+   ],
+   "seeds": 2,
+   "seedProgram": "cmd.exe",
+   "rule": "title: 'Foreign cmd.exe behaviour from incident ac73142b'\nid: c4eaeeea-ecd7-58e9-b6b6-8f16fbda611f\nstatus: experimental\ndescription: 'Bred by Mithridate from 2 seed events of incident ac73142bf18a. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1490\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: 'wbadmin'\n    ParentImage|endswith: '\\powershell.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "c4eaeeea-ecd7-58e9-b6b6-8f16fbda611f",
+   "certificate": "out/bench/certificates/T1490__shadow-copy-delete.json",
+   "seedRecall": 1,
+   "freshVariants": 44,
+   "ours": {
+    "tested": 44,
+    "caught": 44,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 44,
+    "caught": 14,
+    "recall": 0.3181818181818182
+   },
+   "sigmahqMediumPlus": {
+    "tested": 44,
+    "caught": 14,
+    "recall": 0.3181818181818182
+   },
+   "heldOutFamily": "pathalias",
+   "heldOutOurs": {
+    "tested": 8,
+    "caught": 8,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 8,
+    "caught": 2,
+    "recall": 0.25
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 8,
+     "ours": 8,
+     "sigmahq": 2,
+     "heldOut": true
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 1,
+    "lowRules": 0,
+    "mediumRules": 3
+   },
+   "secondSample": {
+    "files": 0,
+    "events": 0,
+    "caught": 0,
+    "sameProgramEvents": 0,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 30,
+   "result": "ours better",
+   "ms": 206
+  },
+  {
+   "file": "T1548.002__otrf-fodhelper.jsonl",
+   "technique": "T1548.002",
+   "events": 2,
+   "sigmahqOriginals": {
+    "any": 0,
+    "mediumPlus": 0
+   },
+   "innateFlagged": 0,
+   "verdict": "reject",
+   "reasons": [
+    "Not deployed: mutant recall 50.0%, needs >= 70.0%. Dosed with 28 fresh variants (seed set B). Survived 14.",
+    "Not deployed: mutant count 28, needs >= 30. Too few variants to trust yet. Dose it again."
+   ],
+   "seeds": 1,
+   "seedProgram": "fodhelper.exe",
+   "rule": "title: 'Foreign fodhelper.exe behaviour from incident 374a1b21'\nid: 3eb86602-2318-5ddd-a756-28f33e849dfb\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 374a1b215d44. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1548.002\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith: '\\powershell.exe'\n    Image|endswith: '\\fodhelper.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "3eb86602-2318-5ddd-a756-28f33e849dfb",
+   "certificate": "out/bench/certificates/T1548.002__otrf-fodhelper.json",
+   "seedRecall": 1,
+   "freshVariants": 28,
+   "ours": {
+    "tested": 28,
+    "caught": 14,
+    "recall": 0.5
+   },
+   "sigmahqAny": {
+    "tested": 28,
+    "caught": 4,
+    "recall": 0.14285714285714285
+   },
+   "sigmahqMediumPlus": {
+    "tested": 28,
+    "caught": 4,
+    "recall": 0.14285714285714285
+   },
+   "heldOutFamily": "rename",
+   "heldOutOurs": {
+    "tested": 14,
+    "caught": 0,
+    "recall": 0
+   },
+   "heldOutSigmahq": {
+    "tested": 14,
+    "caught": 4,
+    "recall": 0.2857142857142857
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 14,
+     "ours": 14,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "rename",
+     "tested": 14,
+     "ours": 0,
+     "sigmahq": 4,
+     "heldOut": true
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 0,
+    "mediumRules": 1
+   },
+   "secondSample": {
+    "files": 1,
+    "events": 20,
+    "caught": 1,
+    "sameProgramEvents": 2,
+    "sameProgramCaught": 1
+   },
+   "sigmahqMissedVariants": 24,
+   "result": "ours better",
+   "ms": 27
+  },
+  {
+   "file": "T1548.002__uac-bypass-fodhelper-eventvwr.jsonl",
+   "technique": "T1548.002",
+   "events": 20,
+   "sigmahqOriginals": {
+    "any": 9,
+    "mediumPlus": 4
+   },
+   "innateFlagged": 0,
+   "verdict": "reject",
+   "reasons": [
+    "Not deployed: mutant recall 50.0%, needs >= 70.0%. Dosed with 28 fresh variants (seed set B). Survived 14.",
+    "Not deployed: mutant count 28, needs >= 30. Too few variants to trust yet. Dose it again."
+   ],
+   "seeds": 1,
+   "seedProgram": "fodhelper.exe",
+   "rule": "title: 'Foreign fodhelper.exe behaviour from incident f0c4ed6b'\nid: 6b73e874-909b-5410-9e87-14b837f5ab33\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident f0c4ed6b601b. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1548.002\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith: '\\cmd.exe'\n    Image|endswith: '\\fodhelper.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "6b73e874-909b-5410-9e87-14b837f5ab33",
+   "certificate": "out/bench/certificates/T1548.002__uac-bypass-fodhelper-eventvwr.json",
+   "seedRecall": 1,
+   "freshVariants": 28,
+   "ours": {
+    "tested": 28,
+    "caught": 14,
+    "recall": 0.5
+   },
+   "sigmahqAny": {
+    "tested": 28,
+    "caught": 3,
+    "recall": 0.10714285714285714
+   },
+   "sigmahqMediumPlus": {
+    "tested": 28,
+    "caught": 3,
+    "recall": 0.10714285714285714
+   },
+   "heldOutFamily": "rename",
+   "heldOutOurs": {
+    "tested": 14,
+    "caught": 0,
+    "recall": 0
+   },
+   "heldOutSigmahq": {
+    "tested": 14,
+    "caught": 3,
+    "recall": 0.21428571428571427
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 14,
+     "ours": 14,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "rename",
+     "tested": 14,
+     "ours": 0,
+     "sigmahq": 3,
+     "heldOut": true
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 0,
+    "mediumRules": 1
+   },
+   "secondSample": {
+    "files": 1,
+    "events": 2,
+    "caught": 0,
+    "sameProgramEvents": 2,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 25,
+   "result": "ours better",
+   "ms": 33
+  },
+  {
+   "file": "T1562.001__defender-disable-atomics.jsonl",
+   "technique": "T1562.001",
+   "events": 21,
+   "sigmahqOriginals": {
+    "any": 15,
+    "mediumPlus": 15
+   },
+   "innateFlagged": 4,
+   "verdict": "shadow",
+   "reasons": [
+    "Passed all 8 checks. Released to shadow: recorded, alerting off."
+   ],
+   "seeds": 3,
+   "seedProgram": "reg.exe",
+   "rule": "title: 'Foreign reg.exe behaviour from incident 369040e9'\nid: b4e90cc4-43fd-5025-858f-d6790906b6ad\nstatus: experimental\ndescription: 'Bred by Mithridate from 3 seed events of incident 369040e9dd76. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1562.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains: 'REG_DWORD'\n    Image|endswith: '\\reg.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "b4e90cc4-43fd-5025-858f-d6790906b6ad",
+   "certificate": "out/bench/certificates/T1562.001__defender-disable-atomics.json",
+   "seedRecall": 1,
+   "freshVariants": 52,
+   "ours": {
+    "tested": 52,
+    "caught": 40,
+    "recall": 0.7692307692307693
+   },
+   "sigmahqAny": {
+    "tested": 52,
+    "caught": 12,
+    "recall": 0.23076923076923078
+   },
+   "sigmahqMediumPlus": {
+    "tested": 52,
+    "caught": 12,
+    "recall": 0.23076923076923078
+   },
+   "heldOutFamily": "rename",
+   "heldOutOurs": {
+    "tested": 12,
+    "caught": 0,
+    "recall": 0
+   },
+   "heldOutSigmahq": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 4,
+     "ours": 4,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 0,
+     "sigmahq": 12,
+     "heldOut": true
+    },
+    {
+     "family": "argorder",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "backtick",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 0,
+    "events": 6313,
+    "upper95": 0.0004752098843655948,
+    "method": "rule-of-three",
+    "weightedHits": 0,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 0,
+    "mediumPlus": 0,
+    "lowRules": 0,
+    "mediumRules": 2
+   },
+   "secondSample": {
+    "files": 1,
+    "events": 4,
+    "caught": 0,
+    "sameProgramEvents": 0,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 40,
+   "result": "ours better",
+   "ms": 206
+  },
+  {
+   "file": "T1562.001__defender-tamper.jsonl",
+   "technique": "T1562.001",
+   "events": 4,
+   "sigmahqOriginals": {
+    "any": 4,
+    "mediumPlus": 4
+   },
+   "innateFlagged": 0,
+   "verdict": "known",
+   "reasons": [
+    "Known. The existing rules already catch the original incident, so this rule was bred for the benchmark only and is not deployed.",
+    "For comparison: Not deployed: holdout false positives 1 of 6,313, needs <= 0. 1 hits on 6,313 unique benign holdout events; 7.51 per 10k (95% upper, clopper-pearson).",
+    "For comparison: Not deployed: new coverage over SigmaHQ 0, needs > 0. 0 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+   ],
+   "seeds": 3,
+   "seedProgram": "powershell.exe",
+   "rule": "title: 'Foreign powershell.exe behaviour from incident 2ec4f7d0'\nid: 177f32b7-b91c-59d7-88fd-51001a7187a8\nstatus: experimental\ndescription: 'Bred by Mithridate from 3 seed events of incident 2ec4f7d0e453. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.2.0 (response seed 1)'\ntags:\n  - attack.t1562.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    OriginalFileName: 'PowerShell.EXE'\n    ParentImage|endswith: '\\cmd.exe'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n",
+   "ruleId": "177f32b7-b91c-59d7-88fd-51001a7187a8",
+   "certificate": "out/bench/certificates/T1562.001__defender-tamper.json",
+   "seedRecall": 1,
+   "freshVariants": 64,
+   "ours": {
+    "tested": 64,
+    "caught": 64,
+    "recall": 1
+   },
+   "sigmahqAny": {
+    "tested": 64,
+    "caught": 64,
+    "recall": 1
+   },
+   "sigmahqMediumPlus": {
+    "tested": 64,
+    "caught": 55,
+    "recall": 0.859375
+   },
+   "heldOutFamily": "encode",
+   "heldOutOurs": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "heldOutSigmahq": {
+    "tested": 12,
+    "caught": 12,
+    "recall": 1
+   },
+   "perFamily": [
+    {
+     "family": "case",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "caret",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "psparam",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "whitespace",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "pathalias",
+     "tested": 4,
+     "ours": 4,
+     "sigmahq": 4,
+     "heldOut": false
+    },
+    {
+     "family": "rename",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    },
+    {
+     "family": "argorder",
+     "tested": 0,
+     "ours": 0,
+     "sigmahq": 0,
+     "heldOut": false
+    },
+    {
+     "family": "encode",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": true
+    },
+    {
+     "family": "backtick",
+     "tested": 12,
+     "ours": 12,
+     "sigmahq": 12,
+     "heldOut": false
+    }
+   ],
+   "holdoutOurs": {
+    "hits": 1,
+    "events": 6313,
+    "upper95": 0.0007512209882486317,
+    "method": "clopper-pearson",
+    "weightedHits": 1,
+    "weightedEvents": 7356
+   },
+   "holdoutSigmahqFiringRules": {
+    "lowGroup": 10,
+    "mediumPlus": 0,
+    "lowRules": 1,
+    "mediumRules": 7
+   },
+   "secondSample": {
+    "files": 1,
+    "events": 21,
+    "caught": 0,
+    "sameProgramEvents": 0,
+    "sameProgramCaught": 0
+   },
+   "sigmahqMissedVariants": 0,
+   "result": "tie",
+   "ms": 365
+  }
+ ]
+}

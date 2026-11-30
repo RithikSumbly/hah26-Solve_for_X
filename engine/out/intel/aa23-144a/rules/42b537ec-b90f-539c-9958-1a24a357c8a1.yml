@@ -1,0 +1,18 @@
+title: 'Foreign xcopy.exe behaviour from incident 2d8f5da9'
+id: 42b537ec-b90f-539c-9958-1a24a357c8a1
+status: experimental
+description: 'Bred by Mithridate from 1 seed event of incident 2d8f5da9967c. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'
+author: 'Mithridate engine 0.4.2 (response seed 1)'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains: 'REDACTED'
+  selection_alt1:
+    - OriginalFileName: 'xcopy.exe'
+    - CommandLine|contains: 'xcopy'
+  condition: selection and selection_alt1
+falsepositives:
+  - 'None in benign training events (negative selection). Holdout results are in the certificate.'
+level: medium

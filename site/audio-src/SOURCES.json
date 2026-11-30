@@ -1,0 +1,101 @@
+[
+ {
+  "id": "482167",
+  "title": "Underwater Ambience.wav",
+  "author": "Tim_Verberne",
+  "url": "https://freesound.org/people/Tim_Verberne/sounds/482167/",
+  "licence": "CC0 1.0 (checked on the sound's own page, 2026-11-29)",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "used_for": "bed_water_a, bed_water_b, swirl",
+  "processing": "hydrophone ambience, two disjoint windows plus a livelier band",
+  "fetched_from": "https://cdn.freesound.org/previews/ (hq ogg preview, lossy)"
+ },
+ {
+  "id": "484187",
+  "title": "Underwater Movement.wav",
+  "author": "Tim_Verberne",
+  "url": "https://freesound.org/people/Tim_Verberne/sounds/484187/",
+  "licence": "CC0 1.0 (checked on the sound's own page, 2026-11-29)",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "used_for": "swish_1..3",
+  "processing": "hydrophone movement bursts, attack softened (pressure shifts)",
+  "fetched_from": "https://cdn.freesound.org/previews/ (hq ogg preview, lossy)"
+ },
+ {
+  "id": "234918",
+  "title": "ambient low hum (aircon)",
+  "author": "TimBahrij",
+  "url": "https://freesound.org/people/TimBahrij/sounds/234918/",
+  "licence": "CC0 1.0 (checked on the sound's own page, 2026-11-29)",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "used_for": "bed_room",
+  "processing": "warm room tone, notched at mains harmonics, lowpassed 1.5 kHz",
+  "fetched_from": "https://cdn.freesound.org/previews/ (hq ogg preview, lossy)"
+ },
+ {
+  "id": "395556",
+  "title": "Single Water Bubbles",
+  "author": "Kinoton",
+  "url": "https://freesound.org/people/Kinoton/sounds/395556/",
+  "licence": "CC0 1.0 (checked on the sound's own page, 2026-11-29)",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "used_for": "bubble_1..6",
+  "processing": "six single bubbles sliced from the decanter recording",
+  "fetched_from": "https://cdn.freesound.org/previews/ (hq ogg preview, lossy)"
+ },
+ {
+  "id": "404477",
+  "title": "Glass Clink.wav",
+  "author": "Trainscough5407",
+  "url": "https://freesound.org/people/Trainscough5407/sounds/404477/",
+  "licence": "CC0 1.0 (checked on the sound's own page, 2026-11-29)",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "used_for": "glass_a",
+  "processing": "certificate clink, highs tamed at 8.5 kHz",
+  "fetched_from": "https://cdn.freesound.org/previews/ (hq ogg preview, lossy)"
+ },
+ {
+  "id": "738633",
+  "title": "glasses clinking",
+  "author": "waheegle",
+  "url": "https://freesound.org/people/waheegle/sounds/738633/",
+  "licence": "CC0 1.0 (checked on the sound's own page, 2026-11-29)",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "used_for": "glass_b",
+  "processing": "second clink, lowpassed 5.2 kHz",
+  "fetched_from": "https://cdn.freesound.org/previews/ (hq ogg preview, lossy)"
+ },
+ {
+  "id": "22438",
+  "title": "Drip.wav",
+  "author": "Lunardrive",
+  "url": "https://freesound.org/people/Lunardrive/sounds/22438/",
+  "licence": "CC0 1.0 (checked on the sound's own page, 2026-11-29)",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "used_for": "drop_a",
+  "processing": "droplet, lowpassed 3.4 kHz",
+  "fetched_from": "https://cdn.freesound.org/previews/ (hq ogg preview, lossy)"
+ },
+ {
+  "id": "425209",
+  "title": "water_drop.wav",
+  "author": "velkstar",
+  "url": "https://freesound.org/people/velkstar/sounds/425209/",
+  "licence": "CC0 1.0 (checked on the sound's own page, 2026-11-29)",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "used_for": "drop_b",
+  "processing": "droplet, lowpassed 3.4 kHz",
+  "fetched_from": "https://cdn.freesound.org/previews/ (hq ogg preview, lossy)"
+ },
+ {
+  "id": "315931",
+  "title": "viscous liquid fall in.aiff",
+  "author": "bevibeldesign",
+  "url": "https://freesound.org/people/bevibeldesign/sounds/315931/",
+  "licence": "CC0 1.0 (checked on the sound's own page, 2026-11-29)",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "used_for": "viscous",
+  "processing": "viscous drop (author slowed a drip), lowpassed 2.6 kHz",
+  "fetched_from": "https://cdn.freesound.org/previews/ (hq ogg preview, lossy)"
+ }
+]

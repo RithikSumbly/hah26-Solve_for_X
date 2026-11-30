@@ -1,0 +1,16 @@
+@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("/fonts/newsreader-latin.woff2") format("woff2"); font-weight: 200 800; font-display: optional; }
+@font-face { font-family: "Martian Mono"; src: url("/fonts/martian-mono-latin.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+body { margin: 0; background: #F2EAE3; }
+.docs-bar { display: flex; gap: 24px; align-items: center; padding: 14px 24px; background: #140B10; color: #EADFD8; font: 400 14px/1.4 "Hanken Grotesk", sans-serif; }
+.docs-bar a { color: #F2EAE3; min-height: 44px; display: inline-flex; align-items: center; }
+.docs-bar span { color: rgba(242, 234, 227, 0.62); }
+.docs-bar code { font: 12px "Martian Mono", monospace; }
+/* Redoc's sample highlighter ships green strings, a red boolean and a blue number. The brand has none of them:
+   samples use the bible's tokens on the plasma right panel (blush strings, ivory keys and numbers, pearl literals). */
+#redoc .token.string, #redoc .token.char, #redoc .token.attr-name, #redoc .token.selector, #redoc .token.builtin, #redoc .token.inserted, #redoc .token.attr-value, #redoc .token.regex { color: #C98E8B !important; }
+#redoc .token.property, #redoc .token.tag, #redoc .token.number, #redoc .token.constant, #redoc .token.symbol, #redoc .token.property.string { color: #F2EAE3 !important; }
+#redoc .token.boolean, #redoc .token.keyword, #redoc .token.variable, #redoc .token.url, #redoc .token.entity, #redoc .token.operator, #redoc .token.atrule { color: #EADFD8 !important; font-style: italic; }
+#redoc .token.deleted, #redoc .token.important { color: #C98E8B !important; }
+#redoc .token.comment, #redoc .token.prolog, #redoc .token.doctype, #redoc .token.cdata { color: rgba(242, 234, 227, 0.62) !important; }
+#redoc .token + a, #redoc .token + a:visited { color: #F2EAE3 !important; }

@@ -1,0 +1,917 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background: var(--plasma-0);
+  color: var(--ivory);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scrollbar-color: var(--plasma-2) var(--plasma-0);
+  scrollbar-width: thin;
+  /* scenes fill their copy as they are entered; on phones the copy is bottom-aligned, so browser scroll
+     anchoring would jump the page back a scene when it grows. The world is fixed, so nothing needs anchoring. */
+  overflow-anchor: none;
+}
+body {
+  margin: 0;
+  background: var(--plasma-0);
+  font-family: var(--font-ui);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+::selection { background: rgba(234, 223, 216, 0.28); color: var(--ivory); }
+a { color: inherit; text-decoration-color: var(--ivory-line); text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--ivory-2); }
+:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; border-radius: 2px; }
+button { font: inherit; color: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ------------------------------------------------------------------ the world */
+#world {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100lvh;
+  display: block;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 900ms var(--ease);
+}
+.gl-ready #world { opacity: 1; }
+#fallback-world { display: none; }
+.no-gl #world { display: none; }
+.no-gl #fallback-world {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(60% 50% at 62% 40%, rgba(42, 21, 32, 0.95), transparent 70%),
+    radial-gradient(40% 30% at 30% 70%, rgba(201, 142, 139, 0.07), transparent 70%),
+    var(--plasma-0);
+}
+.no-gl #fallback-world svg { position: absolute; right: 9vw; top: 22vh; width: min(30vw, 340px); height: auto; opacity: 0.32; transition: left 600ms var(--ease), right 600ms var(--ease); }
+.no-gl[data-scene="antibody"] #fallback-world svg { right: auto; left: 12vw; opacity: 0.5; }
+@media (max-width: 760px) { .no-gl #fallback-world svg { right: 50%; transform: translateX(50%); top: 10vh; width: 46vw; } }
+
+/* ------------------------------------------------------------------ curtain: one drop of gold diffusing */
+#curtain {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  transition: opacity 1100ms var(--ease), visibility 0s linear 1100ms;
+}
+#curtain.lift { opacity: 0; visibility: hidden; pointer-events: none; }
+.curtain-drop { width: min(46vmin, 360px); height: auto; overflow: visible; }
+.curtain-drop .drop-halo { transition: r 600ms var(--ease); }
+.curtain-line {
+  /* a sentence, not a log line: the UI face (mono is for command lines, hashes and live numbers) */
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--t-small);
+  color: var(--ivory-2);
+  min-height: 1.6em;
+}
+
+/* ------------------------------------------------------------------ header */
+.bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px var(--gutter);
+  pointer-events: none;
+}
+.bar > * { pointer-events: auto; }
+/* keeps the wordmark and controls legible over copy scrolling beneath; same plasma, deepened */
+.bar::before { content: ''; position: absolute; inset: 0 0 -36px; background: linear-gradient(var(--plasma-0) 38%, transparent); opacity: 0.92; pointer-events: none; z-index: -1; transition: bottom 600ms var(--ease), opacity 600ms var(--ease); }
+.bar.over::before { bottom: -64px; background: linear-gradient(var(--plasma-0) 46%, rgba(20, 11, 16, 0.7) 70%, transparent); opacity: 0.96; }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.mark { display: inline-block; width: 26px; height: 26px; }
+.mark svg { width: 100%; height: 100%; display: block; }
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 420;
+  letter-spacing: -0.005em;
+  color: var(--ivory);
+}
+.bar-controls { display: flex; gap: 10px; }
+
+/* controls are membranes of the world's material: plasma-2 with soft refraction, never a glass card */
+.ctl {
+  position: relative;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(70% 70% at 38% 30%, rgba(234, 223, 216, 0.07), transparent 60%),
+    radial-gradient(100% 100% at 50% 50%, rgba(42, 21, 32, 0.92) 55%, rgba(30, 16, 23, 0.96));
+  box-shadow:
+    inset 0 1px 0 rgba(234, 223, 216, 0.1),
+    inset 0 -1px 2px rgba(20, 11, 16, 0.6),
+    0 0 0 1px rgba(201, 142, 139, 0.16);
+  transition: transform 400ms var(--ease), box-shadow 400ms var(--ease);
+}
+.ctl:hover { box-shadow: inset 0 1px 0 rgba(234, 223, 216, 0.16), inset 0 -1px 2px rgba(20, 11, 16, 0.6), 0 0 0 1px rgba(234, 223, 216, 0.3); }
+.ctl:active { transform: scale(0.95); }
+.glyph { width: 22px; height: 22px; fill: none; stroke: var(--ivory); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+#sound-toggle .wave { opacity: 0; transition: opacity 400ms var(--ease); }
+#sound-toggle .mute { opacity: 0.85; transition: opacity 400ms var(--ease); }
+#sound-toggle[aria-pressed="true"] .wave { opacity: 1; }
+#sound-toggle[aria-pressed="true"] .mute { opacity: 0; }
+#menu-toggle .m1, #menu-toggle .m2 { transition: transform 500ms var(--ease); transform-origin: 12px 12px; }
+#menu-toggle[aria-expanded="true"] .m1 { transform: translateY(3px) rotate(45deg); }
+#menu-toggle[aria-expanded="true"] .m2 { transform: translateY(-3px) rotate(-45deg); }
+
+/* ------------------------------------------------------------------ menu: plasma, opened by the same liquid wipe */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  align-content: center;
+  padding: 0 var(--gutter);
+  background: radial-gradient(90% 80% at 30% 40%, rgba(30, 16, 23, 0.9), rgba(20, 11, 16, 0.94));
+  opacity: 0;
+  transition: opacity 600ms var(--ease);
+}
+main, .foot { transition: opacity 500ms var(--ease); }
+.menu-open main, .menu-open .foot { opacity: 0; }
+.menu.open { opacity: 1; }
+.menu[hidden] { display: none; }
+.menu-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15em; }
+.menu-list a {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem);
+  font-weight: 340;
+  line-height: 1.12;
+  text-decoration: none;
+  color: var(--ivory-2);
+  transition: color 300ms var(--ease);
+}
+.menu-list a:hover, .menu-list a:focus-visible, .menu-list a[aria-current="true"] { color: var(--ivory); }
+.menu-foot { margin-top: 2.4em; display: flex; gap: 1.6em; font-size: var(--t-small); color: var(--ivory-3); }
+
+/* ------------------------------------------------------------------ scenes */
+main { position: relative; z-index: 2; }
+.scene {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  padding: 0 var(--gutter);
+  pointer-events: none;
+}
+.scene.tall { min-height: 130svh; align-items: start; }
+.scene.taller { min-height: 170svh; align-items: start; }
+.scene .copy {
+  grid-column: 1;
+  pointer-events: auto;
+  max-width: 34rem;
+  padding: 18vh 0 10vh;
+}
+.scene.tall .copy, .scene.taller .copy { position: sticky; top: 0; padding-top: 16vh; }
+.scene .copy.wide { max-width: 40rem; }
+.scene.flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.scene.flip .copy { grid-column: 2; justify-self: end; }
+#s-open .copy { padding-top: 12vh; grid-column: 1 / span 2; max-width: 44rem; }
+#s-open .display { max-width: 13.5em; }
+
+.copy > * { transition: opacity 900ms var(--ease), transform 900ms var(--ease); }
+.scene:not(.in) .copy > * { opacity: 0; transform: translateY(14px); }
+.scene.in .copy > *:nth-child(2) { transition-delay: 90ms; }
+.scene.in .copy > *:nth-child(3) { transition-delay: 180ms; }
+.scene.in .copy > *:nth-child(n+4) { transition-delay: 260ms; }
+
+.display {
+  font-family: var(--font-display);
+  font-size: var(--t-display);
+  font-weight: 330;
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+  font-optical-sizing: auto;
+  margin: 0 0 0.42em;
+  max-width: 12.5em;
+  text-wrap: balance;
+}
+.head {
+  font-family: var(--font-display);
+  font-size: var(--t-head);
+  font-weight: 350;
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  font-optical-sizing: auto;
+  margin: 0 0 0.5em;
+  max-width: 14em;
+  text-wrap: balance;
+}
+.lede {
+  font-size: var(--t-lede);
+  line-height: 1.55;
+  color: var(--ivory-2);
+  margin: 0 0 1.4em;
+  max-width: 33em;
+  text-wrap: pretty;
+}
+.hint { font-size: var(--t-small); color: var(--ivory-2); max-width: 30em; margin: 0 0 1.6em; }
+.num { font-family: var(--font-mono); font-stretch: 87.5%; font-variant-numeric: tabular-nums; }
+.cmd {
+  display: block;
+  font-family: var(--font-mono);
+  font-stretch: 85%;
+  font-size: var(--t-mono);
+  line-height: 1.65;
+  color: var(--pearl);
+  word-break: break-all;
+  white-space: pre-wrap;
+  max-height: 11.55em;
+  overflow: hidden;
+  /* fixed lengths, so only a command long enough to reach the clamp fades; shorter ones stay whole */
+  -webkit-mask-image: linear-gradient(#000 9.9em, transparent 11.55em);
+  mask-image: linear-gradient(#000 9.9em, transparent 11.55em);
+}
+.cmd.small { font-size: 0.75rem; max-height: 6.6em; }
+.cmd.full { max-height: none; -webkit-mask-image: none; mask-image: none; }
+
+/* the in-world sound invitation */
+.invite {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: none;
+  padding: 6px 0;
+  cursor: pointer;
+  color: var(--ivory-2);
+  font-size: var(--t-small);
+}
+.invite .glyph { width: 20px; height: 20px; stroke: var(--ivory-2); }
+.invite:hover { color: var(--ivory); }
+.invite[hidden] { display: none; }
+
+/* specimen of the attack */
+.specimen { margin: 0 0 1.4em; }
+.specimen .cmd { margin-bottom: 1.1em; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8em 1.6em; margin: 0; }
+.facts div { min-width: 0; }
+.facts dt, .counters dt, .report dt { font-size: 0.8125rem; color: var(--ivory-3); margin: 0 0 0.2em; }
+.facts dd { margin: 0; font-size: 0.8125rem; color: var(--ivory); overflow-wrap: anywhere; }
+.provenance { font-family: var(--font-mono); font-stretch: 85%; font-size: 0.71875rem; color: var(--ivory-2); margin: 0.9em 0 0; overflow-wrap: anywhere; }
+.reasons { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5em; font-size: var(--t-small); color: var(--ivory-2); }
+.reasons li { display: grid; grid-template-columns: 1.1em 1fr; gap: 0.5em; }
+.reasons li::before { content: ''; width: 6px; height: 6px; margin-top: 0.55em; border-radius: 50%; background: var(--pearl-fade); }
+
+/* germinal centre counters */
+.counters { display: flex; gap: clamp(1.4em, 3vw, 2.8em); margin: 0 0 1.4em; }
+.counters dd { margin: 0; }
+.num.big { font-size: var(--t-num); font-weight: 300; line-height: 1; color: var(--ivory); }
+.destroyed { margin: 0 0 1.2em; }
+.verdict { font-family: var(--font-display); font-size: 1.32rem; font-weight: 380; line-height: 1.3; margin: 0 0 0.4em; }
+.doseline { font-size: 0.8125rem; color: var(--ivory-2); min-height: 1.4em; }
+/* the generation line is a sentence about the counters above, so it reads in the UI face, numbers tabular */
+.doseline.num { font-family: var(--font-ui); font-stretch: normal; font-variant-numeric: tabular-nums; }
+
+/* the antibody */
+.conditions { list-style: none; margin: 0 0 1.2em; padding: 0; display: grid; gap: 0.35em; counter-reset: c; }
+.conditions li {
+  font-family: var(--font-mono);
+  font-stretch: 85%;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--pearl);
+  padding: 0.35em 0.6em 0.35em 0;
+  cursor: default;
+  border-radius: 2px;
+  transition: color 300ms var(--ease);
+  overflow-wrap: anywhere;
+}
+.conditions li .field { color: var(--gold-hi); }
+.conditions li:hover, .conditions li:focus-visible, .conditions li.lit { color: var(--ivory); }
+.rule { margin: 0 0 1.4em; }
+.rule summary { cursor: pointer; font-size: var(--t-small); color: var(--ivory-2); list-style: none; display: inline-flex; gap: 0.5em; align-items: center; }
+.rule summary::-webkit-details-marker { display: none; }
+.rule summary::before { content: ''; width: 7px; height: 7px; border-right: 1.4px solid var(--ivory-2); border-bottom: 1.4px solid var(--ivory-2); transform: rotate(-45deg); transition: transform 300ms var(--ease); }
+.rule[open] summary::before { transform: rotate(45deg); }
+.yaml {
+  margin: 0.8em 0 0;
+  font-family: var(--font-mono);
+  font-stretch: 85%;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--pearl);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 22em;
+  overflow: auto;
+}
+.yaml .k { color: var(--gold); }
+.report { display: grid; grid-template-columns: 1fr; gap: 0.7em; margin: 0 0 1.2em; }
+.report div { display: grid; grid-template-columns: 8.5em 1fr; gap: 1em; align-items: baseline; }
+.report dd { margin: 0; font-size: 0.8125rem; overflow-wrap: anywhere; }
+.families { width: 100%; border-collapse: collapse; font-size: 0.75rem; margin: 0 0 1.2em; }
+.families th { text-align: left; font-weight: 500; color: var(--ivory-3); padding: 0 0 0.4em; font-family: var(--font-ui); font-size: 0.75rem; }
+.families td { padding: 0.28em 0; font-family: var(--font-mono); font-stretch: 85%; border-top: 1px solid var(--ivory-line); }
+.families td.zero { color: var(--ivory-3); }
+.families tr.held td:first-child::after { content: ' held out'; color: var(--ivory-3); font-family: var(--font-ui); }
+.verdict-line { font-family: var(--font-display); font-size: 1.5rem; font-weight: 380; line-height: 1.25; margin: 0; }
+
+/* release */
+.rings { list-style: none; margin: 0 0 1.2em; padding: 0; display: flex; gap: 1.6em; font-size: var(--t-small); color: var(--ivory-3); }
+.rings li { display: inline-flex; align-items: center; gap: 0.55em; transition: color 500ms var(--ease); }
+.ring-dot { width: 10px; height: 10px; border-radius: 50%; border: 1.4px solid var(--ivory-3); transition: all 500ms var(--ease); }
+.rings li.done { color: var(--ivory-2); }
+.rings li.done .ring-dot { background: var(--ivory-2); border-color: var(--ivory-2); }
+.rings li.current { color: var(--ivory); }
+.rings li.current .ring-dot { background: var(--ivory); border-color: var(--ivory); }
+.rings li.pending { color: var(--ivory); }
+.rings li.pending .ring-dot { border-color: var(--gold); background: transparent; }
+.gate-line { font-size: var(--t-small); color: var(--ivory-2); margin: 0 0 1.4em; min-height: 1.5em; }
+.approve-wrap { display: flex; align-items: center; gap: 1.4em; flex-wrap: wrap; margin: 0 0 1em; }
+
+/* a button that commits a defence: a gold outline; the hold traces gold around it, never a fill */
+.commit {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 0.95em 1.6em;
+  cursor: pointer;
+  color: var(--ivory);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.4px rgba(232, 176, 75, 0.55);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: box-shadow 400ms var(--ease), color 400ms var(--ease), opacity 400ms var(--ease);
+}
+.commit:hover { box-shadow: inset 0 0 0 1.4px var(--gold); }
+.commit[disabled] { opacity: 0.4; cursor: default; }
+.commit .commit-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from -90deg, var(--gold-hi) calc(var(--hold, 0) * 360deg), transparent 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  padding: 2px;
+}
+.commit-label { position: relative; }
+.commit.done { box-shadow: inset 0 0 0 1.4px var(--gold); cursor: default; }
+.act {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.85em 1.5em;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ivory);
+  background: radial-gradient(120% 140% at 40% 20%, rgba(234, 223, 216, 0.06), transparent 60%), rgba(42, 21, 32, 0.9);
+  box-shadow: inset 0 1px 0 rgba(234, 223, 216, 0.1), 0 0 0 1px rgba(234, 223, 216, 0.22);
+  transition: box-shadow 300ms var(--ease), opacity 300ms var(--ease);
+}
+.act:hover { box-shadow: inset 0 1px 0 rgba(234, 223, 216, 0.14), 0 0 0 1px rgba(234, 223, 216, 0.45); }
+.act[disabled] { opacity: 0.4; cursor: default; }
+.quiet {
+  border: 0;
+  background: none;
+  padding: 0.5em 0;
+  cursor: pointer;
+  color: var(--ivory-2);
+  font-size: var(--t-small);
+  text-decoration: underline;
+  text-decoration-color: var(--ivory-line);
+  text-underline-offset: 0.25em;
+}
+.quiet:hover { color: var(--ivory); text-decoration-color: var(--ivory-2); }
+.quiet[hidden] { display: none; }
+.approved { font-size: var(--t-small); color: var(--ivory-2); min-height: 1.5em; margin: 0; }
+
+/* your dose */
+.field-label { display: block; font-size: 0.8125rem; color: var(--ivory-3); margin: 0 0 0.5em; }
+.dose-input {
+  width: 100%;
+  resize: vertical;
+  min-height: 7.5em;
+  font-family: var(--font-mono);
+  font-stretch: 85%;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--pearl);
+  caret-color: var(--ivory);
+  padding: 1em 1.1em;
+  border: 0;
+  border-radius: 14px;
+  background: radial-gradient(120% 120% at 30% 0%, rgba(234, 223, 216, 0.04), transparent 60%), rgba(30, 16, 23, 0.9);
+  box-shadow: inset 0 1px 0 rgba(234, 223, 216, 0.08), inset 0 0 0 1px rgba(201, 142, 139, 0.18);
+}
+.dose-input:focus { outline: none; box-shadow: inset 0 1px 0 rgba(234, 223, 216, 0.1), inset 0 0 0 1.5px var(--ivory-2); }
+.dose-verdict { font-family: var(--font-display); font-size: 1.32rem; font-weight: 380; min-height: 1.7em; margin: 0.7em 0 0.6em; }
+.dose-actions { display: flex; align-items: center; gap: 1.3em; flex-wrap: wrap; margin: 0 0 1.2em; }
+.injection { margin-top: 0.4em; }
+
+/* memory */
+.memory { list-style: none; margin: 0 0 1.6em; padding: 0; display: grid; gap: 1.1em; }
+.memory li { display: grid; grid-template-columns: 30px 1fr; gap: 0.9em; align-items: start; }
+.memory .ab-mark { width: 30px; height: 30px; }
+.memory .ab-title { font-family: var(--font-display); font-size: 1.18rem; font-weight: 400; line-height: 1.25; margin: 0 0 0.25em; }
+.memory .ab-meta { font-family: var(--font-mono); font-stretch: 85%; font-size: 0.75rem; color: var(--ivory-2); line-height: 1.6; overflow-wrap: anywhere; }
+.memory .ok { color: var(--ivory); }
+.nw { white-space: nowrap; }
+.memory .ok svg { display: inline-block; width: 13px; height: 13px; margin-right: 0.4em; vertical-align: -0.12em; fill: none; stroke: var(--ivory); stroke-width: 1.6; }
+.rerun { display: flex; align-items: center; gap: 1.2em; flex-wrap: wrap; }
+.injection .cmd { word-break: normal; overflow-wrap: anywhere; }
+.rerun-line { font-size: 0.75rem; color: var(--ivory-2); margin: 0; overflow-wrap: anywhere; }
+
+/* footer */
+.foot {
+  position: relative;
+  z-index: 2;
+  padding: 10vh var(--gutter) 7vh;
+  font-size: 0.8125rem;
+  color: var(--ivory-3);
+  max-width: 56rem;
+}
+.foot p { margin: 0 0 0.6em; }
+
+/* the cell tooltip: a membrane of plasma reading out a real command line */
+.cell-tip {
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 30;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 0.85em 1em 0.9em;
+  border-radius: 16px;
+  pointer-events: none;
+  background: radial-gradient(120% 140% at 30% 0%, rgba(234, 223, 216, 0.06), transparent 55%), rgba(30, 16, 23, 0.94);
+  box-shadow: inset 0 1px 0 rgba(234, 223, 216, 0.1), 0 0 0 1px rgba(234, 223, 216, 0.12);
+  opacity: 0;
+  transform: translate3d(var(--tx, 0), var(--ty, 0), 0) scale(0.97);
+  transition: opacity 260ms var(--ease), transform 260ms var(--ease);
+}
+.cell-tip.show { opacity: 1; transform: translate3d(var(--tx, 0), var(--ty, 0), 0) scale(1); }
+.cell-tip[hidden] { display: none; }
+.tip-image { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--ivory); margin-bottom: 0.35em; }
+.tip-cmd { display: block; font-family: var(--font-mono); font-stretch: 85%; font-size: 0.75rem; line-height: 1.55; color: var(--pearl); word-break: break-all; max-height: 7.8em; overflow: hidden; }
+.tip-meta { display: block; margin-top: 0.5em; font-family: var(--font-mono); font-stretch: 85%; font-size: 0.6875rem; color: var(--ivory-3); }
+
+.fps { position: fixed; left: 12px; bottom: 10px; z-index: 40; font-family: var(--font-mono); font-size: 11px; color: var(--ivory-3); pointer-events: none; }
+
+/* annotation leader lines (cyan only for the attack) */
+.leaders { position: fixed; inset: 0; z-index: 3; pointer-events: none; width: 100vw; height: 100vh; overflow: visible; }
+.leaders path { fill: none; stroke-width: 1; }
+.leaders .attack { stroke: var(--cyan); stroke-opacity: 0.55; }
+.leaders .ours { stroke: var(--gold); stroke-opacity: 0.55; }
+.leaders .self { stroke: var(--pearl); stroke-opacity: 0.4; }
+
+/* ------------------------------------------------------------------ phone */
+@media (max-width: 760px) {
+  .scene, .scene.flip { grid-template-columns: minmax(0, 1fr); align-items: end; }
+  .scene .copy, .scene.flip .copy { grid-column: 1; justify-self: stretch; max-width: none; padding: 52svh 0 9svh; }
+  .scene.tall .copy, .scene.taller .copy { position: relative; padding-top: 50svh; }
+  #s-open .copy { padding-top: 46svh; }
+  .display { font-size: clamp(2.2rem, 9.2vw, 3rem); }
+  .head { font-size: clamp(1.8rem, 7.4vw, 2.4rem); }
+  .counters { gap: 1.2em; }
+  .rings { gap: 1.1em; flex-wrap: wrap; }
+  .bar { padding: 12px 16px; }
+  .report div { grid-template-columns: minmax(0, 1fr); gap: 0.15em; }
+  .proof p { grid-template-columns: 3.6em minmax(0, 1fr); }
+}
+
+/* ------------------------------------------------------------------ reduced motion: same information, no travel */
+@media (prefers-reduced-motion: reduce) {
+  .copy > *, .menu, #curtain, #world, .cell-tip, .ctl { transition-duration: 1ms !important; transition-delay: 0ms !important; }
+  .scene:not(.in) .copy > * { transform: none; }
+}
+.reduced .copy > *, .reduced .menu, .reduced #curtain, .reduced .cell-tip { transition-duration: 200ms !important; transition-delay: 0ms !important; }
+.reduced .scene:not(.in) .copy > * { transform: none; }
+
+/* development only: the fixture stream is never shipped, and says so on screen when it runs */
+html.fixture body::after {
+  content: 'Fixture stream (development only): numbers below are not the engine\'s';
+  position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 70;
+  font: 12px/1.4 var(--font-ui); color: var(--plasma-0); background: var(--pearl);
+  padding: 6px 12px; border-radius: 999px; pointer-events: none;
+}
+
+.still *, .still *::before, .still *::after { transition-duration: 0s !important; transition-delay: 0s !important; }
+
+/* the characters a mutation inserted: cyan, because they are the attack */
+mark.inserted { background: rgba(95, 224, 214, 0.16); color: var(--cyan); border-radius: 2px; padding: 0 1px; }
+.memory .ab-mark.small { width: 22px; height: 22px; margin-top: 2px; }
+.memory li.released { grid-template-columns: 22px 1fr; gap: 0.7em; }
+.memory li.mem-group { margin-top: 0.6em; }
+/* the bench, split where it must be: like for like, coverage gaps, held-out normal activity */
+.proof { margin: 0 0 1.8em; font-size: var(--t-small); color: var(--ivory-2); }
+.proof-head { margin: 0 0 0.9em; max-width: 38em; line-height: 1.55; }
+.duel { width: 100%; border-collapse: collapse; margin: 0 0 1em; }
+.duel thead th { font-weight: 500; font-size: 0.8125rem; color: var(--ivory-3); text-align: left; padding: 0 0.8em 0.5em 0; }
+.duel tbody th, .duel td { border-top: 1px solid var(--ivory-line); vertical-align: top; }
+.duel tbody th { text-align: left; font-weight: 400; color: var(--ivory-2); padding: 0.8em 1.4em 0.8em 0; width: 46%; line-height: 1.45; }
+.duel td { padding: 0.8em 0.8em 0.8em 0; }
+/* the bench's results are the proof, so they are set as type, not as footnotes */
+.duel .big { display: block; font-family: var(--font-mono); font-stretch: 87.5%; font-variant-numeric: tabular-nums; font-size: 1.6rem; font-weight: 300; line-height: 1.1; color: var(--ivory); white-space: nowrap; }
+.duel .of { display: block; margin-top: 0.35em; font-family: var(--font-mono); font-stretch: 85%; font-size: 0.6875rem; line-height: 1.45; color: var(--ivory-3); }
+.proof-note { margin: 0; max-width: 40em; line-height: 1.55; }
+.proof-note + .proof-note { margin-top: 0.8em; }
+@media (max-width: 760px) {
+  .duel thead { display: none; }
+  .duel tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1em; border-top: 1px solid var(--ivory-line); padding: 0.75em 0; }
+  .duel tbody th { grid-column: 1 / -1; width: auto; border: 0; padding: 0 0 0.55em; }
+  .duel td { border: 0; padding: 0; }
+  .duel td::before { content: attr(data-side); display: block; font-family: var(--font-ui); font-size: 0.75rem; color: var(--ivory-3); margin-bottom: 0.2em; }
+}
+
+/* touch says touch */
+.on-coarse { display: none; }
+@media (pointer: coarse) { .on-fine { display: none; } .on-coarse { display: inline; } }
+
+/* the attack's surface, in words */
+.surface { font-size: var(--t-small); color: var(--ivory-2); margin: 1em 0 0; max-width: 33em; line-height: 1.55; }
+.surface:empty { display: none; }
+
+/* release: the ring the rule is in now */
+.ring-line { font-size: var(--t-small); color: var(--ivory); margin: 0 0 0.4em; min-height: 1.5em; }
+
+/* the dose: how a command line is read, what was measured, what still slips */
+.dose-read { font-size: 0.75rem; color: var(--ivory-3); margin: 0.6em 0 0; overflow-wrap: anywhere; }
+.dose-read[hidden] { display: none; }
+.dose-result { margin: 0 0 1.2em; }
+.dose-result[hidden], .dose-slip[hidden] { display: none; }
+.dose-measured { font-size: var(--t-small); color: var(--ivory-2); line-height: 1.55; margin: 0; max-width: 38em; overflow-wrap: anywhere; }
+.dose-measured:empty { display: none; }
+.dose-slip { margin: 0.9em 0 0; }
+.dose-slip-line { font-size: var(--t-small); color: var(--ivory-2); line-height: 1.55; margin: 0 0 0.5em; max-width: 38em; overflow-wrap: anywhere; }
+.dose-slip .cmd { margin: 0 0 0.3em; }
+.counters dd { min-height: var(--t-num); }
+
+/* engine 0.4.0: what the certificate says about self, every antigen group of a response, every injection finding */
+.report .prov { display: block; margin-top: 0.3em; font-family: var(--font-ui); font-size: 0.75rem; line-height: 1.5; color: var(--ivory-3); }
+.groups-line { margin: 0.9em 0 0; font-size: var(--t-small); line-height: 1.55; color: var(--ivory-2); max-width: 36em; }
+.recording { margin: 0 0 1.8em; font-size: var(--t-small); color: var(--ivory-2); }
+.rec-groups { list-style: none; margin: 0 0 1em; padding: 0; display: grid; gap: 0.75em; }
+.rec-groups li { display: grid; grid-template-columns: 10px 1fr; gap: 0.8em; align-items: start; border-top: 1px solid var(--ivory-line); padding-top: 0.7em; }
+.rec-groups .dot { width: 8px; height: 8px; border-radius: 50%; border: 1.4px solid var(--ivory-3); align-self: start; margin-top: 0.42em; }
+.rec-groups li.shadow .dot { border-color: var(--gold); background: var(--gold); }
+.rec-groups .rg-head { margin: 0 0 0.2em; color: var(--ivory); }
+.rec-groups .rg-why { margin: 0; line-height: 1.5; }
+.rec-groups code { display: block; margin-top: 0.35em; font-family: var(--font-mono); font-stretch: 85%; font-size: 0.6875rem; line-height: 1.5; color: var(--ivory-3); overflow-wrap: anywhere; }
+.inj-list { list-style: none; margin: 0.5em 0 0; padding: 0; display: grid; gap: 0.6em; }
+.inj-list li { margin: 0; }
+.inj-list .inj-what { display: block; font-size: 0.8125rem; color: var(--ivory-2); margin-bottom: 0.2em; }
+.inj-list .inj-how { color: var(--ivory-3); }
+.no-antibody .lede, .no-antibody details.rule, .no-antibody .conditions, .no-antibody .report, .no-antibody .families { display: none; }
+
+/* round 5: four counters wrap on a phone; the self check line sits like the destroyed line */
+.counters { flex-wrap: wrap; row-gap: 0.8em; }
+.selfseen { margin: 0 0 1.2em; }
+.selfseen .verdict { font-size: 1.08rem; }
+
+/* accessibility pass: every control a 44px target at 375, focus rings in ivory (BRAND.md §2) */
+.brand, .invite, .quiet, .rule summary { min-height: 44px; }
+.quiet { display: inline-flex; align-items: center; }
+.menu-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+/* the footer's one inline link keeps its line, with its hit area grown around it */
+.foot a { display: inline-block; padding: 13px 4px; margin: -13px -4px; }
+.dose-input:focus { box-shadow: inset 0 1px 0 rgba(234, 223, 216, 0.1), inset 0 0 0 2px var(--ivory); }
+[tabindex="-1"]:focus { outline-offset: 6px; }
+/* the memory scene's plasma is the most lit behind copy: the bench's small labels step up one ivory tier */
+.duel .of, .duel thead th { color: var(--ivory-2); }
+
+/* ================================================================== the first thirty seconds (round 8)
+   The opening is a living hero with one statement; each scene keeps a heading, one sentence and one live
+   number, and the rest sits in an Evidence disclosure or on the object. Three compositions: the centred
+   hero over the full-bleed world, the pinned object at the centre with its annotations, the giant number. */
+
+/* ---- the opening: centred statement over the living world */
+#s-open { display: block; min-height: 100vh; min-height: 100svh; padding: 0 var(--gutter); }
+#s-open .copy {
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+#s-open .copy > * { pointer-events: auto; }
+.hero-top { padding-top: clamp(68px, 11svh, 124px); display: flex; flex-direction: column; align-items: center; }
+#s-open .display { max-width: 14em; margin: 0 auto 0.28em; font-size: clamp(2.05rem, 0.8rem + 3.3vw, 4.4rem); }
+.hero-fact {
+  margin: 0 0 clamp(26px, 7svh, 76px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em 1.1em;
+  text-align: left;
+}
+.hero-num {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-variant-numeric: tabular-nums;
+  font-weight: 250;
+  font-size: clamp(2.6rem, 1.5rem + 3.4vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--ivory);
+}
+.hero-line { font-size: var(--t-lede); line-height: 1.45; color: var(--ivory-2); max-width: 25em; text-wrap: pretty; }
+
+/* the sound invitation: one gold drop under the statement, in the world */
+.drop {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 72px;
+  min-height: 72px;
+  padding: 10px 14px 6px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--ivory);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: opacity 900ms var(--ease), visibility 0s linear 0s;
+}
+.drop-bead {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(-45deg);
+  background: radial-gradient(70% 70% at 38% 62%, var(--gold-hi), var(--gold) 55%, #b07a2a);
+  animation: drop-breathe 2668ms var(--ease) infinite;
+}
+.drop-bead::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 176, 75, 0.5);
+  animation: drop-ring 2668ms var(--ease) infinite;
+}
+.drop:hover .drop-word, .drop:focus-visible .drop-word { color: var(--gold-hi); }
+.drop.falling .drop-bead { animation: drop-fall 800ms var(--ease) forwards; }
+.drop.heard { opacity: 0; visibility: hidden; transition: opacity 900ms var(--ease), visibility 0s linear 900ms; }
+.drop[hidden] { display: none; }
+@keyframes drop-breathe { 0%, 100% { transform: rotate(-45deg) scale(1); } 50% { transform: rotate(-45deg) scale(1.1); } }
+@keyframes drop-ring { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes drop-fall { to { transform: translateY(28px) rotate(-45deg) scale(0.6); opacity: 0; } }
+
+/* the bind's ripple, drawn as one ring travelling out under the copy */
+.bind-ring {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 1.5px solid rgba(247, 216, 143, 0.6);
+  transform: translate(-50%, -50%) scale(0.04);
+  animation: bind-ring 2200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes bind-ring {
+  0% { transform: translate(-50%, -50%) scale(0.04); opacity: 0.95; }
+  70% { opacity: 0.35; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* ---- the antibody: pinned at the centre; the words step back for the bind, then the certificate types in */
+#s-antibody { min-height: 240svh; }
+#s-antibody .copy > * { transition: opacity 500ms var(--ease), transform 900ms var(--ease); }
+#s-antibody.in.binding .copy > * { opacity: 0.3; }
+#s-antibody:not(.certified) .cert { opacity: 0; }
+#s-antibody .cert { transition: opacity 400ms var(--ease); }
+#s-antibody .cert .report dd { clip-path: inset(0 100% 0 0); }
+#s-antibody.certified .cert .report dd { animation: typein 1000ms steps(22, end) forwards; }
+#s-antibody.certified .cert .report div:nth-child(2) dd { animation-delay: 200ms; }
+#s-antibody.certified .cert .report div:nth-child(3) dd { animation-delay: 400ms; }
+#s-antibody.certified .cert .report div:nth-child(4) dd { animation-delay: 600ms; }
+#s-antibody.certified .cert .report div:nth-child(5) dd { animation-delay: 800ms; }
+#s-antibody.certified .cert .report div:nth-child(6) dd { animation-delay: 1000ms; }
+@keyframes typein { to { clip-path: inset(0 0 0 0); } }
+.reduced #s-antibody .cert .report dd { clip-path: none; animation: none; }
+@media (min-width: 761px) {
+  #s-antibody { grid-template-columns: minmax(0, 1fr); }
+  #s-antibody .copy {
+    grid-column: 1;
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, min(23rem, 28vw)) minmax(0, 1fr) minmax(0, min(21rem, 26vw));
+    column-gap: 2rem;
+    align-content: start;
+    pointer-events: none;
+  }
+  #s-antibody .copy > * { grid-column: 1; pointer-events: auto; }
+  #s-antibody .copy > .cert { grid-column: 3; grid-row: 1 / span 8; }
+  #s-antibody .head { font-size: clamp(1.7rem, 0.9rem + 1.6vw, 2.7rem); }
+  /* the certificate reads as annotations beside the object: each label over its value */
+  #s-antibody .report div { grid-template-columns: minmax(0, 1fr); gap: 0.15em; }
+}
+.no-gl[data-scene="antibody"] #fallback-world svg, .no-gl[data-scene="open"] #fallback-world svg { left: 50%; right: auto; transform: translateX(-50%); }
+.no-gl[data-scene="open"] #fallback-world svg { top: 34vh; width: min(26vw, 260px); opacity: 0.5; }
+
+/* ---- the giant live number: the germinal centre's births, the memory's held-out alerts */
+#s-germinal .counters div:first-child { flex-basis: 100%; }
+#s-germinal .counters div:first-child dd {
+  font-size: clamp(4.4rem, 2rem + 8vw, 9.5rem);
+  font-weight: 200;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  min-height: 0.9em;
+}
+#s-germinal .counters div:first-child dt { font-size: var(--t-small); color: var(--ivory-2); }
+.giant-num {
+  margin: 0.05em 0 0.08em;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-variant-numeric: tabular-nums;
+  font-weight: 200;
+  font-size: clamp(6rem, 3rem + 11vw, 13rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--ivory);
+}
+.giant-cap { margin: 0 0 1.6em; font-size: var(--t-lede); line-height: 1.5; color: var(--ivory-2); max-width: 26em; }
+
+/* ---- Evidence: the detail is kept, one press away */
+.evidence { margin: 0 0 1.2em; font-size: var(--t-small); color: var(--ivory-2); }
+.evidence > summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+  font-size: var(--t-small);
+  color: var(--ivory);
+}
+.evidence > summary::-webkit-details-marker { display: none; }
+.evidence > summary::before { content: ''; width: 7px; height: 7px; border-right: 1.4px solid var(--ivory-2); border-bottom: 1.4px solid var(--ivory-2); transform: rotate(-45deg); transition: transform 300ms var(--ease); }
+.evidence[open] > summary::before { transform: rotate(45deg); }
+.evidence > :not(summary) { margin-top: 0.8em; }
+.ev-p { margin: 0 0 0.9em; line-height: 1.55; max-width: 36em; }
+.evidence .facts { margin-bottom: 1em; }
+
+/* ---- controls read as what they are: the dose field invites typing, the approve hold reads as a commit */
+.field-label { color: var(--ivory-2); font-size: var(--t-small); }
+.dose-input {
+  font-size: 0.875rem;
+  background: radial-gradient(120% 120% at 30% 0%, rgba(234, 223, 216, 0.06), transparent 60%), rgba(42, 21, 32, 0.94);
+  box-shadow: inset 0 1px 0 rgba(234, 223, 216, 0.12), inset 0 0 0 1px rgba(234, 223, 216, 0.42);
+}
+.dose-input:hover { box-shadow: inset 0 1px 0 rgba(234, 223, 216, 0.12), inset 0 0 0 1px rgba(234, 223, 216, 0.7); }
+.act {
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.9em 1.7em;
+  background: radial-gradient(120% 140% at 40% 20%, rgba(234, 223, 216, 0.1), transparent 60%), var(--plasma-2);
+  box-shadow: inset 0 1px 0 rgba(234, 223, 216, 0.16), 0 0 0 1.4px rgba(234, 223, 216, 0.66);
+}
+.act:hover { box-shadow: inset 0 1px 0 rgba(234, 223, 216, 0.2), 0 0 0 1.4px var(--ivory); }
+.commit {
+  display: inline-grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 0.95em 2.1em 0.85em;
+  font-size: 1.0625rem;
+  box-shadow: inset 0 0 0 1.6px var(--gold);
+}
+.commit-hint { position: relative; font-size: 0.8125rem; font-weight: 400; color: var(--gold-hi); }
+.commit[disabled] .commit-hint, .commit.done .commit-hint { display: none; }
+.commit:not([disabled]):not(.done) { animation: commit-breathe 2668ms ease-in-out infinite; }
+@keyframes commit-breathe { 50% { box-shadow: inset 0 0 0 1.6px var(--gold-hi), 0 0 0 5px rgba(232, 176, 75, 0.14); } }
+
+/* ---- nothing on the page is set under 13 px */
+.cmd.small, .yaml, .families, .families th, .provenance, .duel .of, .rec-groups code, .rerun-line,
+.tip-cmd, .tip-meta, .report .prov, .dose-read, .memory .ab-meta, .facts dt, .facts dd, .report dd,
+.counters dt, .doseline, .conditions li, .inj-list .inj-what { font-size: 0.8125rem; }
+
+/* ---- phones: the opening stacks, the fact sits under the antibody */
+@media (max-width: 760px) {
+  #s-open .copy { padding: 0; }
+  .hero-top { padding-top: 76px; }
+  #s-open .display { font-size: clamp(2.3rem, 10vw, 3rem); }
+  .hero-fact { flex-direction: column; text-align: center; gap: 0.35em; margin-bottom: 7svh; }
+  .hero-line { font-size: 1rem; }
+}
+
+/* ---- reduced motion: no travel, no breathing; the drop and the commit are still */
+.reduced .drop-bead, .reduced .drop-bead::after, .reduced .commit, .reduced .bind-ring { animation: none !important; }
+.reduced .drop-bead::after { display: none; }
+/* the certificate waits for the bind: its labels do not show through while the words step back */
+#s-antibody:not(.certified) .copy > .cert { opacity: 0 !important; }
+
+/* round A2: the memory list as a specimen register, not a wall of mono lines */
+.memory li.released, .memory li.reg-head {
+  grid-template-columns: 22px 6.2em minmax(0, 1fr) 7.5em 9.5em 18px; gap: 0.2em 0.9em; align-items: center;
+  font-family: var(--font-mono); font-stretch: 85%; font-size: 0.8125rem; color: var(--ivory-2);
+  padding: 0.32em 0; border-bottom: 1px solid rgba(242, 234, 227, 0.07);
+}
+.memory { gap: 0.5em; }
+.memory li.reg-head { font-family: var(--font-ui); font-stretch: normal; color: var(--ivory-3); border-bottom-color: rgba(242, 234, 227, 0.16); padding-top: 0.6em; }
+.memory li.released .tech { color: var(--ivory); }
+.memory li.released .prog { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.memory li .r { text-align: right; font-variant-numeric: tabular-nums; }
+.memory li.released .sig svg { width: 14px; height: 14px; fill: none; stroke: var(--ivory); stroke-width: 1.6; display: block; }
+.memory li.released.derived .prog { color: var(--ivory); }
+.memory li.reg-note { display: block; font-size: 0.8125rem; color: var(--ivory-3); padding-top: 0.3em; }
+@media (max-width: 640px) {
+  .memory li.released, .memory li.reg-head { grid-template-columns: 18px 5.4em minmax(0, 1fr) 5.2em 16px; }
+  .memory li.released > :nth-child(6), .memory li.reg-head > :nth-child(5) { display: none; }
+}
+
+/* round A2: the release rings read as one track the antibody travels, not three small labels */
+.rings { gap: 0; font-size: 1rem; margin-bottom: 1em; }
+.rings li { gap: 0.6em; }
+.rings li + li::before { content: ''; display: inline-block; width: 2.6em; height: 1px; margin: 0 0.8em 0 0.9em; background: rgba(242, 234, 227, 0.22); }
+.rings li.done + li::before { background: rgba(242, 234, 227, 0.55); }
+.ring-dot { width: 12px; height: 12px; }
+@media (max-width: 640px) { .rings { gap: 0; flex-wrap: nowrap; font-size: 0.9375rem; } .rings li + li::before { width: 1.4em; margin: 0 0.6em; } }
+
+.hero-num .sep, .giant-num .sep { margin: 0 -0.26em 0 -0.12em; }
+/* round A2: on phones the antibody scene pins too, so the bind plays in the free space above the copy
+   instead of under the header while the words scroll past */
+@media (max-width: 760px) {
+  #s-antibody .copy { position: sticky; top: 0; padding-top: 50svh; }
+}
+
+/* ---- last polish (30 Nov): the move between scenes is one body flowing on, not a fade per scene.
+   The copy is revealed where the dye diffuses: a soft radial front opens from the side the subject sits on. */
+@property --reveal { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.copy > * {
+  -webkit-mask-image: radial-gradient(farthest-corner at var(--from, 0%) 40%, #000 var(--reveal), transparent calc(var(--reveal) + 38%));
+  mask-image: radial-gradient(farthest-corner at var(--from, 0%) 40%, #000 var(--reveal), transparent calc(var(--reveal) + 38%));
+  --reveal: 140%;
+  transition: opacity 1200ms var(--ease), transform 1400ms var(--ease), --reveal 1600ms var(--ease);
+}
+.scene.flip .copy > * { --from: 100%; }
+.scene.settled .copy > * { -webkit-mask-image: none; mask-image: none; }
+.scene:not(.in) .copy > * { --reveal: -38%; transform: translateY(8px); }
+.scene.in .copy > *:nth-child(2) { transition-delay: 120ms; }
+.scene.in .copy > *:nth-child(3) { transition-delay: 240ms; }
+.scene.in .copy > *:nth-child(n+4) { transition-delay: 340ms; }
+/* reduced motion: a plain cross-fade, no front and no travel */
+@media (prefers-reduced-motion: reduce) { .copy > * { -webkit-mask-image: none; mask-image: none; } }
+.reduced .copy > * { -webkit-mask-image: none; mask-image: none; }
+
+/* ---- display numbers drop the mono's slashed zero (it read as an empty-set sign at 13rem): Newsreader's
+   lining tabular figures at display size; tables and inline values stay in Martian Mono */
+.giant-num, #s-germinal .counters div:first-child dd {
+  font-family: var(--font-display);
+  font-stretch: normal;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+/* ---- the hold-to-approve reads as the commit it is: a full gold outline and a gold-hi label (never a fill) */
+.commit { box-shadow: inset 0 0 0 2px var(--gold); }
+.commit .commit-label { color: var(--gold-hi); font-weight: 600; letter-spacing: 0.005em; }
+.commit[disabled] { opacity: 1; }
+.commit[disabled] { box-shadow: inset 0 0 0 1.6px rgba(232, 176, 75, 0.5); }
+.commit[disabled] .commit-label { color: var(--ivory-2); font-weight: 500; }
+.commit.done .commit-label { color: var(--ivory); }
+
+/* ---- the vessel: where you are in the seven scenes. A thin vessel wall on the right edge with one pearl cell
+   per scene; passed cells are pearl, the current one carries its blush nucleus. Not shown on phones (the menu
+   covers it there). */
+.vessel { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 30; }
+.vessel ol { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 2px; }
+.vessel ol::before { content: ''; position: absolute; right: 21px; top: 22px; bottom: 22px; width: 1px; background: rgba(234, 223, 216, 0.22); }
+.vessel a { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-width: 44px; min-height: 44px; color: var(--ivory); text-decoration: none; }
+.vessel .cell { position: relative; width: 9px; height: 9px; margin-right: 17px; border-radius: 50%; box-shadow: inset 0 0 0 1.2px rgba(234, 223, 216, 0.5); background: var(--plasma-0); transition: transform 900ms var(--ease), background 900ms var(--ease), box-shadow 900ms var(--ease); }
+.vessel a.passed .cell { background: rgba(234, 223, 216, 0.55); box-shadow: none; }
+.vessel a[aria-current] .cell { transform: scale(1.55); background: radial-gradient(circle at 50% 55%, var(--blush) 0 28%, var(--pearl) 34%); box-shadow: none; }
+.vessel .v-name { font-size: 0.8125rem; color: var(--ivory); opacity: 0; transform: translateX(6px); transition: opacity 400ms var(--ease), transform 400ms var(--ease); white-space: nowrap; pointer-events: none; background: rgba(20, 11, 16, 0.8); padding: 0.2em 0.6em; border-radius: 999px; }
+.vessel a:hover .v-name, .vessel a:focus-visible .v-name { opacity: 1; transform: none; }
+.vessel a:focus-visible { outline: none; }
+.vessel a:focus-visible .cell { outline: 2px solid var(--ivory); outline-offset: 4px; }
+.menu-open .vessel { visibility: hidden; }
+@media (max-width: 759px) { .vessel { display: none; } }
+.reduced .vessel .cell, .reduced .vessel .v-name { transition-duration: 1ms; }
+.vessel a { justify-content: center; width: 44px; }
+.vessel .cell { margin-right: 0; }
+.vessel ol::before { right: 22px; }
+.vessel .v-name { position: absolute; right: 42px; top: 50%; translate: 0 -50%; }

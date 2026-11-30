@@ -1,0 +1,2 @@
+gradio==6.32.0
+# spaces is provided by the ZeroGPU image (it pins its own version); listing it here conflicts with that pin.

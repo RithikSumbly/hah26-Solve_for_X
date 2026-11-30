@@ -1,0 +1,16 @@
+**/node_modules
+.git
+data/raw
+notes
+research
+site
+harness
+docs
+deploy/secrets
+engine/out
+engine/test
+engine/keys
+server/var
+server/test
+**/.env*
+**/*.key

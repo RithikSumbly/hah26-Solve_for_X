@@ -1,0 +1,20 @@
+title: 'Foreign ping.exe behaviour from incident 400b7ba4'
+id: aebb4682-f65c-58e2-9d7d-e8ab0498f559
+status: experimental
+description: 'Bred by Mithridate from 1 seed event of incident 400b7ba48d9e. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'
+author: 'Mithridate engine 0.4.2 (response seed 1)'
+tags:
+  - attack.t1007
+  - attack.t1016.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains|all:
+        - 'redacted'
+        - 'address'
+  condition: selection
+falsepositives:
+  - 'None in benign training events (negative selection). Holdout results are in the certificate.'
+level: medium

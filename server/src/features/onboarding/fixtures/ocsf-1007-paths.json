@@ -1,0 +1,45 @@
+{
+  "description": "Attribute paths used by OCSF_TABLE in map.ts, checked against the OCSF schema. OCSF Process Activity (1007) attribute paths, checked against OCSF schema 1.10.0 on 2026-11-30. Not a claim of OCSF conformance: the service does not emit OCSF.",
+  "schema_version": "1.10.0",
+  "checked_on": "2026-11-30",
+  "license": "Apache-2.0 (OCSF schema, https://github.com/ocsf/ocsf-schema)",
+  "source_urls": [
+    "https://schema.ocsf.io/api/version",
+    "https://schema.ocsf.io/api/versions",
+    "https://schema.ocsf.io/api/classes/process_activity",
+    "https://schema.ocsf.io/api/objects/process",
+    "https://schema.ocsf.io/api/objects/file",
+    "https://schema.ocsf.io/api/objects/product",
+    "https://schema.ocsf.io/api/objects/actor",
+    "https://schema.ocsf.io/api/objects/user",
+    "https://schema.ocsf.io/api/objects/session",
+    "https://schema.ocsf.io/api/objects/device"
+  ],
+  "class": { "class_uid": 1007, "class_name": "Process Activity", "category_uid": 1, "activity_id_launch": 1 },
+  "paths": [
+    { "path": "time", "exists": true, "via": "class process_activity: time (timestamp_t)" },
+    { "path": "device.hostname", "exists": true, "via": "class: device (device); device: hostname (hostname_t)" },
+    { "path": "process.uid", "exists": true, "via": "class: process (process); process: uid (string_t)" },
+    { "path": "process.pid", "exists": true, "via": "process: pid (integer_t)" },
+    { "path": "process.file.path", "exists": true, "via": "process: file (file); file: path (file_path_t)" },
+    { "path": "process.file.product.name", "exists": true, "via": "file: product (product); product: name (string_t)" },
+    { "path": "process.file.company_name", "exists": true, "via": "file: company_name (string_t)" },
+    { "path": "process.file.desc", "exists": true, "via": "file: desc (string_t)" },
+    { "path": "process.file.version", "exists": true, "via": "file: version (string_t)" },
+    { "path": "process.cmd_line", "exists": true, "via": "process: cmd_line (string_t)" },
+    { "path": "process.working_directory", "exists": true, "via": "process: working_directory (string_t)" },
+    { "path": "process.user.name", "exists": true, "via": "process: user (user); user: name (username_t)" },
+    { "path": "process.integrity", "exists": true, "via": "process: integrity (string_t)" },
+    { "path": "process.file.hashes", "exists": true, "via": "file: hashes (fingerprint, array)" },
+    { "path": "actor.session.uid", "exists": true, "via": "class: actor (actor); actor: session (session); session: uid (string_t)" },
+    { "path": "actor.process.uid", "exists": true, "via": "actor: process (process); process: uid" },
+    { "path": "actor.process.pid", "exists": true, "via": "actor: process; process: pid" },
+    { "path": "actor.process.file.path", "exists": true, "via": "actor: process; process: file; file: path" },
+    { "path": "actor.process.cmd_line", "exists": true, "via": "actor: process; process: cmd_line" },
+    { "path": "actor.user.name", "exists": true, "via": "actor: user (user); user: name" }
+  ],
+  "checked_and_absent": [
+    { "path": "process.cwd", "exists": false, "note": "Replaced by process.working_directory in OCSF_TABLE." },
+    { "path": "process.file.original_name", "exists": false, "note": "The file object has internal_name, a different value. OriginalFileName stays unmapped (null)." }
+  ]
+}

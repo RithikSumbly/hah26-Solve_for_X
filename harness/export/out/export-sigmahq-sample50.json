@@ -1,0 +1,1882 @@
+{
+ "schema": "mithridate.export/1",
+ "versions": {
+  "pysigma": "1.5.1",
+  "pysigma-backend-splunk": "2.1.0",
+  "pysigma-backend-kusto": "1.0.1",
+  "pysigma-backend-elasticsearch": "2.1.1",
+  "pysigma-pipeline-sysmon": "2.0.0",
+  "pysigma-pipeline-windows": "2.0.1"
+ },
+ "targets": {
+  "splunk_spl": {
+   "language": "SPL",
+   "note": "Splunk SPL; sysmon_pipeline (adds Sysmon source and EventCode) then splunk_windows_pipeline."
+  },
+  "kql_xdr": {
+   "language": "KQL",
+   "note": "Microsoft Defender XDR advanced hunting, table DeviceProcessEvents (upstream: production-ready)."
+  },
+  "kql_sentinel_asim": {
+   "language": "KQL",
+   "note": "Microsoft Sentinel ASIM imProcessCreate (upstream: Beta)."
+  },
+  "es_lucene": {
+   "language": "Lucene",
+   "note": "Elasticsearch Lucene query string, ECS fields (ecs_windows)."
+  },
+  "es_esql": {
+   "language": "ES|QL",
+   "note": "Elasticsearch ES|QL, ECS fields (ecs_windows)."
+  },
+  "es_eql": {
+   "language": "EQL",
+   "note": "Elasticsearch EQL, ECS fields (ecs_windows)."
+  }
+ },
+ "counts": {
+  "splunk_spl": {
+   "exported": 50,
+   "not_expressible": 0
+  },
+  "kql_xdr": {
+   "exported": 50,
+   "not_expressible": 0
+  },
+  "kql_sentinel_asim": {
+   "exported": 17,
+   "not_expressible": 33
+  },
+  "es_lucene": {
+   "exported": 50,
+   "not_expressible": 0
+  },
+  "es_esql": {
+   "exported": 50,
+   "not_expressible": 0
+  },
+  "es_eql": {
+   "exported": 50,
+   "not_expressible": 0
+  }
+ },
+ "rules": [
+  {
+   "rule_id": "50a0aa3d-ab16-4594-a8aa-5145a6e6792b",
+   "title": "Python One-Liners with Base64 Decoding",
+   "file": "proc_creation_win_python_base64_encoded_execution.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\python*\" OR OriginalFileName=\"*python*\" CommandLine=\"*import*\" CommandLine=\"*base64*\" CommandLine=\"* -c*\" CommandLine IN (\"*.decode*\", \"*b16decode*\", \"*b32decode*\", \"*b32hexdecode*\", \"*b64decode*\", \"*b85decode*\", \"*z85decode*\")",
+     "sha256": "d31291f857031e0186f295933140f4bab321e6629768e4113a1b2d947d8876aa"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath contains \"\\\\python\" or ProcessVersionInfoOriginalFileName contains \"python\") and ((ProcessCommandLine contains \"import\" and ProcessCommandLine contains \"base64\" and ProcessCommandLine contains \" -c\") and (ProcessCommandLine contains \".decode\" or ProcessCommandLine contains \"b16decode\" or ProcessCommandLine contains \"b32decode\" or ProcessCommandLine contains \"b32hexdecode\" or ProcessCommandLine contains \"b64decode\" or ProcessCommandLine contains \"b85decode\" or ProcessCommandLine contains \"z85decode\"))",
+     "sha256": "a1c386d75e4fd57bfeb8cbb60d76619254e728cc0bb9d9529b35eb7c6c2c2ed8"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\python* OR process.pe.original_file_name:*python*) AND ((process.command_line:*import* AND process.command_line:*base64* AND process.command_line:*\\ \\-c*) AND (process.command_line:(*.decode* OR *b16decode* OR *b32decode* OR *b32hexdecode* OR *b64decode* OR *b85decode* OR *z85decode*)))",
+     "sha256": "339b97e6a655e2d16d66430ac50acba4d3efd327eb33f4a2f57bd680d3aa397e"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (process.executable.caseless like \"*\\\\python*\" or process.pe.original_file_name like \"*python*\") and process.command_line like \"*import*\" and process.command_line like \"*base64*\" and process.command_line like \"* -c*\" and (process.command_line like \"*.decode*\" or process.command_line like \"*b16decode*\" or process.command_line like \"*b32decode*\" or process.command_line like \"*b32hexdecode*\" or process.command_line like \"*b64decode*\" or process.command_line like \"*b85decode*\" or process.command_line like \"*z85decode*\")",
+     "sha256": "b7a22566730d10e0d8121a99bb888925114cfa626877c4b483d25400fbe333db"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\python*\" or process.pe.original_file_name:\"*python*\") and ((process.command_line:\"*import*\" and process.command_line:\"*base64*\" and process.command_line:\"* -c*\") and (process.command_line like~ (\"*.decode*\", \"*b16decode*\", \"*b32decode*\", \"*b32hexdecode*\", \"*b64decode*\", \"*b85decode*\", \"*z85decode*\")))",
+     "sha256": "9d984109737e8719e4ab34a527d1b427462e0949bf1701eb1020166a75f2c980"
+    }
+   }
+  },
+  {
+   "rule_id": "d557dc06-62e8-4468-a8e8-7984124908ce",
+   "title": "HackTool - WinPwn Execution",
+   "file": "proc_creation_win_hktl_winpwn.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 CommandLine IN (\"*Offline_Winpwn*\", \"*WinPwn *\", \"*WinPwn.exe*\", \"*WinPwn.ps1*\")",
+     "sha256": "caa4f9c25ff839b0bc3b4895469d46a1ef4491c8d964dbc1d02944d9db932d0d"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ProcessCommandLine contains \"Offline_Winpwn\" or ProcessCommandLine contains \"WinPwn \" or ProcessCommandLine contains \"WinPwn.exe\" or ProcessCommandLine contains \"WinPwn.ps1\"",
+     "sha256": "83dfbe8073ecdd1d225705e573242fb63d3dbe5cc860dc562e1ae9f39924caaf"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where TargetProcessCommandLine contains \"Offline_Winpwn\" or TargetProcessCommandLine contains \"WinPwn \" or TargetProcessCommandLine contains \"WinPwn.exe\" or TargetProcessCommandLine contains \"WinPwn.ps1\"",
+     "sha256": "07c4ce7a1774c1c5568e12583de33e3bd9ab4b01d5008d9aa03d2eae0b0ba508"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.command_line:(*Offline_Winpwn* OR *WinPwn\\ * OR *WinPwn.exe* OR *WinPwn.ps1*)",
+     "sha256": "395505fcbccd2c557f0da5e296e017b3227f3c6f7743314dde3d21f9b7895577"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where process.command_line like \"*Offline_Winpwn*\" or process.command_line like \"*WinPwn *\" or process.command_line like \"*WinPwn.exe*\" or process.command_line like \"*WinPwn.ps1*\"",
+     "sha256": "85161ecd1ead3c4cb31b2673f28456ba12cd41037b740b1eba42049d70baf821"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.command_line like~ (\"*Offline_Winpwn*\", \"*WinPwn *\", \"*WinPwn.exe*\", \"*WinPwn.ps1*\")",
+     "sha256": "b7be50a91c2d291910902ee4fe2928eef0040a2395f96b48fbe7a3be7b52498f"
+    }
+   }
+  },
+  {
+   "rule_id": "43fa5350-db63-4b8f-9a01-789a427074e1",
+   "title": "Potential Obfuscated Ordinal Call Via Rundll32",
+   "file": "proc_creation_win_rundll32_obfuscated_ordinal_call.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\rundll32.exe\" OR OriginalFileName=\"RUNDLL32.EXE\" OR CommandLine=\"*rundll32*\" CommandLine IN (\"*#+*\", \"*#-*\", \"*#0*\", \"*#655*\", \"*#656*\")",
+     "sha256": "14ae9ad7f63da8a73082e853151548ed4100666d07a27cc333db568115bfbca2"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\rundll32.exe\" or ProcessVersionInfoOriginalFileName =~ \"RUNDLL32.EXE\" or ProcessCommandLine contains \"rundll32\") and (ProcessCommandLine contains \"#+\" or ProcessCommandLine contains \"#-\" or ProcessCommandLine contains \"#0\" or ProcessCommandLine contains \"#655\" or ProcessCommandLine contains \"#656\")",
+     "sha256": "7513249122baa9a1f61aac71bf0a87027b56a9da7c19599a8a9fd4653812d043"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\rundll32.exe OR process.pe.original_file_name:RUNDLL32.EXE OR process.command_line:*rundll32*) AND (process.command_line:(*#\\+* OR *#\\-* OR *#0* OR *#655* OR *#656*))",
+     "sha256": "bc2eef9c1db3b84acab9bd83fe46743cd324db51b6d063d0a403a9cedb2f5cb9"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\rundll32.exe\") or process.pe.original_file_name==\"RUNDLL32.EXE\" or process.command_line like \"*rundll32*\") and (process.command_line like \"*#+*\" or process.command_line like \"*#-*\" or process.command_line like \"*#0*\" or process.command_line like \"*#655*\" or process.command_line like \"*#656*\")",
+     "sha256": "61f8f11b0ad41b8c29470a91b1dbf37d0d51450746c22b4b87d5ad10c2f4d775"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\rundll32.exe\" or process.pe.original_file_name:\"RUNDLL32.EXE\" or process.command_line:\"*rundll32*\") and (process.command_line like~ (\"*#+*\", \"*#-*\", \"*#0*\", \"*#655*\", \"*#656*\"))",
+     "sha256": "463102105555ec699b42fc5670f4e39440f3f356433bb7d77215facc7eecfbab"
+    }
+   }
+  },
+  {
+   "rule_id": "1070db9a-3e5d-412e-8e7b-7183b616e1b3",
+   "title": "Persistence Via Sticky Key Backdoor",
+   "file": "proc_creation_win_cmd_sticky_keys_replace.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 CommandLine=\"*copy *\" CommandLine=\"*/y *\" CommandLine=\"*C:\\\\windows\\\\system32\\\\cmd.exe C:\\\\windows\\\\system32\\\\sethc.exe*\"",
+     "sha256": "2ef5c6005ecdee96d68eac0d9340856af78ef182832d87a3509cfa173bd52bab"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ProcessCommandLine contains \"copy \" and ProcessCommandLine contains \"/y \" and ProcessCommandLine contains \"C:\\\\windows\\\\system32\\\\cmd.exe C:\\\\windows\\\\system32\\\\sethc.exe\"",
+     "sha256": "e5383e9126dfb5c38809f2187a5133bfc26e70bb9d6529338f383e75ab181acf"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where TargetProcessCommandLine contains \"copy \" and TargetProcessCommandLine contains \"/y \" and TargetProcessCommandLine contains \"C:\\\\windows\\\\system32\\\\cmd.exe C:\\\\windows\\\\system32\\\\sethc.exe\"",
+     "sha256": "ca0826078fe795fa2d95063ba889c995f614c29ca3b20f745310f76d93653f9f"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.command_line:*copy\\ * AND process.command_line:*\\/y\\ * AND process.command_line:*C\\:\\\\windows\\\\system32\\\\cmd.exe\\ C\\:\\\\windows\\\\system32\\\\sethc.exe*",
+     "sha256": "e9924841c714fa0fd2560fbf96bf8f0b211c9b636bdd65f3dea87a1a38068071"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where process.command_line like \"*copy *\" and process.command_line like \"*/y *\" and process.command_line like \"*C:\\\\windows\\\\system32\\\\cmd.exe C:\\\\windows\\\\system32\\\\sethc.exe*\"",
+     "sha256": "7f504f89d65c64e440a840d20bdd2310e92a6a2149f39f8e44be66e89f0b477e"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.command_line:\"*copy *\" and process.command_line:\"*/y *\" and process.command_line:\"*C:\\\\windows\\\\system32\\\\cmd.exe C:\\\\windows\\\\system32\\\\sethc.exe*\"",
+     "sha256": "c2b7981c568db8dbcc86f67c60cd6e4a7416627f25706fc3aad924a791e964dc"
+    }
+   }
+  },
+  {
+   "rule_id": "1dde5376-a648-492e-9e54-4241dd9b0c7f",
+   "title": "Diskshadow Script Mode - Uncommon Script Extension Execution",
+   "file": "proc_creation_win_diskshadow_script_mode_susp_ext.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 OriginalFileName=\"diskshadow.exe\" OR Image=\"*\\\\diskshadow.exe\" CommandLine=\"*-s *\" OR CommandLine=\"*/s *\" OR CommandLine=\"*\u2013s *\" OR CommandLine=\"*\u2014s *\" OR CommandLine=\"*\u2015s *\" NOT CommandLine=\"*.txt*\"",
+     "sha256": "c03881898d6a5d49e74b180391d1197c0fcb3c2dc0679e4dd0bf93330023735d"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ((ProcessVersionInfoOriginalFileName =~ \"diskshadow.exe\" or FolderPath endswith \"\\\\diskshadow.exe\") and (ProcessCommandLine contains \"-s \" or ProcessCommandLine contains \"/s \" or ProcessCommandLine contains \"\u2013s \" or ProcessCommandLine contains \"\u2014s \" or ProcessCommandLine contains \"\u2015s \")) and (not(ProcessCommandLine contains \".txt\"))",
+     "sha256": "494d6a7e71d3ff3eb372b4f5c5a6992dfe0c27bde09b0568bc49c7665d451377"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "((process.pe.original_file_name:diskshadow.exe OR process.executable.caseless:*\\\\diskshadow.exe) AND process.command_line:(*\\-s\\ * OR *\\/s\\ * OR *\u2013s\\ * OR *\u2014s\\ * OR *\u2015s\\ *)) AND (NOT process.command_line:*.txt*)",
+     "sha256": "c93c2d65b0977daa106a91ee2d49f7ddbf6987756e3a04536c0f8f153e6d0a85"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (process.pe.original_file_name==\"diskshadow.exe\" or ends_with(process.executable.caseless, \"\\\\diskshadow.exe\")) and (process.command_line like \"*-s *\" or process.command_line like \"*/s *\" or process.command_line like \"*\u2013s *\" or process.command_line like \"*\u2014s *\" or process.command_line like \"*\u2015s *\") and not process.command_line like \"*.txt*\"",
+     "sha256": "52cf79c16e9e7a69831f28b5b97bae72c088ae9ccb029efd4f93d24f73c24db2"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where ((process.pe.original_file_name:\"diskshadow.exe\" or process.executable.caseless:\"*\\\\diskshadow.exe\") and process.command_line like~ (\"*-s *\", \"*/s *\", \"*\u2013s *\", \"*\u2014s *\", \"*\u2015s *\")) and (not process.command_line:\"*.txt*\")",
+     "sha256": "eb9870b26aa5becc2755b0f338e8778619ceaaef5d85680d42f11e71fc0a81fd"
+    }
+   }
+  },
+  {
+   "rule_id": "22154f0e-5132-4a54-aa78-cc62f6def531",
+   "title": "Vulnerable Driver Blocklist Registry Tampering Via CommandLine",
+   "file": "proc_creation_win_vulnerable_driver_blocklist_registry_tampering.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image IN (\"*\\\\powershell.exe\", \"*\\\\pwsh.exe\", \"*\\\\reg.exe\") OR OriginalFileName IN (\"PowerShell.EXE\", \"pwsh.dll\", \"reg.exe\") CommandLine IN (\"*add *\", \"*New-ItemProperty *\", \"*Set-ItemProperty *\", \"*si *\") CommandLine=\"*\\\\Control\\\\CI\\\\Config*\" CommandLine=\"*VulnerableDriverBlocklistEnable*\"",
+     "sha256": "bb7fb1847358a7ab151e4fd5b140d1b4378185558d905d28cd65ed35bf00a032"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ((FolderPath endswith \"\\\\powershell.exe\" or FolderPath endswith \"\\\\pwsh.exe\" or FolderPath endswith \"\\\\reg.exe\") or (ProcessVersionInfoOriginalFileName in~ (\"PowerShell.EXE\", \"pwsh.dll\", \"reg.exe\"))) and (ProcessCommandLine contains \"add \" or ProcessCommandLine contains \"New-ItemProperty \" or ProcessCommandLine contains \"Set-ItemProperty \" or ProcessCommandLine contains \"si \") and (ProcessCommandLine contains \"\\\\Control\\\\CI\\\\Config\" and ProcessCommandLine contains \"VulnerableDriverBlocklistEnable\")",
+     "sha256": "76bda5618fb5732fd0039824901e7406426f3a97f70f10aecd24d73f712549aa"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "((process.executable.caseless:(*\\\\powershell.exe OR *\\\\pwsh.exe OR *\\\\reg.exe)) OR (process.pe.original_file_name:(PowerShell.EXE OR pwsh.dll OR reg.exe))) AND (process.command_line:(*add\\ * OR *New\\-ItemProperty\\ * OR *Set\\-ItemProperty\\ * OR *si\\ *)) AND (process.command_line:*\\\\Control\\\\CI\\\\Config* AND process.command_line:*VulnerableDriverBlocklistEnable*)",
+     "sha256": "ddef5551e2275ee119a8558f08167fea2282bef1811569c46627682e8af81a66"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\powershell.exe\") or ends_with(process.executable.caseless, \"\\\\pwsh.exe\") or ends_with(process.executable.caseless, \"\\\\reg.exe\") or process.pe.original_file_name in (\"PowerShell.EXE\", \"pwsh.dll\", \"reg.exe\")) and (process.command_line like \"*add *\" or process.command_line like \"*New-ItemProperty *\" or process.command_line like \"*Set-ItemProperty *\" or process.command_line like \"*si *\") and process.command_line like \"*\\\\Control\\\\CI\\\\Config*\" and process.command_line like \"*VulnerableDriverBlocklistEnable*\"",
+     "sha256": "47f8545d14e6ea560d9e939fa43dea43fd49f8eb106ffbb79b6e85cd08c2660f"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where ((process.executable.caseless like~ (\"*\\\\powershell.exe\", \"*\\\\pwsh.exe\", \"*\\\\reg.exe\")) or (process.pe.original_file_name like~ (\"PowerShell.EXE\", \"pwsh.dll\", \"reg.exe\"))) and (process.command_line like~ (\"*add *\", \"*New-ItemProperty *\", \"*Set-ItemProperty *\", \"*si *\")) and (process.command_line:\"*\\\\Control\\\\CI\\\\Config*\" and process.command_line:\"*VulnerableDriverBlocklistEnable*\")",
+     "sha256": "a142480f31add328e439272d8a311950c83e90c36def186438d74c4d35c695c8"
+    }
+   }
+  },
+  {
+   "rule_id": "4d7cda18-1b12-4e52-b45c-d28653210df8",
+   "title": "Sysmon Driver Unloaded Via Fltmc.EXE",
+   "file": "proc_creation_win_fltmc_unload_driver_sysmon.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\fltMC.exe\" OR OriginalFileName=\"fltMC.exe\" CommandLine=\"*unload*\" CommandLine=\"*sysmon*\"",
+     "sha256": "b9fb0d6872f8f6733396caab362cab7c7d153cd56d0b69a767a880cb745b4bf8"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\fltMC.exe\" or ProcessVersionInfoOriginalFileName =~ \"fltMC.exe\") and (ProcessCommandLine contains \"unload\" and ProcessCommandLine contains \"sysmon\")",
+     "sha256": "a7e74c4cb9a1c04a432a43344b59dd0f9b1ecdf76a7eb5be1961d84c8ebabb27"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\fltMC.exe OR process.pe.original_file_name:fltMC.exe) AND (process.command_line:*unload* AND process.command_line:*sysmon*)",
+     "sha256": "8d1bfe856e2f016eb224ab20675b8f2c90812c3625b2d4668885f1ff74cc905a"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\fltMC.exe\") or process.pe.original_file_name==\"fltMC.exe\") and process.command_line like \"*unload*\" and process.command_line like \"*sysmon*\"",
+     "sha256": "6b24760784f6a377b0c39f20bc81dfdddd87d02fbcf05d180eb739e420fd8ee5"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\fltMC.exe\" or process.pe.original_file_name:\"fltMC.exe\") and (process.command_line:\"*unload*\" and process.command_line:\"*sysmon*\")",
+     "sha256": "1edb85e2d6441ee9293ebdd9d2679a5aa0bcdb0cf51f59ccc559ed971e9d3572"
+    }
+   }
+  },
+  {
+   "rule_id": "2fbbe9ff-0afc-470b-bdc0-592198339968",
+   "title": "Remote Access Tool - Potential MeshAgent Execution - Windows",
+   "file": "proc_creation_win_remote_access_tools_meshagent_arguments.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 CommandLine=\"*--meshServiceName*\"",
+     "sha256": "c02c17ffd204d80c7db691b8cd99a74dd8268d02205112f4fd9c2a6a7a3bd47f"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ProcessCommandLine contains \"--meshServiceName\"",
+     "sha256": "baa989806ede816a35314c1b24f717e66f4b21f01b9865be2d3477476d6e25e3"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where TargetProcessCommandLine contains \"--meshServiceName\"",
+     "sha256": "287cbe9d54a99ee8a43c54f77e2a2a2cc725bbedf28d83ed46e003cd799bd17f"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.command_line:*\\-\\-meshServiceName*",
+     "sha256": "40a961e32e947d141f9ee48c325afe5bb8b98fc9b814cfa1d4f225fcdfe46d68"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where process.command_line like \"*--meshServiceName*\"",
+     "sha256": "1b603736c0874570881072f5972b7a6ac4e943680a3478979d600be827d520f1"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.command_line:\"*--meshServiceName*\"",
+     "sha256": "73eb00ed9d44e889634a5cb1c8c34d33fc05f07e3372bb2ee1269fc452b50290"
+    }
+   }
+  },
+  {
+   "rule_id": "b730a276-6b63-41b8-bcf8-55930c8fc6ee",
+   "title": "Csc.EXE Execution Form Potentially Suspicious Parent",
+   "file": "proc_creation_win_csc_susp_parent.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\csc.exe\"\n| rex field=ParentCommandLine \"(?<ParentCommandLineMatch>(?:[Pp]rogram[Dd]ata|%(?:[Ll]ocal)?[Aa]pp[Dd]ata%|\\\\\\\\[Aa]pp[Dd]ata\\\\\\\\(?:[Ll]ocal(?:[Ll]ow)?|[Rr]oaming))\\\\\\\\[^\\\\\\\\]{1,256}$)\"\n| eval ParentCommandLineCondition=if(isnotnull(ParentCommandLineMatch), \"true\", \"false\")\n| search OR OriginalFileName=\"csc.exe\" ParentImage IN (\"*\\\\cscript.exe\", \"*\\\\excel.exe\", \"*\\\\mshta.exe\", \"*\\\\onenote.exe\", \"*\\\\outlook.exe\", \"*\\\\powerpnt.exe\", \"*\\\\winword.exe\", \"*\\\\wscript.exe\") OR (ParentImage IN (\"*\\\\powershell.exe\", \"*\\\\pwsh.exe\") ParentCommandLine IN (\"*-Encoded *\", \"*FromBase64String*\")) OR ParentCommandLineCondition=\"true\" OR ParentCommandLine IN (\"*:\\\\PerfLogs\\\\*\", \"*:\\\\Users\\\\Public\\\\*\", \"*:\\\\Windows\\\\Temp\\\\*\", \"*\\\\Temporary Internet*\") OR (ParentCommandLine=\"*:\\\\Users\\\\*\" ParentCommandLine=\"*\\\\Favorites\\\\*\") OR (ParentCommandLine=\"*:\\\\Users\\\\*\" ParentCommandLine=\"*\\\\Favourites\\\\*\") OR (ParentCommandLine=\"*:\\\\Users\\\\*\" ParentCommandLine=\"*\\\\Contacts\\\\*\") OR (ParentCommandLine=\"*:\\\\Users\\\\*\" ParentCommandLine=\"*\\\\Pictures\\\\*\") NOT (ParentImage IN (\"C:\\\\Program Files (x86)\\\\*\", \"C:\\\\Program Files\\\\*\") OR ParentImage=\"C:\\\\Windows\\\\System32\\\\sdiagnhost.exe\" OR ParentImage=\"C:\\\\Windows\\\\System32\\\\inetsrv\\\\w3wp.exe\") NOT (ParentImage=\"C:\\\\ProgramData\\\\chocolatey\\\\choco.exe\" OR ParentCommandLine=\"*\\\\ProgramData\\\\Microsoft\\\\Windows Defender Advanced Threat Protection*\" OR ParentCommandLine IN (\"*JwB7ACIAZgBhAGkAbABlAGQAIgA6AHQAcgB1AGUALAAiAG0AcwBnACIAOgAiAEEAbgBzAGkAYgBsAGUAIAByAGUAcQB1AGkAcgBlAHMAIABQAG8AdwBlAHIAUwBoAGUAbABsACAAdgAzAC4AMAAgAG8AcgAgAG4AZQB3AGUAcgAiAH0AJw*\", \"*cAewAiAGYAYQBpAGwAZQBkACIAOgB0AHIAdQBlACwAIgBtAHMAZwAiADoAIgBBAG4AcwBpAGIAbABlACAAcgBlAHEAdQBpAHIAZQBzACAAUABvAHcAZQByAFMAaABlAGwAbAAgAHYAMwAuADAAIABvAHIAIABuAGUAdwBlAHIAIgB9ACcA*\", \"*nAHsAIgBmAGEAaQBsAGUAZAAiADoAdAByAHUAZQAsACIAbQBzAGcAIgA6ACIAQQBuAHMAaQBiAGwAZQAgAHIAZQBxAHUAaQByAGUAcwAgAFAAbwB3AGUAcgBTAGgAZQBsAGwAIAB2ADMALgAwACAAbwByACAAbgBlAHcAZQByACIAfQAnA*\"))",
+     "sha256": "eb41aa0deac6b8eccff5fc2b7cf9a2c7aaede951a6c5e1581438afe185530bfe"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\csc.exe\" or ProcessVersionInfoOriginalFileName =~ \"csc.exe\") and ((InitiatingProcessFolderPath endswith \"\\\\cscript.exe\" or InitiatingProcessFolderPath endswith \"\\\\excel.exe\" or InitiatingProcessFolderPath endswith \"\\\\mshta.exe\" or InitiatingProcessFolderPath endswith \"\\\\onenote.exe\" or InitiatingProcessFolderPath endswith \"\\\\outlook.exe\" or InitiatingProcessFolderPath endswith \"\\\\powerpnt.exe\" or InitiatingProcessFolderPath endswith \"\\\\winword.exe\" or InitiatingProcessFolderPath endswith \"\\\\wscript.exe\") or ((InitiatingProcessFolderPath endswith \"\\\\powershell.exe\" or InitiatingProcessFolderPath endswith \"\\\\pwsh.exe\") and (InitiatingProcessCommandLine contains \"-Encoded \" or InitiatingProcessCommandLine contains \"FromBase64String\")) or (InitiatingProcessCommandLine matches regex \"(?:[Pp]rogram[Dd]ata|%(?:[Ll]ocal)?[Aa]pp[Dd]ata%|\\\\\\\\[Aa]pp[Dd]ata\\\\\\\\(?:[Ll]ocal(?:[Ll]ow)?|[Rr]oaming))\\\\\\\\[^\\\\\\\\]{1,256}$\" or (InitiatingProcessCommandLine contains \":\\\\PerfLogs\\\\\" or InitiatingProcessCommandLine contains \":\\\\Users\\\\Public\\\\\" or InitiatingProcessCommandLine contains \":\\\\Windows\\\\Temp\\\\\" or InitiatingProcessCommandLine contains \"\\\\Temporary Internet\") or (InitiatingProcessCommandLine contains \":\\\\Users\\\\\" and InitiatingProcessCommandLine contains \"\\\\Favorites\\\\\") or (InitiatingProcessCommandLine contains \":\\\\Users\\\\\" and InitiatingProcessCommandLine contains \"\\\\Favourites\\\\\") or (InitiatingProcessCommandLine contains \":\\\\Users\\\\\" and InitiatingProcessCommandLine contains \"\\\\Contacts\\\\\") or (InitiatingProcessCommandLine contains \":\\\\Users\\\\\" and InitiatingProcessCommandLine contains \"\\\\Pictures\\\\\"))) and (not(((InitiatingProcessFolderPath startswith \"C:\\\\Program Files (x86)\\\\\" or InitiatingProcessFolderPath startswith \"C:\\\\Program Files\\\\\") or InitiatingProcessFolderPath =~ \"C:\\\\Windows\\\\System32\\\\sdiagnhost.exe\" or InitiatingProcessFolderPath =~ \"C:\\\\Windows\\\\System32\\\\inetsrv\\\\w3wp.exe\"))) and (not((InitiatingProcessFolderPath =~ \"C:\\\\ProgramData\\\\chocolatey\\\\choco.exe\" or InitiatingProcessCommandLine contains \"\\\\ProgramData\\\\Microsoft\\\\Windows Defender Advanced Threat Protection\" or (InitiatingProcessCommandLine contains \"JwB7ACIAZgBhAGkAbABlAGQAIgA6AHQAcgB1AGUALAAiAG0AcwBnACIAOgAiAEEAbgBzAGkAYgBsAGUAIAByAGUAcQB1AGkAcgBlAHMAIABQAG8AdwBlAHIAUwBoAGUAbABsACAAdgAzAC4AMAAgAG8AcgAgAG4AZQB3AGUAcgAiAH0AJw\" or InitiatingProcessCommandLine contains \"cAewAiAGYAYQBpAGwAZQBkACIAOgB0AHIAdQBlACwAIgBtAHMAZwAiADoAIgBBAG4AcwBpAGIAbABlACAAcgBlAHEAdQBpAHIAZQBzACAAUABvAHcAZQByAFMAaABlAGwAbAAgAHYAMwAuADAAIABvAHIAIABuAGUAdwBlAHIAIgB9ACcA\" or InitiatingProcessCommandLine contains \"nAHsAIgBmAGEAaQBsAGUAZAAiADoAdAByAHUAZQAsACIAbQBzAGcAIgA6ACIAQQBuAHMAaQBiAGwAZQAgAHIAZQBxAHUAaQByAGUAcwAgAFAAbwB3AGUAcgBTAGgAZQBsAGwAIAB2ADMALgAwACAAbwByACAAbgBlAHcAZQByACIAfQAnA\"))))",
+     "sha256": "95e373be9549459b846b27a0f7bfa555ddc659367e0d98da8106dde2620c52ca"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\csc.exe OR process.pe.original_file_name:csc.exe) AND ((process.parent.executable.caseless:(*\\\\cscript.exe OR *\\\\excel.exe OR *\\\\mshta.exe OR *\\\\onenote.exe OR *\\\\outlook.exe OR *\\\\powerpnt.exe OR *\\\\winword.exe OR *\\\\wscript.exe)) OR ((process.parent.executable.caseless:(*\\\\powershell.exe OR *\\\\pwsh.exe)) AND (process.parent.command_line:(*\\-Encoded\\ * OR *FromBase64String*))) OR (process.parent.command_line:/(?:[Pp]rogram[Dd]ata|%(?:[Ll]ocal)?[Aa]pp[Dd]ata%|\\\\[Aa]pp[Dd]ata\\\\(?:[Ll]ocal(?:[Ll]ow)?|[Rr]oaming))\\\\[^\\\\]{1,256}$/ OR (process.parent.command_line:(*\\:\\\\PerfLogs\\\\* OR *\\:\\\\Users\\\\Public\\\\* OR *\\:\\\\Windows\\\\Temp\\\\* OR *\\\\Temporary\\ Internet*)) OR (process.parent.command_line:*\\:\\\\Users\\\\* AND process.parent.command_line:*\\\\Favorites\\\\*) OR (process.parent.command_line:*\\:\\\\Users\\\\* AND process.parent.command_line:*\\\\Favourites\\\\*) OR (process.parent.command_line:*\\:\\\\Users\\\\* AND process.parent.command_line:*\\\\Contacts\\\\*) OR (process.parent.command_line:*\\:\\\\Users\\\\* AND process.parent.command_line:*\\\\Pictures\\\\*))) AND (NOT ((process.parent.executable.caseless:(C\\:\\\\Program\\ Files\\ \\(x86\\)\\\\* OR C\\:\\\\Program\\ Files\\\\*)) OR process.parent.executable.caseless:C\\:\\\\Windows\\\\System32\\\\sdiagnhost.exe OR process.parent.executable.caseless:C\\:\\\\Windows\\\\System32\\\\inetsrv\\\\w3wp.exe)) AND (NOT (process.parent.executable.caseless:C\\:\\\\ProgramData\\\\chocolatey\\\\choco.exe OR process.parent.command_line:*\\\\ProgramData\\\\Microsoft\\\\Windows\\ Defender\\ Advanced\\ Threat\\ Protection* OR (process.parent.command_line:(*JwB7ACIAZgBhAGkAbABlAGQAIgA6AHQAcgB1AGUALAAiAG0AcwBnACIAOgAiAEEAbgBzAGkAYgBsAGUAIAByAGUAcQB1AGkAcgBlAHMAIABQAG8AdwBlAHIAUwBoAGUAbABsACAAdgAzAC4AMAAgAG8AcgAgAG4AZQB3AGUAcgAiAH0AJw* OR *cAewAiAGYAYQBpAGwAZQBkACIAOgB0AHIAdQBlACwAIgBtAHMAZwAiADoAIgBBAG4AcwBpAGIAbABlACAAcgBlAHEAdQBpAHIAZQBzACAAUABvAHcAZQByAFMAaABlAGwAbAAgAHYAMwAuADAAIABvAHIAIABuAGUAdwBlAHIAIgB9ACcA* OR *nAHsAIgBmAGEAaQBsAGUAZAAiADoAdAByAHUAZQAsACIAbQBzAGcAIgA6ACIAQQBuAHMAaQBiAGwAZQAgAHIAZQBxAHUAaQByAGUAcwAgAFAAbwB3AGUAcgBTAGgAZQBsAGwAIAB2ADMALgAwACAAbwByACAAbgBlAHcAZQByACIAfQAnA*))))",
+     "sha256": "352b5762094424908f1d9b00912f3fbc026e3c82cbd685150fb400f922fafba8"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\csc.exe\") or process.pe.original_file_name==\"csc.exe\") and (ends_with(process.parent.executable.caseless, \"\\\\cscript.exe\") or ends_with(process.parent.executable.caseless, \"\\\\excel.exe\") or ends_with(process.parent.executable.caseless, \"\\\\mshta.exe\") or ends_with(process.parent.executable.caseless, \"\\\\onenote.exe\") or ends_with(process.parent.executable.caseless, \"\\\\outlook.exe\") or ends_with(process.parent.executable.caseless, \"\\\\powerpnt.exe\") or ends_with(process.parent.executable.caseless, \"\\\\winword.exe\") or ends_with(process.parent.executable.caseless, \"\\\\wscript.exe\") or (ends_with(process.parent.executable.caseless, \"\\\\powershell.exe\") or ends_with(process.parent.executable.caseless, \"\\\\pwsh.exe\")) and (process.parent.command_line like \"*-Encoded *\" or process.parent.command_line like \"*FromBase64String*\") or process.parent.command_line rlike \"(?:[Pp]rogram[Dd]ata|%(?:[Ll]ocal)?[Aa]pp[Dd]ata%|\\\\\\\\[Aa]pp[Dd]ata\\\\\\\\(?:[Ll]ocal(?:[Ll]ow)?|[Rr]oaming))\\\\\\\\[^\\\\\\\\]{1,256}$\" or process.parent.command_line like \"*:\\\\PerfLogs\\\\*\" or process.parent.command_line like \"*:\\\\Users\\\\Public\\\\*\" or process.parent.command_line like \"*:\\\\Windows\\\\Temp\\\\*\" or process.parent.command_line like \"*\\\\Temporary Internet*\" or process.parent.command_line like \"*:\\\\Users\\\\*\" and process.parent.command_line like \"*\\\\Favorites\\\\*\" or process.parent.command_line like \"*:\\\\Users\\\\*\" and process.parent.command_line like \"*\\\\Favourites\\\\*\" or process.parent.command_line like \"*:\\\\Users\\\\*\" and process.parent.command_line like \"*\\\\Contacts\\\\*\" or process.parent.command_line like \"*:\\\\Users\\\\*\" and process.parent.command_line like \"*\\\\Pictures\\\\*\") and not (starts_with(process.parent.executable.caseless, \"C:\\\\Program Files (x86)\\\\\") or starts_with(process.parent.executable.caseless, \"C:\\\\Program Files\\\\\") or process.parent.executable.caseless==\"C:\\\\Windows\\\\System32\\\\sdiagnhost.exe\" or process.parent.executable.caseless==\"C:\\\\Windows\\\\System32\\\\inetsrv\\\\w3wp.exe\") and not (process.parent.executable.caseless==\"C:\\\\ProgramData\\\\chocolatey\\\\choco.exe\" or process.parent.command_line like \"*\\\\ProgramData\\\\Microsoft\\\\Windows Defender Advanced Threat Protection*\" or process.parent.command_line like \"*JwB7ACIAZgBhAGkAbABlAGQAIgA6AHQAcgB1AGUALAAiAG0AcwBnACIAOgAiAEEAbgBzAGkAYgBsAGUAIAByAGUAcQB1AGkAcgBlAHMAIABQAG8AdwBlAHIAUwBoAGUAbABsACAAdgAzAC4AMAAgAG8AcgAgAG4AZQB3AGUAcgAiAH0AJw*\" or process.parent.command_line like \"*cAewAiAGYAYQBpAGwAZQBkACIAOgB0AHIAdQBlACwAIgBtAHMAZwAiADoAIgBBAG4AcwBpAGIAbABlACAAcgBlAHEAdQBpAHIAZQBzACAAUABvAHcAZQByAFMAaABlAGwAbAAgAHYAMwAuADAAIABvAHIAIABuAGUAdwBlAHIAIgB9ACcA*\" or process.parent.command_line like \"*nAHsAIgBmAGEAaQBsAGUAZAAiADoAdAByAHUAZQAsACIAbQBzAGcAIgA6ACIAQQBuAHMAaQBiAGwAZQAgAHIAZQBxAHUAaQByAGUAcwAgAFAAbwB3AGUAcgBTAGgAZQBsAGwAIAB2ADMALgAwACAAbwByACAAbgBlAHcAZQByACIAfQAnA*\")",
+     "sha256": "557baec575cd708f945180ecdb4112db2a4d4c4bb5f5d0459d3fa663c0bde739"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\csc.exe\" or process.pe.original_file_name:\"csc.exe\") and ((process.parent.executable.caseless like~ (\"*\\\\cscript.exe\", \"*\\\\excel.exe\", \"*\\\\mshta.exe\", \"*\\\\onenote.exe\", \"*\\\\outlook.exe\", \"*\\\\powerpnt.exe\", \"*\\\\winword.exe\", \"*\\\\wscript.exe\")) or ((process.parent.executable.caseless like~ (\"*\\\\powershell.exe\", \"*\\\\pwsh.exe\")) and (process.parent.command_line like~ (\"*-Encoded *\", \"*FromBase64String*\"))) or (process.parent.command_line regex~ \"(?:[Pp]rogram[Dd]ata|%(?:[Ll]ocal)?[Aa]pp[Dd]ata%|\\\\\\\\[Aa]pp[Dd]ata\\\\\\\\(?:[Ll]ocal(?:[Ll]ow)?|[Rr]oaming))\\\\\\\\[^\\\\\\\\]{1,256}$\" or (process.parent.command_line like~ (\"*:\\\\PerfLogs\\\\*\", \"*:\\\\Users\\\\Public\\\\*\", \"*:\\\\Windows\\\\Temp\\\\*\", \"*\\\\Temporary Internet*\")) or (process.parent.command_line:\"*:\\\\Users\\\\*\" and process.parent.command_line:\"*\\\\Favorites\\\\*\") or (process.parent.command_line:\"*:\\\\Users\\\\*\" and process.parent.command_line:\"*\\\\Favourites\\\\*\") or (process.parent.command_line:\"*:\\\\Users\\\\*\" and process.parent.command_line:\"*\\\\Contacts\\\\*\") or (process.parent.command_line:\"*:\\\\Users\\\\*\" and process.parent.command_line:\"*\\\\Pictures\\\\*\"))) and (not ((process.parent.executable.caseless like~ (\"C:\\\\Program Files (x86)\\\\*\", \"C:\\\\Program Files\\\\*\")) or process.parent.executable.caseless:\"C:\\\\Windows\\\\System32\\\\sdiagnhost.exe\" or process.parent.executable.caseless:\"C:\\\\Windows\\\\System32\\\\inetsrv\\\\w3wp.exe\")) and (not (process.parent.executable.caseless:\"C:\\\\ProgramData\\\\chocolatey\\\\choco.exe\" or process.parent.command_line:\"*\\\\ProgramData\\\\Microsoft\\\\Windows Defender Advanced Threat Protection*\" or (process.parent.command_line like~ (\"*JwB7ACIAZgBhAGkAbABlAGQAIgA6AHQAcgB1AGUALAAiAG0AcwBnACIAOgAiAEEAbgBzAGkAYgBsAGUAIAByAGUAcQB1AGkAcgBlAHMAIABQAG8AdwBlAHIAUwBoAGUAbABsACAAdgAzAC4AMAAgAG8AcgAgAG4AZQB3AGUAcgAiAH0AJw*\", \"*cAewAiAGYAYQBpAGwAZQBkACIAOgB0AHIAdQBlACwAIgBtAHMAZwAiADoAIgBBAG4AcwBpAGIAbABlACAAcgBlAHEAdQBpAHIAZQBzACAAUABvAHcAZQByAFMAaABlAGwAbAAgAHYAMwAuADAAIABvAHIAIABuAGUAdwBlAHIAIgB9ACcA*\", \"*nAHsAIgBmAGEAaQBsAGUAZAAiADoAdAByAHUAZQAsACIAbQBzAGcAIgA6ACIAQQBuAHMAaQBiAGwAZQAgAHIAZQBxAHUAaQByAGUAcwAgAFAAbwB3AGUAcgBTAGgAZQBsAGwAIAB2ADMALgAwACAAbwByACAAbgBlAHcAZQByACIAfQAnA*\"))))",
+     "sha256": "b6a4e0128a0827cc5f6e9eab6091ad9e0dde2567c1051ad42e00c7d694e30e14"
+    }
+   }
+  },
+  {
+   "rule_id": "da92713f-ca2d-4fab-8320-098013d3f43a",
+   "title": "Windows Defender Disabled Via SystemSettingsAdminFlows.EXE",
+   "file": "proc_creation_win_systemsettingsadminflows_defender_disable.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\SystemSettingsAdminFlows.exe\" OR OriginalFileName=\"SystemSettingsAdminFlows.EXE\" CommandLine=\"*defender*\" (CommandLine IN (\"*RTP *\", \"*RealTimeProtection *\", \"*DisableEnhancedNotifications *\") CommandLine=\"*1*\") OR (CommandLine IN (\"*SubmitSamplesConsent *\", \"*SpyNetReporting *\", \"*DisableCDPUserAuthPolicy *\") CommandLine=\"*0*\")",
+     "sha256": "280fe04e991091c9d7001462b25ac67b0103005483d5d9f9dc9552f3f5aa102d"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ((FolderPath endswith \"\\\\SystemSettingsAdminFlows.exe\" or ProcessVersionInfoOriginalFileName =~ \"SystemSettingsAdminFlows.EXE\") and ProcessCommandLine contains \"defender\") and (((ProcessCommandLine contains \"RTP \" or ProcessCommandLine contains \"RealTimeProtection \" or ProcessCommandLine contains \"DisableEnhancedNotifications \") and ProcessCommandLine contains \"1\") or ((ProcessCommandLine contains \"SubmitSamplesConsent \" or ProcessCommandLine contains \"SpyNetReporting \" or ProcessCommandLine contains \"DisableCDPUserAuthPolicy \") and ProcessCommandLine contains \"0\"))",
+     "sha256": "4b37f525d662ce3388acd2f399f1c363cb9b2b20e440e73261047f9cb73fea75"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "((process.executable.caseless:*\\\\SystemSettingsAdminFlows.exe OR process.pe.original_file_name:SystemSettingsAdminFlows.EXE) AND process.command_line:*defender*) AND (((process.command_line:(*RTP\\ * OR *RealTimeProtection\\ * OR *DisableEnhancedNotifications\\ *)) AND process.command_line:*1*) OR ((process.command_line:(*SubmitSamplesConsent\\ * OR *SpyNetReporting\\ * OR *DisableCDPUserAuthPolicy\\ *)) AND process.command_line:*0*))",
+     "sha256": "b870c1dbc41ddb2a47a323f6e42cf859f8b2c364f63c331be4c54cb8c26e7d3c"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\SystemSettingsAdminFlows.exe\") or process.pe.original_file_name==\"SystemSettingsAdminFlows.EXE\") and process.command_line like \"*defender*\" and ((process.command_line like \"*RTP *\" or process.command_line like \"*RealTimeProtection *\" or process.command_line like \"*DisableEnhancedNotifications *\") and process.command_line like \"*1*\" or (process.command_line like \"*SubmitSamplesConsent *\" or process.command_line like \"*SpyNetReporting *\" or process.command_line like \"*DisableCDPUserAuthPolicy *\") and process.command_line like \"*0*\")",
+     "sha256": "d5f16cf543b8e5b6e7e43199aabcca28108f76615f0547a8777e354cb640a079"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where ((process.executable.caseless:\"*\\\\SystemSettingsAdminFlows.exe\" or process.pe.original_file_name:\"SystemSettingsAdminFlows.EXE\") and process.command_line:\"*defender*\") and (((process.command_line like~ (\"*RTP *\", \"*RealTimeProtection *\", \"*DisableEnhancedNotifications *\")) and process.command_line:\"*1*\") or ((process.command_line like~ (\"*SubmitSamplesConsent *\", \"*SpyNetReporting *\", \"*DisableCDPUserAuthPolicy *\")) and process.command_line:\"*0*\"))",
+     "sha256": "0382c6335d40e97f5cf9c8fee38e4810be8c532730cf1e43f7b219e8ee1b2ad0"
+    }
+   }
+  },
+  {
+   "rule_id": "6ba5a05f-b095-4f0a-8654-b825f4f16334",
+   "title": "Potential MSTSC Shadowing Activity",
+   "file": "proc_creation_win_mstsc_rdp_hijack_shadowing.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 CommandLine=\"*noconsentprompt*\" CommandLine=\"*shadow:*\"",
+     "sha256": "cc2e9e2b1fd5fca57af8783b9f8f1c3fbc7e030050508865c5ce4b1267d267d2"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ProcessCommandLine contains \"noconsentprompt\" and ProcessCommandLine contains \"shadow:\"",
+     "sha256": "ea703eaca3b624724a4cddbc153aa2e633d5d7e8a2cddf4d94b19d7eb53ea69f"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where TargetProcessCommandLine contains \"noconsentprompt\" and TargetProcessCommandLine contains \"shadow:\"",
+     "sha256": "4b5d672b2697c13b7c4e7e68b6c7efcb1f9018f3920d88d9c7bccfae5a5ac266"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.command_line:*noconsentprompt* AND process.command_line:*shadow\\:*",
+     "sha256": "0ffc4871a1d240ca681ecdcfcfe2bbef6feb4decfe62535cb83b23004007fb33"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where process.command_line like \"*noconsentprompt*\" and process.command_line like \"*shadow:*\"",
+     "sha256": "b5e162ee743a60abb25ace65bdca05d40cf5ec3c69cb822879133b7172852ae3"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.command_line:\"*noconsentprompt*\" and process.command_line:\"*shadow:*\"",
+     "sha256": "f3ae8f7cbca123506d3f42647fe72a9b186b39c1cab5001da4c7713618ed9e43"
+    }
+   }
+  },
+  {
+   "rule_id": "ae6f14e6-14de-45b0-9f44-c0986f50dc89",
+   "title": "Change Default File Association To Executable Via Assoc",
+   "file": "proc_creation_win_cmd_assoc_tamper_exe_file_association.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\cmd.exe\" OR OriginalFileName=\"Cmd.Exe\" CommandLine=\"*assoc *\" CommandLine=\"*exefile*\" NOT CommandLine=\"*.exe=exefile*\"",
+     "sha256": "5d19d132888e7c2ddd22a04cb225f6c31e48b36192fec696c54ec6fec9223f23"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ((FolderPath endswith \"\\\\cmd.exe\" or ProcessVersionInfoOriginalFileName =~ \"Cmd.Exe\") and (ProcessCommandLine contains \"assoc \" and ProcessCommandLine contains \"exefile\")) and (not(ProcessCommandLine contains \".exe=exefile\"))",
+     "sha256": "ed9276921ba5cb074cde71e5736e357867022c8eba66f0919c50e1350e6b0dfa"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "((process.executable.caseless:*\\\\cmd.exe OR process.pe.original_file_name:Cmd.Exe) AND (process.command_line:*assoc\\ * AND process.command_line:*exefile*)) AND (NOT process.command_line:*.exe\\=exefile*)",
+     "sha256": "513755c9efa99a653752ba89402d7f35e8fadd88db7095940a2a8f07293c9d5f"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\cmd.exe\") or process.pe.original_file_name==\"Cmd.Exe\") and process.command_line like \"*assoc *\" and process.command_line like \"*exefile*\" and not process.command_line like \"*.exe=exefile*\"",
+     "sha256": "9fbbf7d3538727721ac08d4119c18532c60858356237453c0b3d9314bdf06677"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where ((process.executable.caseless:\"*\\\\cmd.exe\" or process.pe.original_file_name:\"Cmd.Exe\") and (process.command_line:\"*assoc *\" and process.command_line:\"*exefile*\")) and (not process.command_line:\"*.exe=exefile*\")",
+     "sha256": "280a0e63294708857cd579a1453d9a350be39ed28789101f0e894e49af65102e"
+    }
+   }
+  },
+  {
+   "rule_id": "be344333-921d-4c4d-8bb8-e584cf584780",
+   "title": "Potentially Suspicious Event Viewer Child Process",
+   "file": "proc_creation_win_eventvwr_susp_child_process.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 ParentImage=\"*\\\\eventvwr.exe\" NOT (Image IN (\"*:\\\\Windows\\\\System32\\\\mmc.exe\", \"*:\\\\Windows\\\\System32\\\\WerFault.exe\", \"*:\\\\Windows\\\\SysWOW64\\\\WerFault.exe\"))",
+     "sha256": "7de0151d1d0258342e4749c54c9d22be7fe5f09337ea0cca8eb8d6d6043ac60b"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where InitiatingProcessFolderPath endswith \"\\\\eventvwr.exe\" and (not((FolderPath endswith \":\\\\Windows\\\\System32\\\\mmc.exe\" or FolderPath endswith \":\\\\Windows\\\\System32\\\\WerFault.exe\" or FolderPath endswith \":\\\\Windows\\\\SysWOW64\\\\WerFault.exe\")))",
+     "sha256": "0b3d29291e13d2c86205bd6903a4906e6323200d5814285957552e9677bf9132"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\eventvwr.exe\" or ActingProcessName endswith \"\\\\eventvwr.exe\") and (not((TargetProcessName endswith \":\\\\Windows\\\\System32\\\\mmc.exe\" or TargetProcessName endswith \":\\\\Windows\\\\System32\\\\WerFault.exe\" or TargetProcessName endswith \":\\\\Windows\\\\SysWOW64\\\\WerFault.exe\")))",
+     "sha256": "401d40888890f707ba2c091a9e5c820ffe7cb487cc57f841c5d808d1dbd37079"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.parent.executable.caseless:*\\\\eventvwr.exe AND (NOT (process.executable.caseless:(*\\:\\\\Windows\\\\System32\\\\mmc.exe OR *\\:\\\\Windows\\\\System32\\\\WerFault.exe OR *\\:\\\\Windows\\\\SysWOW64\\\\WerFault.exe)))",
+     "sha256": "acca0f780cef64205e71aa4d14514b5e9d280b057b9bd533f8952f7f8ff3df30"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where ends_with(process.parent.executable.caseless, \"\\\\eventvwr.exe\") and not (ends_with(process.executable.caseless, \":\\\\Windows\\\\System32\\\\mmc.exe\") or ends_with(process.executable.caseless, \":\\\\Windows\\\\System32\\\\WerFault.exe\") or ends_with(process.executable.caseless, \":\\\\Windows\\\\SysWOW64\\\\WerFault.exe\"))",
+     "sha256": "ee2e411856f9b661e2616120951d8ebe42224936be2b5bed942ea40cb6da266e"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.parent.executable.caseless:\"*\\\\eventvwr.exe\" and (not (process.executable.caseless like~ (\"*:\\\\Windows\\\\System32\\\\mmc.exe\", \"*:\\\\Windows\\\\System32\\\\WerFault.exe\", \"*:\\\\Windows\\\\SysWOW64\\\\WerFault.exe\")))",
+     "sha256": "ca57b18bfa275c93f76e768ae8ac91b6761b73939e85853ac191727502e25d17"
+    }
+   }
+  },
+  {
+   "rule_id": "b57ba453-b384-4ab9-9f40-1038086b4e53",
+   "title": "VeeamBackup Database Credentials Dump Via Sqlcmd.EXE",
+   "file": "proc_creation_win_sqlcmd_veeam_dump.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\sqlcmd.exe\" CommandLine=\"*SELECT*\" CommandLine=\"*TOP*\" CommandLine=\"*[VeeamBackup].[dbo].[Credentials]*\"",
+     "sha256": "d50a0db9ab2b831ba79146e53f6d51e090f69e895e0e0cc34b768da5a4d2bd87"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where FolderPath endswith \"\\\\sqlcmd.exe\" and (ProcessCommandLine contains \"SELECT\" and ProcessCommandLine contains \"TOP\" and ProcessCommandLine contains \"[VeeamBackup].[dbo].[Credentials]\")",
+     "sha256": "7c2d27bbb1e5764524c7584a6f4ef087fe73f44693761738b95ba0031ef64c48"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where TargetProcessName endswith \"\\\\sqlcmd.exe\" and (TargetProcessCommandLine contains \"SELECT\" and TargetProcessCommandLine contains \"TOP\" and TargetProcessCommandLine contains \"[VeeamBackup].[dbo].[Credentials]\")",
+     "sha256": "b7bddb7f46e5a415e23820f877b6c85ae9e64afbd24944eb94158ff15e02c1e2"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.executable.caseless:*\\\\sqlcmd.exe AND (process.command_line:*SELECT* AND process.command_line:*TOP* AND process.command_line:*\\[VeeamBackup\\].\\[dbo\\].\\[Credentials\\]*)",
+     "sha256": "3fdfad7a868ea7ab8a631a8b7502b416d9e8b66b142027d6bf0d53352dbaba2d"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where ends_with(process.executable.caseless, \"\\\\sqlcmd.exe\") and process.command_line like \"*SELECT*\" and process.command_line like \"*TOP*\" and process.command_line like \"*[VeeamBackup].[dbo].[Credentials]*\"",
+     "sha256": "3794f737b32e913b0a7c3abd86544a6f814699d77a069cef2b836ff0348e740b"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.executable.caseless:\"*\\\\sqlcmd.exe\" and (process.command_line:\"*SELECT*\" and process.command_line:\"*TOP*\" and process.command_line:\"*[VeeamBackup].[dbo].[Credentials]*\")",
+     "sha256": "31fede0f422a0e5a10aba7d75673380759ae4444980f68abba8b578576fb0f57"
+    }
+   }
+  },
+  {
+   "rule_id": "2daa93a0-a5fb-41c5-8cd8-3c11294bfd1f",
+   "title": "Potential SSH Tunnel Persistence Install Using A Scheduled Task",
+   "file": "proc_creation_win_schtasks_openssh_tunnelling.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\schtasks.exe\" OR OriginalFileName=\"schtasks.exe\" (CommandLine=\"* /create *\" CommandLine=\"*sshd.exe*\" CommandLine=\"*-f*\") OR (CommandLine=\"* /create *\" CommandLine=\"*ssh.exe*\" CommandLine=\"*-i*\")",
+     "sha256": "7815cf4dc43aba23e9cdd27111919739e7b77f0f23a2d6332dc7648bcc1befc6"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\schtasks.exe\" or ProcessVersionInfoOriginalFileName =~ \"schtasks.exe\") and ((ProcessCommandLine contains \" /create \" and ProcessCommandLine contains \"sshd.exe\" and ProcessCommandLine contains \"-f\") or (ProcessCommandLine contains \" /create \" and ProcessCommandLine contains \"ssh.exe\" and ProcessCommandLine contains \"-i\"))",
+     "sha256": "ee2391c5d270b401f111b5a797ab226e113a58236f95270713d57ff0eb38058f"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\schtasks.exe OR process.pe.original_file_name:schtasks.exe) AND ((process.command_line:*\\ \\/create\\ * AND process.command_line:*sshd.exe* AND process.command_line:*\\-f*) OR (process.command_line:*\\ \\/create\\ * AND process.command_line:*ssh.exe* AND process.command_line:*\\-i*))",
+     "sha256": "5eb088be37dd76277f16d77f73fb6ce4ab19682dc62014ad1fd49b5f07a5d4cd"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\schtasks.exe\") or process.pe.original_file_name==\"schtasks.exe\") and (process.command_line like \"* /create *\" and process.command_line like \"*sshd.exe*\" and process.command_line like \"*-f*\" or process.command_line like \"* /create *\" and process.command_line like \"*ssh.exe*\" and process.command_line like \"*-i*\")",
+     "sha256": "4ef7205dc58b158375ce8ea2af4baabd1bf831e8671071d29ea3a2e91f756630"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\schtasks.exe\" or process.pe.original_file_name:\"schtasks.exe\") and ((process.command_line:\"* /create *\" and process.command_line:\"*sshd.exe*\" and process.command_line:\"*-f*\") or (process.command_line:\"* /create *\" and process.command_line:\"*ssh.exe*\" and process.command_line:\"*-i*\"))",
+     "sha256": "9df129a5c48244becc27134e447b3b2b8776384c3058ce344fe327d98e7c6cba"
+    }
+   }
+  },
+  {
+   "rule_id": "90d50722-0483-4065-8e35-57efaadd354d",
+   "title": "Arbitrary MSI Download Via Devinit.EXE",
+   "file": "proc_creation_win_devinit_lolbin_usage.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 CommandLine=\"* -t msi-install *\" CommandLine=\"* -i http*\"",
+     "sha256": "3732ed90f9f8c4f8ce48f68d2575340b613c3c80ddf559e2b5b73b5e3dfca1ae"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ProcessCommandLine contains \" -t msi-install \" and ProcessCommandLine contains \" -i http\"",
+     "sha256": "c4b4c621a59494e5e9f97dac274f2c44e7eb2736ed601618376ccc94d4d10d9e"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where TargetProcessCommandLine contains \" -t msi-install \" and TargetProcessCommandLine contains \" -i http\"",
+     "sha256": "c4898c84cae0ee2da7a0ba2a7aa55957f1739f611808ada520bd0b85c342e836"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.command_line:*\\ \\-t\\ msi\\-install\\ * AND process.command_line:*\\ \\-i\\ http*",
+     "sha256": "d754f380f48b19203de67b1c4844821b4dc6ac1a238935a4f98465de3a30a3d3"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where process.command_line like \"* -t msi-install *\" and process.command_line like \"* -i http*\"",
+     "sha256": "6b480f21e2204b473a9e009282e5ba6a7c2529664067c2a1fb0aa10a003729c6"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.command_line:\"* -t msi-install *\" and process.command_line:\"* -i http*\"",
+     "sha256": "c543fb075c82afdc1acf4d48f88966824ca423a7c201adaff5d68f635226c4ca"
+    }
+   }
+  },
+  {
+   "rule_id": "f99abdf0-6283-4e71-bd2b-b5c048a94743",
+   "title": "Potentially Suspicious Office Document Executed From Trusted Location",
+   "file": "proc_creation_win_office_exec_from_trusted_locations.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 ParentImage IN (\"*\\\\explorer.exe\", \"*\\\\dopus.exe\") Image IN (\"*\\\\EXCEL.EXE\", \"*\\\\POWERPNT.EXE\", \"*\\\\WINWORD.exe\") OR OriginalFileName IN (\"Excel.exe\", \"POWERPNT.EXE\", \"WinWord.exe\") CommandLine IN (\"*\\\\AppData\\\\Roaming\\\\Microsoft\\\\Templates*\", \"*\\\\AppData\\\\Roaming\\\\Microsoft\\\\Word\\\\Startup\\\\*\", \"*\\\\Microsoft Office\\\\root\\\\Templates\\\\*\", \"*\\\\Microsoft Office\\\\Templates\\\\*\") NOT (CommandLine IN (\"*.dotx\", \"*.xltx\", \"*.potx\"))",
+     "sha256": "864f4d78eb34796108c05b84c26cf14e309f69278688ac0b8cc0656b72838204"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ((InitiatingProcessFolderPath endswith \"\\\\explorer.exe\" or InitiatingProcessFolderPath endswith \"\\\\dopus.exe\") and ((FolderPath endswith \"\\\\EXCEL.EXE\" or FolderPath endswith \"\\\\POWERPNT.EXE\" or FolderPath endswith \"\\\\WINWORD.exe\") or (ProcessVersionInfoOriginalFileName in~ (\"Excel.exe\", \"POWERPNT.EXE\", \"WinWord.exe\"))) and (ProcessCommandLine contains \"\\\\AppData\\\\Roaming\\\\Microsoft\\\\Templates\" or ProcessCommandLine contains \"\\\\AppData\\\\Roaming\\\\Microsoft\\\\Word\\\\Startup\\\\\" or ProcessCommandLine contains \"\\\\Microsoft Office\\\\root\\\\Templates\\\\\" or ProcessCommandLine contains \"\\\\Microsoft Office\\\\Templates\\\\\")) and (not((ProcessCommandLine endswith \".dotx\" or ProcessCommandLine endswith \".xltx\" or ProcessCommandLine endswith \".potx\")))",
+     "sha256": "e241a688e0cf9cfebf4308f42a525c9bc53819cbb8bc43519d06653f60796f1b"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "((process.parent.executable.caseless:(*\\\\explorer.exe OR *\\\\dopus.exe)) AND ((process.executable.caseless:(*\\\\EXCEL.EXE OR *\\\\POWERPNT.EXE OR *\\\\WINWORD.exe)) OR (process.pe.original_file_name:(Excel.exe OR POWERPNT.EXE OR WinWord.exe))) AND (process.command_line:(*\\\\AppData\\\\Roaming\\\\Microsoft\\\\Templates* OR *\\\\AppData\\\\Roaming\\\\Microsoft\\\\Word\\\\Startup\\\\* OR *\\\\Microsoft\\ Office\\\\root\\\\Templates\\\\* OR *\\\\Microsoft\\ Office\\\\Templates\\\\*))) AND (NOT (process.command_line:(*.dotx OR *.xltx OR *.potx)))",
+     "sha256": "152454fd1f55d39b8a828bc7fd2776173c0d8f1a215c86ec822efbe9fe697c27"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.parent.executable.caseless, \"\\\\explorer.exe\") or ends_with(process.parent.executable.caseless, \"\\\\dopus.exe\")) and (ends_with(process.executable.caseless, \"\\\\EXCEL.EXE\") or ends_with(process.executable.caseless, \"\\\\POWERPNT.EXE\") or ends_with(process.executable.caseless, \"\\\\WINWORD.exe\") or process.pe.original_file_name in (\"Excel.exe\", \"POWERPNT.EXE\", \"WinWord.exe\")) and (process.command_line like \"*\\\\AppData\\\\Roaming\\\\Microsoft\\\\Templates*\" or process.command_line like \"*\\\\AppData\\\\Roaming\\\\Microsoft\\\\Word\\\\Startup\\\\*\" or process.command_line like \"*\\\\Microsoft Office\\\\root\\\\Templates\\\\*\" or process.command_line like \"*\\\\Microsoft Office\\\\Templates\\\\*\") and not (ends_with(process.command_line, \".dotx\") or ends_with(process.command_line, \".xltx\") or ends_with(process.command_line, \".potx\"))",
+     "sha256": "46bc9fbf95ad727ea8c6f89b00823955391be49fcb1efed3cd41ff0b30b4f291"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where ((process.parent.executable.caseless like~ (\"*\\\\explorer.exe\", \"*\\\\dopus.exe\")) and ((process.executable.caseless like~ (\"*\\\\EXCEL.EXE\", \"*\\\\POWERPNT.EXE\", \"*\\\\WINWORD.exe\")) or (process.pe.original_file_name like~ (\"Excel.exe\", \"POWERPNT.EXE\", \"WinWord.exe\"))) and (process.command_line like~ (\"*\\\\AppData\\\\Roaming\\\\Microsoft\\\\Templates*\", \"*\\\\AppData\\\\Roaming\\\\Microsoft\\\\Word\\\\Startup\\\\*\", \"*\\\\Microsoft Office\\\\root\\\\Templates\\\\*\", \"*\\\\Microsoft Office\\\\Templates\\\\*\"))) and (not (process.command_line like~ (\"*.dotx\", \"*.xltx\", \"*.potx\")))",
+     "sha256": "0ef1a493dea58679d91d1336d70c75ee14c7e4b729d236d0b6e5477e5350850a"
+    }
+   }
+  },
+  {
+   "rule_id": "47e4bab7-c626-47dc-967b-255608c9a920",
+   "title": "Permission Misconfiguration Reconnaissance Via Findstr.EXE",
+   "file": "proc_creation_win_findstr_recon_everyone.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 (Image IN (\"*\\\\find.exe\", \"*\\\\findstr.exe\") OR OriginalFileName IN (\"FIND.EXE\", \"FINDSTR.EXE\") CommandLine IN (\"*\\\"Everyone\\\"*\", \"*'Everyone'*\", \"*\\\"BUILTIN\\\\\\\"*\", \"*'BUILTIN\\\\'*\")) OR (CommandLine=\"*icacls *\" CommandLine=\"*findstr *\" CommandLine=\"*Everyone*\")",
+     "sha256": "cca31833e832592f131e0dd8f1f4ce05e5b08a009923b3ece4ed250fd5552de7"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (((FolderPath endswith \"\\\\find.exe\" or FolderPath endswith \"\\\\findstr.exe\") or (ProcessVersionInfoOriginalFileName in~ (\"FIND.EXE\", \"FINDSTR.EXE\"))) and (ProcessCommandLine contains \"\\\"Everyone\\\"\" or ProcessCommandLine contains \"'Everyone'\" or ProcessCommandLine contains \"\\\"BUILTIN\\\\\\\"\" or ProcessCommandLine contains \"'BUILTIN\\\\'\")) or (ProcessCommandLine contains \"icacls \" and ProcessCommandLine contains \"findstr \" and ProcessCommandLine contains \"Everyone\")",
+     "sha256": "f5ce3295a73b91b23054773634362961d2301b2b5b0edff9596f9a20677ab14e"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(((process.executable.caseless:(*\\\\find.exe OR *\\\\findstr.exe)) OR (process.pe.original_file_name:(FIND.EXE OR FINDSTR.EXE))) AND (process.command_line:(*\\\"Everyone\\\"* OR *'Everyone'* OR *\\\"BUILTIN\\\\\\\"* OR *'BUILTIN\\\\'*))) OR (process.command_line:*icacls\\ * AND process.command_line:*findstr\\ * AND process.command_line:*Everyone*)",
+     "sha256": "e7fb503b8acf9d6600b005e2b4a9961f0833f2298faca5eabd305e5cb3fc43f2"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\find.exe\") or ends_with(process.executable.caseless, \"\\\\findstr.exe\") or process.pe.original_file_name in (\"FIND.EXE\", \"FINDSTR.EXE\")) and (process.command_line like \"*\\\"Everyone\\\"*\" or process.command_line like \"*'Everyone'*\" or process.command_line like \"*\\\"BUILTIN\\\\\\\"*\" or process.command_line like \"*'BUILTIN\\\\'*\") or process.command_line like \"*icacls *\" and process.command_line like \"*findstr *\" and process.command_line like \"*Everyone*\"",
+     "sha256": "2dc897f39b31efa992f688cd4d2befbb724203a5e2e9b12d8fed5c22389cee7c"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (((process.executable.caseless like~ (\"*\\\\find.exe\", \"*\\\\findstr.exe\")) or (process.pe.original_file_name like~ (\"FIND.EXE\", \"FINDSTR.EXE\"))) and (process.command_line like~ (\"*\\\"Everyone\\\"*\", \"*'Everyone'*\", \"*\\\"BUILTIN\\\\\\\"*\", \"*'BUILTIN\\\\'*\"))) or (process.command_line:\"*icacls *\" and process.command_line:\"*findstr *\" and process.command_line:\"*Everyone*\")",
+     "sha256": "52ea6a05552e56fd28f429ef1b96418e0630809d49805e87650d85cdef2dde67"
+    }
+   }
+  },
+  {
+   "rule_id": "05ebafc8-7aa2-4bcd-a269-2aec93f9e842",
+   "title": "Add New Download Source To Winget",
+   "file": "proc_creation_win_winget_add_custom_source.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\winget.exe\" OR OriginalFileName=\"winget.exe\" CommandLine=\"*source *\" CommandLine=\"*add *\"",
+     "sha256": "19655bf1e09740dea5e2a35a8482c4c368388541e371650c253626bb54732a74"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\winget.exe\" or ProcessVersionInfoOriginalFileName =~ \"winget.exe\") and (ProcessCommandLine contains \"source \" and ProcessCommandLine contains \"add \")",
+     "sha256": "c8b80cbcfc061e8eeaf15c1dd16628460904b86ef2bd9de54e93667e44c5c49c"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\winget.exe OR process.pe.original_file_name:winget.exe) AND (process.command_line:*source\\ * AND process.command_line:*add\\ *)",
+     "sha256": "944774983ffee5a93a4cf1b0ad19f18c8ea8c6b153cfa598d143082e9f2f4fb4"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\winget.exe\") or process.pe.original_file_name==\"winget.exe\") and process.command_line like \"*source *\" and process.command_line like \"*add *\"",
+     "sha256": "f01770321d8dbab604ea9f77a8dcaeb85664ca290cc316beff8e02c4356c44f7"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\winget.exe\" or process.pe.original_file_name:\"winget.exe\") and (process.command_line:\"*source *\" and process.command_line:\"*add *\")",
+     "sha256": "0a013e8edd9c5a91cdbfd212be6151e09da62d0f133b9fdfe9823f50fb510cef"
+    }
+   }
+  },
+  {
+   "rule_id": "18ee686c-38a3-4f65-9f44-48a077141f42",
+   "title": "Uncommon Extension Shim Database Installation Via Sdbinst.EXE",
+   "file": "proc_creation_win_sdbinst_susp_extension.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\sdbinst.exe\" OR OriginalFileName=\"sdbinst.exe\" NOT (CommandLine=\"*.sdb*\" OR CommandLine IN (\"* -c\", \"* -f\", \"* -mm\", \"* -t\") OR CommandLine=\"* -m -bg*\" OR NOT CommandLine=* OR CommandLine=\"\")",
+     "sha256": "9247fab24b1252c614fdc8bd641061e93c636f65b8fc4d07303933e387a5f97e"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\sdbinst.exe\" or ProcessVersionInfoOriginalFileName =~ \"sdbinst.exe\") and (not((ProcessCommandLine contains \".sdb\" or ((ProcessCommandLine endswith \" -c\" or ProcessCommandLine endswith \" -f\" or ProcessCommandLine endswith \" -mm\" or ProcessCommandLine endswith \" -t\") or ProcessCommandLine contains \" -m -bg\") or isnull(ProcessCommandLine) or ProcessCommandLine =~ \"\")))",
+     "sha256": "516c26e3b7168e2ed9cef6ceeff968028feb5ec36bd7d2fca4b515da69237fa6"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\sdbinst.exe OR process.pe.original_file_name:sdbinst.exe) AND (NOT (process.command_line:*.sdb* OR ((process.command_line:(*\\ \\-c OR *\\ \\-f OR *\\ \\-mm OR *\\ \\-t)) OR process.command_line:*\\ \\-m\\ \\-bg*) OR (NOT _exists_:process.command_line) OR process.command_line:\"\"))",
+     "sha256": "6b8ca21eb679be7a9e123ab848fb85640997c4e684d03dadc382f727be0064e2"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\sdbinst.exe\") or process.pe.original_file_name==\"sdbinst.exe\") and not (process.command_line like \"*.sdb*\" or ends_with(process.command_line, \" -c\") or ends_with(process.command_line, \" -f\") or ends_with(process.command_line, \" -mm\") or ends_with(process.command_line, \" -t\") or process.command_line like \"* -m -bg*\" or process.command_line is null or process.command_line==\"\")",
+     "sha256": "021d32ae628a91402da11f2f109e5c79c196a95a322c25e1096666d84f6b62aa"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\sdbinst.exe\" or process.pe.original_file_name:\"sdbinst.exe\") and (not (process.command_line:\"*.sdb*\" or ((process.command_line like~ (\"* -c\", \"* -f\", \"* -mm\", \"* -t\")) or process.command_line:\"* -m -bg*\") or (?process.command_line == null) or process.command_line==\"\"))",
+     "sha256": "6c2592989e01e14af5dbac36931e0eb8cf2d13a9f9e1957e1cf4265bf022b74a"
+    }
+   }
+  },
+  {
+   "rule_id": "e5d36acd-acb4-4c6f-a13f-9eb203d50099",
+   "title": "Active Directory Structure Export Via Csvde.EXE",
+   "file": "proc_creation_win_csvde_export.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\csvde.exe\" OR OriginalFileName=\"csvde.exe\" CommandLine=\"* -f*\" NOT CommandLine=\"* -i*\"",
+     "sha256": "5327202e574ac6f6b6c0cd365fc23afc35d73597c8be087059d4ccefa5528308"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ((FolderPath endswith \"\\\\csvde.exe\" or ProcessVersionInfoOriginalFileName =~ \"csvde.exe\") and ProcessCommandLine contains \" -f\") and (not(ProcessCommandLine contains \" -i\"))",
+     "sha256": "d4f501a487b7e594befd6c1619d48647ef595933fd8760756bcbb70e17bf4cd7"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "((process.executable.caseless:*\\\\csvde.exe OR process.pe.original_file_name:csvde.exe) AND process.command_line:*\\ \\-f*) AND (NOT process.command_line:*\\ \\-i*)",
+     "sha256": "9ef678985d1c8afeacd91c957b51d78a4f23f669c7a48bfa14ad9dd1c40554e9"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\csvde.exe\") or process.pe.original_file_name==\"csvde.exe\") and process.command_line like \"* -f*\" and not process.command_line like \"* -i*\"",
+     "sha256": "26bb768c4dcab8eca93a19b6db160a53c1424cbdc6c8a0e034f7a6b263e31812"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where ((process.executable.caseless:\"*\\\\csvde.exe\" or process.pe.original_file_name:\"csvde.exe\") and process.command_line:\"* -f*\") and (not process.command_line:\"* -i*\")",
+     "sha256": "ceb53c1f284cd7b179996690c8c25ee33d49a00e7bc5cca456383be22b8af03a"
+    }
+   }
+  },
+  {
+   "rule_id": "68bcd73b-37ef-49cb-95fc-edc809730be6",
+   "title": "Potential Unquoted Service Path Reconnaissance Via Wmic.EXE",
+   "file": "proc_creation_win_wmic_recon_unquoted_service_search.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 OriginalFileName=\"wmic.exe\" OR Image=\"*\\\\WMIC.exe\" CommandLine=\"* service get *\" CommandLine=\"*name,displayname,pathname,startmode*\"",
+     "sha256": "35fb11539546380301fa7a0e135e68b303823397d63154d5b9981ea20134005d"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (ProcessVersionInfoOriginalFileName =~ \"wmic.exe\" or FolderPath endswith \"\\\\WMIC.exe\") and (ProcessCommandLine contains \" service get \" and ProcessCommandLine contains \"name,displayname,pathname,startmode\")",
+     "sha256": "7e57adefd9b4e26f1a4182462a4347e6534a3fbec9942f9e44cdf006aca00ec9"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.pe.original_file_name:wmic.exe OR process.executable.caseless:*\\\\WMIC.exe) AND (process.command_line:*\\ service\\ get\\ * AND process.command_line:*name,displayname,pathname,startmode*)",
+     "sha256": "7f7e67165872d5d8108ad5b5ec31d9535968b295db82c0aed3044e1ea93cdf62"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (process.pe.original_file_name==\"wmic.exe\" or ends_with(process.executable.caseless, \"\\\\WMIC.exe\")) and process.command_line like \"* service get *\" and process.command_line like \"*name,displayname,pathname,startmode*\"",
+     "sha256": "b61c7677d429a4c93b352eb9fdd6d3ebc96492abb275f6d07cba88220c81521a"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.pe.original_file_name:\"wmic.exe\" or process.executable.caseless:\"*\\\\WMIC.exe\") and (process.command_line:\"* service get *\" and process.command_line:\"*name,displayname,pathname,startmode*\")",
+     "sha256": "945d2215130d96c1508bafccb5bec8bf3d375a2877734b6a4bd2ae935e58f75a"
+    }
+   }
+  },
+  {
+   "rule_id": "4627c6ae-6899-46e2-aa0c-6ebcb1becd19",
+   "title": "HackTool - Impacket Tools Execution",
+   "file": "proc_creation_win_hktl_impacket_tools.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image IN (\"*\\\\goldenPac*\", \"*\\\\karmaSMB*\", \"*\\\\kintercept*\", \"*\\\\ntlmrelayx*\", \"*\\\\rpcdump*\", \"*\\\\samrdump*\", \"*\\\\secretsdump*\", \"*\\\\smbexec*\", \"*\\\\smbrelayx*\", \"*\\\\wmiexec*\", \"*\\\\wmipersist*\") OR Image IN (\"*\\\\atexec_windows.exe\", \"*\\\\dcomexec_windows.exe\", \"*\\\\dpapi_windows.exe\", \"*\\\\findDelegation_windows.exe\", \"*\\\\GetADUsers_windows.exe\", \"*\\\\GetNPUsers_windows.exe\", \"*\\\\getPac_windows.exe\", \"*\\\\getST_windows.exe\", \"*\\\\getTGT_windows.exe\", \"*\\\\GetUserSPNs_windows.exe\", \"*\\\\ifmap_windows.exe\", \"*\\\\mimikatz_windows.exe\", \"*\\\\netview_windows.exe\", \"*\\\\nmapAnswerMachine_windows.exe\", \"*\\\\opdump_windows.exe\", \"*\\\\psexec_windows.exe\", \"*\\\\rdp_check_windows.exe\", \"*\\\\sambaPipe_windows.exe\", \"*\\\\smbclient_windows.exe\", \"*\\\\smbserver_windows.exe\", \"*\\\\sniff_windows.exe\", \"*\\\\sniffer_windows.exe\", \"*\\\\split_windows.exe\", \"*\\\\ticketer_windows.exe\")",
+     "sha256": "3919f14959630479ebc2097a684045d43d710baabe5cd6201695793f3e019a9b"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath contains \"\\\\goldenPac\" or FolderPath contains \"\\\\karmaSMB\" or FolderPath contains \"\\\\kintercept\" or FolderPath contains \"\\\\ntlmrelayx\" or FolderPath contains \"\\\\rpcdump\" or FolderPath contains \"\\\\samrdump\" or FolderPath contains \"\\\\secretsdump\" or FolderPath contains \"\\\\smbexec\" or FolderPath contains \"\\\\smbrelayx\" or FolderPath contains \"\\\\wmiexec\" or FolderPath contains \"\\\\wmipersist\") or (FolderPath endswith \"\\\\atexec_windows.exe\" or FolderPath endswith \"\\\\dcomexec_windows.exe\" or FolderPath endswith \"\\\\dpapi_windows.exe\" or FolderPath endswith \"\\\\findDelegation_windows.exe\" or FolderPath endswith \"\\\\GetADUsers_windows.exe\" or FolderPath endswith \"\\\\GetNPUsers_windows.exe\" or FolderPath endswith \"\\\\getPac_windows.exe\" or FolderPath endswith \"\\\\getST_windows.exe\" or FolderPath endswith \"\\\\getTGT_windows.exe\" or FolderPath endswith \"\\\\GetUserSPNs_windows.exe\" or FolderPath endswith \"\\\\ifmap_windows.exe\" or FolderPath endswith \"\\\\mimikatz_windows.exe\" or FolderPath endswith \"\\\\netview_windows.exe\" or FolderPath endswith \"\\\\nmapAnswerMachine_windows.exe\" or FolderPath endswith \"\\\\opdump_windows.exe\" or FolderPath endswith \"\\\\psexec_windows.exe\" or FolderPath endswith \"\\\\rdp_check_windows.exe\" or FolderPath endswith \"\\\\sambaPipe_windows.exe\" or FolderPath endswith \"\\\\smbclient_windows.exe\" or FolderPath endswith \"\\\\smbserver_windows.exe\" or FolderPath endswith \"\\\\sniff_windows.exe\" or FolderPath endswith \"\\\\sniffer_windows.exe\" or FolderPath endswith \"\\\\split_windows.exe\" or FolderPath endswith \"\\\\ticketer_windows.exe\")",
+     "sha256": "bf2ef4b36634f072bc9696ddfb49efa27f65e6b5bf543ebcbdfeabcfaea99df6"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where (TargetProcessName contains \"\\\\goldenPac\" or TargetProcessName contains \"\\\\karmaSMB\" or TargetProcessName contains \"\\\\kintercept\" or TargetProcessName contains \"\\\\ntlmrelayx\" or TargetProcessName contains \"\\\\rpcdump\" or TargetProcessName contains \"\\\\samrdump\" or TargetProcessName contains \"\\\\secretsdump\" or TargetProcessName contains \"\\\\smbexec\" or TargetProcessName contains \"\\\\smbrelayx\" or TargetProcessName contains \"\\\\wmiexec\" or TargetProcessName contains \"\\\\wmipersist\") or (TargetProcessName endswith \"\\\\atexec_windows.exe\" or TargetProcessName endswith \"\\\\dcomexec_windows.exe\" or TargetProcessName endswith \"\\\\dpapi_windows.exe\" or TargetProcessName endswith \"\\\\findDelegation_windows.exe\" or TargetProcessName endswith \"\\\\GetADUsers_windows.exe\" or TargetProcessName endswith \"\\\\GetNPUsers_windows.exe\" or TargetProcessName endswith \"\\\\getPac_windows.exe\" or TargetProcessName endswith \"\\\\getST_windows.exe\" or TargetProcessName endswith \"\\\\getTGT_windows.exe\" or TargetProcessName endswith \"\\\\GetUserSPNs_windows.exe\" or TargetProcessName endswith \"\\\\ifmap_windows.exe\" or TargetProcessName endswith \"\\\\mimikatz_windows.exe\" or TargetProcessName endswith \"\\\\netview_windows.exe\" or TargetProcessName endswith \"\\\\nmapAnswerMachine_windows.exe\" or TargetProcessName endswith \"\\\\opdump_windows.exe\" or TargetProcessName endswith \"\\\\psexec_windows.exe\" or TargetProcessName endswith \"\\\\rdp_check_windows.exe\" or TargetProcessName endswith \"\\\\sambaPipe_windows.exe\" or TargetProcessName endswith \"\\\\smbclient_windows.exe\" or TargetProcessName endswith \"\\\\smbserver_windows.exe\" or TargetProcessName endswith \"\\\\sniff_windows.exe\" or TargetProcessName endswith \"\\\\sniffer_windows.exe\" or TargetProcessName endswith \"\\\\split_windows.exe\" or TargetProcessName endswith \"\\\\ticketer_windows.exe\")",
+     "sha256": "08507df7a22e2868ed7ab5a0d554f60e7f21aefd12a17812d58df1e8f0305173"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:(*\\\\goldenPac* OR *\\\\karmaSMB* OR *\\\\kintercept* OR *\\\\ntlmrelayx* OR *\\\\rpcdump* OR *\\\\samrdump* OR *\\\\secretsdump* OR *\\\\smbexec* OR *\\\\smbrelayx* OR *\\\\wmiexec* OR *\\\\wmipersist*)) OR (process.executable.caseless:(*\\\\atexec_windows.exe OR *\\\\dcomexec_windows.exe OR *\\\\dpapi_windows.exe OR *\\\\findDelegation_windows.exe OR *\\\\GetADUsers_windows.exe OR *\\\\GetNPUsers_windows.exe OR *\\\\getPac_windows.exe OR *\\\\getST_windows.exe OR *\\\\getTGT_windows.exe OR *\\\\GetUserSPNs_windows.exe OR *\\\\ifmap_windows.exe OR *\\\\mimikatz_windows.exe OR *\\\\netview_windows.exe OR *\\\\nmapAnswerMachine_windows.exe OR *\\\\opdump_windows.exe OR *\\\\psexec_windows.exe OR *\\\\rdp_check_windows.exe OR *\\\\sambaPipe_windows.exe OR *\\\\smbclient_windows.exe OR *\\\\smbserver_windows.exe OR *\\\\sniff_windows.exe OR *\\\\sniffer_windows.exe OR *\\\\split_windows.exe OR *\\\\ticketer_windows.exe))",
+     "sha256": "b7d75044ce5b913657d70a3fac09d5a865c5a95c74a0d32047896ae43a9a7971"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where process.executable.caseless like \"*\\\\goldenPac*\" or process.executable.caseless like \"*\\\\karmaSMB*\" or process.executable.caseless like \"*\\\\kintercept*\" or process.executable.caseless like \"*\\\\ntlmrelayx*\" or process.executable.caseless like \"*\\\\rpcdump*\" or process.executable.caseless like \"*\\\\samrdump*\" or process.executable.caseless like \"*\\\\secretsdump*\" or process.executable.caseless like \"*\\\\smbexec*\" or process.executable.caseless like \"*\\\\smbrelayx*\" or process.executable.caseless like \"*\\\\wmiexec*\" or process.executable.caseless like \"*\\\\wmipersist*\" or ends_with(process.executable.caseless, \"\\\\atexec_windows.exe\") or ends_with(process.executable.caseless, \"\\\\dcomexec_windows.exe\") or ends_with(process.executable.caseless, \"\\\\dpapi_windows.exe\") or ends_with(process.executable.caseless, \"\\\\findDelegation_windows.exe\") or ends_with(process.executable.caseless, \"\\\\GetADUsers_windows.exe\") or ends_with(process.executable.caseless, \"\\\\GetNPUsers_windows.exe\") or ends_with(process.executable.caseless, \"\\\\getPac_windows.exe\") or ends_with(process.executable.caseless, \"\\\\getST_windows.exe\") or ends_with(process.executable.caseless, \"\\\\getTGT_windows.exe\") or ends_with(process.executable.caseless, \"\\\\GetUserSPNs_windows.exe\") or ends_with(process.executable.caseless, \"\\\\ifmap_windows.exe\") or ends_with(process.executable.caseless, \"\\\\mimikatz_windows.exe\") or ends_with(process.executable.caseless, \"\\\\netview_windows.exe\") or ends_with(process.executable.caseless, \"\\\\nmapAnswerMachine_windows.exe\") or ends_with(process.executable.caseless, \"\\\\opdump_windows.exe\") or ends_with(process.executable.caseless, \"\\\\psexec_windows.exe\") or ends_with(process.executable.caseless, \"\\\\rdp_check_windows.exe\") or ends_with(process.executable.caseless, \"\\\\sambaPipe_windows.exe\") or ends_with(process.executable.caseless, \"\\\\smbclient_windows.exe\") or ends_with(process.executable.caseless, \"\\\\smbserver_windows.exe\") or ends_with(process.executable.caseless, \"\\\\sniff_windows.exe\") or ends_with(process.executable.caseless, \"\\\\sniffer_windows.exe\") or ends_with(process.executable.caseless, \"\\\\split_windows.exe\") or ends_with(process.executable.caseless, \"\\\\ticketer_windows.exe\")",
+     "sha256": "a1479e2ca66c31891cbb851c9ba0efeaca69eb4430570b0530710277ddb1522f"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless like~ (\"*\\\\goldenPac*\", \"*\\\\karmaSMB*\", \"*\\\\kintercept*\", \"*\\\\ntlmrelayx*\", \"*\\\\rpcdump*\", \"*\\\\samrdump*\", \"*\\\\secretsdump*\", \"*\\\\smbexec*\", \"*\\\\smbrelayx*\", \"*\\\\wmiexec*\", \"*\\\\wmipersist*\")) or (process.executable.caseless like~ (\"*\\\\atexec_windows.exe\", \"*\\\\dcomexec_windows.exe\", \"*\\\\dpapi_windows.exe\", \"*\\\\findDelegation_windows.exe\", \"*\\\\GetADUsers_windows.exe\", \"*\\\\GetNPUsers_windows.exe\", \"*\\\\getPac_windows.exe\", \"*\\\\getST_windows.exe\", \"*\\\\getTGT_windows.exe\", \"*\\\\GetUserSPNs_windows.exe\", \"*\\\\ifmap_windows.exe\", \"*\\\\mimikatz_windows.exe\", \"*\\\\netview_windows.exe\", \"*\\\\nmapAnswerMachine_windows.exe\", \"*\\\\opdump_windows.exe\", \"*\\\\psexec_windows.exe\", \"*\\\\rdp_check_windows.exe\", \"*\\\\sambaPipe_windows.exe\", \"*\\\\smbclient_windows.exe\", \"*\\\\smbserver_windows.exe\", \"*\\\\sniff_windows.exe\", \"*\\\\sniffer_windows.exe\", \"*\\\\split_windows.exe\", \"*\\\\ticketer_windows.exe\"))",
+     "sha256": "9aa13dec9818e1f71e4ad69dccc2730fda0c6b3597a12521722c281cf8e4b83e"
+    }
+   }
+  },
+  {
+   "rule_id": "5b768e71-86f2-4879-b448-81061cbae951",
+   "title": "Suspicious Manipulation Of Default Accounts Via Net.EXE",
+   "file": "proc_creation_win_net_user_default_accounts_manipulation.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image IN (\"*\\\\net.exe\", \"*\\\\net1.exe\") OR OriginalFileName IN (\"net.exe\", \"net1.exe\") CommandLine=\"* user *\" CommandLine IN (\"* J\u00e4rjestelm\u00e4nvalvoja *\", \"* Rendszergazda *\", \"* \u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440 *\", \"* Administrateur *\", \"* Administrador *\", \"* Administrat\u00f6r *\", \"* Administrator *\", \"* guest *\", \"* DefaultAccount *\", \"* \\\"J\u00e4rjestelm\u00e4nvalvoja\\\" *\", \"* \\\"Rendszergazda\\\" *\", \"* \\\"\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440\\\" *\", \"* \\\"Administrateur\\\" *\", \"* \\\"Administrador\\\" *\", \"* \\\"Administrat\u00f6r\\\" *\", \"* \\\"Administrator\\\" *\", \"* \\\"guest\\\" *\", \"* \\\"DefaultAccount\\\" *\", \"* 'J\u00e4rjestelm\u00e4nvalvoja' *\", \"* 'Rendszergazda' *\", \"* '\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440' *\", \"* 'Administrateur' *\", \"* 'Administrador' *\", \"* 'Administrat\u00f6r' *\", \"* 'Administrator' *\", \"* 'guest' *\", \"* 'DefaultAccount' *\") NOT (CommandLine=\"*guest*\" CommandLine=\"*/active no*\")",
+     "sha256": "c6770531c906c779ebc84c0b784e689d5733cbb277a8ec4f1b5587883a0ab203"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (((FolderPath endswith \"\\\\net.exe\" or FolderPath endswith \"\\\\net1.exe\") or (ProcessVersionInfoOriginalFileName in~ (\"net.exe\", \"net1.exe\"))) and ProcessCommandLine contains \" user \" and (ProcessCommandLine contains \" J\u00e4rjestelm\u00e4nvalvoja \" or ProcessCommandLine contains \" Rendszergazda \" or ProcessCommandLine contains \" \u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440 \" or ProcessCommandLine contains \" Administrateur \" or ProcessCommandLine contains \" Administrador \" or ProcessCommandLine contains \" Administrat\u00f6r \" or ProcessCommandLine contains \" Administrator \" or ProcessCommandLine contains \" guest \" or ProcessCommandLine contains \" DefaultAccount \" or ProcessCommandLine contains \" \\\"J\u00e4rjestelm\u00e4nvalvoja\\\" \" or ProcessCommandLine contains \" \\\"Rendszergazda\\\" \" or ProcessCommandLine contains \" \\\"\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440\\\" \" or ProcessCommandLine contains \" \\\"Administrateur\\\" \" or ProcessCommandLine contains \" \\\"Administrador\\\" \" or ProcessCommandLine contains \" \\\"Administrat\u00f6r\\\" \" or ProcessCommandLine contains \" \\\"Administrator\\\" \" or ProcessCommandLine contains \" \\\"guest\\\" \" or ProcessCommandLine contains \" \\\"DefaultAccount\\\" \" or ProcessCommandLine contains \" 'J\u00e4rjestelm\u00e4nvalvoja' \" or ProcessCommandLine contains \" 'Rendszergazda' \" or ProcessCommandLine contains \" '\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440' \" or ProcessCommandLine contains \" 'Administrateur' \" or ProcessCommandLine contains \" 'Administrador' \" or ProcessCommandLine contains \" 'Administrat\u00f6r' \" or ProcessCommandLine contains \" 'Administrator' \" or ProcessCommandLine contains \" 'guest' \" or ProcessCommandLine contains \" 'DefaultAccount' \")) and (not((ProcessCommandLine contains \"guest\" and ProcessCommandLine contains \"/active no\")))",
+     "sha256": "54b5759cf5dfab8eb4f35e8c3e7db5c4214fdb5ab79ab917b964571499b5d9de"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(((process.executable.caseless:(*\\\\net.exe OR *\\\\net1.exe)) OR (process.pe.original_file_name:(net.exe OR net1.exe))) AND process.command_line:*\\ user\\ * AND (process.command_line:(*\\ J\u00e4rjestelm\u00e4nvalvoja\\ * OR *\\ Rendszergazda\\ * OR *\\ \u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440\\ * OR *\\ Administrateur\\ * OR *\\ Administrador\\ * OR *\\ Administrat\u00f6r\\ * OR *\\ Administrator\\ * OR *\\ guest\\ * OR *\\ DefaultAccount\\ * OR *\\ \\\"J\u00e4rjestelm\u00e4nvalvoja\\\"\\ * OR *\\ \\\"Rendszergazda\\\"\\ * OR *\\ \\\"\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440\\\"\\ * OR *\\ \\\"Administrateur\\\"\\ * OR *\\ \\\"Administrador\\\"\\ * OR *\\ \\\"Administrat\u00f6r\\\"\\ * OR *\\ \\\"Administrator\\\"\\ * OR *\\ \\\"guest\\\"\\ * OR *\\ \\\"DefaultAccount\\\"\\ * OR *\\ 'J\u00e4rjestelm\u00e4nvalvoja'\\ * OR *\\ 'Rendszergazda'\\ * OR *\\ '\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440'\\ * OR *\\ 'Administrateur'\\ * OR *\\ 'Administrador'\\ * OR *\\ 'Administrat\u00f6r'\\ * OR *\\ 'Administrator'\\ * OR *\\ 'guest'\\ * OR *\\ 'DefaultAccount'\\ *))) AND (NOT (process.command_line:*guest* AND process.command_line:*\\/active\\ no*))",
+     "sha256": "78538828cd26ed8c3f96cf0fa297b4ef0e4ef24fb4bfcd30dc8091c5b0a3b43f"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\net.exe\") or ends_with(process.executable.caseless, \"\\\\net1.exe\") or process.pe.original_file_name in (\"net.exe\", \"net1.exe\")) and process.command_line like \"* user *\" and (process.command_line like \"* J\u00e4rjestelm\u00e4nvalvoja *\" or process.command_line like \"* Rendszergazda *\" or process.command_line like \"* \u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440 *\" or process.command_line like \"* Administrateur *\" or process.command_line like \"* Administrador *\" or process.command_line like \"* Administrat\u00f6r *\" or process.command_line like \"* Administrator *\" or process.command_line like \"* guest *\" or process.command_line like \"* DefaultAccount *\" or process.command_line like \"* \\\"J\u00e4rjestelm\u00e4nvalvoja\\\" *\" or process.command_line like \"* \\\"Rendszergazda\\\" *\" or process.command_line like \"* \\\"\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440\\\" *\" or process.command_line like \"* \\\"Administrateur\\\" *\" or process.command_line like \"* \\\"Administrador\\\" *\" or process.command_line like \"* \\\"Administrat\u00f6r\\\" *\" or process.command_line like \"* \\\"Administrator\\\" *\" or process.command_line like \"* \\\"guest\\\" *\" or process.command_line like \"* \\\"DefaultAccount\\\" *\" or process.command_line like \"* 'J\u00e4rjestelm\u00e4nvalvoja' *\" or process.command_line like \"* 'Rendszergazda' *\" or process.command_line like \"* '\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440' *\" or process.command_line like \"* 'Administrateur' *\" or process.command_line like \"* 'Administrador' *\" or process.command_line like \"* 'Administrat\u00f6r' *\" or process.command_line like \"* 'Administrator' *\" or process.command_line like \"* 'guest' *\" or process.command_line like \"* 'DefaultAccount' *\") and not (process.command_line like \"*guest*\" and process.command_line like \"*/active no*\")",
+     "sha256": "df5f694977711ee3ae5240425a21e0b307690d6b1c457f34576be54e956d1e2a"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (((process.executable.caseless like~ (\"*\\\\net.exe\", \"*\\\\net1.exe\")) or (process.pe.original_file_name like~ (\"net.exe\", \"net1.exe\"))) and process.command_line:\"* user *\" and (process.command_line like~ (\"* J\u00e4rjestelm\u00e4nvalvoja *\", \"* Rendszergazda *\", \"* \u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440 *\", \"* Administrateur *\", \"* Administrador *\", \"* Administrat\u00f6r *\", \"* Administrator *\", \"* guest *\", \"* DefaultAccount *\", \"* \\\"J\u00e4rjestelm\u00e4nvalvoja\\\" *\", \"* \\\"Rendszergazda\\\" *\", \"* \\\"\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440\\\" *\", \"* \\\"Administrateur\\\" *\", \"* \\\"Administrador\\\" *\", \"* \\\"Administrat\u00f6r\\\" *\", \"* \\\"Administrator\\\" *\", \"* \\\"guest\\\" *\", \"* \\\"DefaultAccount\\\" *\", \"* 'J\u00e4rjestelm\u00e4nvalvoja' *\", \"* 'Rendszergazda' *\", \"* '\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440' *\", \"* 'Administrateur' *\", \"* 'Administrador' *\", \"* 'Administrat\u00f6r' *\", \"* 'Administrator' *\", \"* 'guest' *\", \"* 'DefaultAccount' *\"))) and (not (process.command_line:\"*guest*\" and process.command_line:\"*/active no*\"))",
+     "sha256": "68c0271e5f158a68275218f8b9a4598a37b1a9bfab9675d4bb6b3e1113fd494d"
+    }
+   }
+  },
+  {
+   "rule_id": "56454143-524f-49fb-b1c6-3fb8b1ad41fb",
+   "title": "Suspicious File Download From File Sharing Domain Via Curl.EXE",
+   "file": "proc_creation_win_curl_download_susp_file_sharing_domains.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\curl.exe\" OR OriginalFileName=\"curl.exe\" CommandLine IN (\"*.githubusercontent.com*\", \"*0x0.st*\", \"*anonfiles.com*\", \"*bashupload.com*\", \"*cdn.discordapp.com*\", \"*chunk.io*\", \"*ddns.net*\", \"*dl.dropboxusercontent.com*\", \"*ghostbin.co*\", \"*github.com*\", \"*glitch.me*\", \"*gofile.io*\", \"*hastebin.com*\", \"*mediafire.com*\", \"*mega.nz*\", \"*onrender.com*\", \"*pages.dev*\", \"*paste.ee*\", \"*pastebin.com*\", \"*pastebin.pl*\", \"*pastetext.net*\", \"*pixeldrain.com*\", \"*privatlab.com*\", \"*privatlab.net*\", \"*send.exploit.in*\", \"*sendspace.com*\", \"*storage.googleapis.com*\", \"*storjshare.io*\", \"*supabase.co*\", \"*temp.sh*\", \"*transfer.sh*\", \"*trycloudflare.com*\", \"*ufile.io*\", \"*w3spaces.com*\", \"*workers.dev*\", \"*x0.at*\") CommandLine=\"*http*\" CommandLine IN (\"* -O*\", \"*--remote-name*\", \"*--output*\") CommandLine IN (\"*.ps1\", \"*.ps1'\", \"*.ps1\\\"\", \"*.dat\", \"*.dat'\", \"*.dat\\\"\", \"*.msi\", \"*.msi'\", \"*.msi\\\"\", \"*.bat\", \"*.bat'\", \"*.bat\\\"\", \"*.exe\", \"*.exe'\", \"*.exe\\\"\", \"*.vbs\", \"*.vbs'\", \"*.vbs\\\"\", \"*.vbe\", \"*.vbe'\", \"*.vbe\\\"\", \"*.hta\", \"*.hta'\", \"*.hta\\\"\", \"*.dll\", \"*.dll'\", \"*.dll\\\"\", \"*.psm1\", \"*.psm1'\", \"*.psm1\\\"\")",
+     "sha256": "7952d126d5bec7ec03bbe83c63f1bfc87ab9c0e0a9e0ba113a43569d8866708c"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\curl.exe\" or ProcessVersionInfoOriginalFileName =~ \"curl.exe\") and (ProcessCommandLine contains \".githubusercontent.com\" or ProcessCommandLine contains \"0x0.st\" or ProcessCommandLine contains \"anonfiles.com\" or ProcessCommandLine contains \"bashupload.com\" or ProcessCommandLine contains \"cdn.discordapp.com\" or ProcessCommandLine contains \"chunk.io\" or ProcessCommandLine contains \"ddns.net\" or ProcessCommandLine contains \"dl.dropboxusercontent.com\" or ProcessCommandLine contains \"ghostbin.co\" or ProcessCommandLine contains \"github.com\" or ProcessCommandLine contains \"glitch.me\" or ProcessCommandLine contains \"gofile.io\" or ProcessCommandLine contains \"hastebin.com\" or ProcessCommandLine contains \"mediafire.com\" or ProcessCommandLine contains \"mega.nz\" or ProcessCommandLine contains \"onrender.com\" or ProcessCommandLine contains \"pages.dev\" or ProcessCommandLine contains \"paste.ee\" or ProcessCommandLine contains \"pastebin.com\" or ProcessCommandLine contains \"pastebin.pl\" or ProcessCommandLine contains \"pastetext.net\" or ProcessCommandLine contains \"pixeldrain.com\" or ProcessCommandLine contains \"privatlab.com\" or ProcessCommandLine contains \"privatlab.net\" or ProcessCommandLine contains \"send.exploit.in\" or ProcessCommandLine contains \"sendspace.com\" or ProcessCommandLine contains \"storage.googleapis.com\" or ProcessCommandLine contains \"storjshare.io\" or ProcessCommandLine contains \"supabase.co\" or ProcessCommandLine contains \"temp.sh\" or ProcessCommandLine contains \"transfer.sh\" or ProcessCommandLine contains \"trycloudflare.com\" or ProcessCommandLine contains \"ufile.io\" or ProcessCommandLine contains \"w3spaces.com\" or ProcessCommandLine contains \"workers.dev\" or ProcessCommandLine contains \"x0.at\") and ProcessCommandLine contains \"http\" and (ProcessCommandLine contains \" -O\" or ProcessCommandLine contains \"--remote-name\" or ProcessCommandLine contains \"--output\") and (ProcessCommandLine endswith \".ps1\" or ProcessCommandLine endswith \".ps1'\" or ProcessCommandLine endswith \".ps1\\\"\" or ProcessCommandLine endswith \".dat\" or ProcessCommandLine endswith \".dat'\" or ProcessCommandLine endswith \".dat\\\"\" or ProcessCommandLine endswith \".msi\" or ProcessCommandLine endswith \".msi'\" or ProcessCommandLine endswith \".msi\\\"\" or ProcessCommandLine endswith \".bat\" or ProcessCommandLine endswith \".bat'\" or ProcessCommandLine endswith \".bat\\\"\" or ProcessCommandLine endswith \".exe\" or ProcessCommandLine endswith \".exe'\" or ProcessCommandLine endswith \".exe\\\"\" or ProcessCommandLine endswith \".vbs\" or ProcessCommandLine endswith \".vbs'\" or ProcessCommandLine endswith \".vbs\\\"\" or ProcessCommandLine endswith \".vbe\" or ProcessCommandLine endswith \".vbe'\" or ProcessCommandLine endswith \".vbe\\\"\" or ProcessCommandLine endswith \".hta\" or ProcessCommandLine endswith \".hta'\" or ProcessCommandLine endswith \".hta\\\"\" or ProcessCommandLine endswith \".dll\" or ProcessCommandLine endswith \".dll'\" or ProcessCommandLine endswith \".dll\\\"\" or ProcessCommandLine endswith \".psm1\" or ProcessCommandLine endswith \".psm1'\" or ProcessCommandLine endswith \".psm1\\\"\")",
+     "sha256": "03e36b0d3ca14eebfcab25874c6758d86f1a0d6bdf679df73cda7d244fa1e8ca"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\curl.exe OR process.pe.original_file_name:curl.exe) AND (process.command_line:(*.githubusercontent.com* OR *0x0.st* OR *anonfiles.com* OR *bashupload.com* OR *cdn.discordapp.com* OR *chunk.io* OR *ddns.net* OR *dl.dropboxusercontent.com* OR *ghostbin.co* OR *github.com* OR *glitch.me* OR *gofile.io* OR *hastebin.com* OR *mediafire.com* OR *mega.nz* OR *onrender.com* OR *pages.dev* OR *paste.ee* OR *pastebin.com* OR *pastebin.pl* OR *pastetext.net* OR *pixeldrain.com* OR *privatlab.com* OR *privatlab.net* OR *send.exploit.in* OR *sendspace.com* OR *storage.googleapis.com* OR *storjshare.io* OR *supabase.co* OR *temp.sh* OR *transfer.sh* OR *trycloudflare.com* OR *ufile.io* OR *w3spaces.com* OR *workers.dev* OR *x0.at*)) AND process.command_line:*http* AND (process.command_line:(*\\ \\-O* OR *\\-\\-remote\\-name* OR *\\-\\-output*)) AND (process.command_line:(*.ps1 OR *.ps1' OR *.ps1\\\" OR *.dat OR *.dat' OR *.dat\\\" OR *.msi OR *.msi' OR *.msi\\\" OR *.bat OR *.bat' OR *.bat\\\" OR *.exe OR *.exe' OR *.exe\\\" OR *.vbs OR *.vbs' OR *.vbs\\\" OR *.vbe OR *.vbe' OR *.vbe\\\" OR *.hta OR *.hta' OR *.hta\\\" OR *.dll OR *.dll' OR *.dll\\\" OR *.psm1 OR *.psm1' OR *.psm1\\\"))",
+     "sha256": "c8bff252c2f9b7a8f603e7aa16696a4660c41ebc3b5204e74c1d597c1436e2cf"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\curl.exe\") or process.pe.original_file_name==\"curl.exe\") and (process.command_line like \"*.githubusercontent.com*\" or process.command_line like \"*0x0.st*\" or process.command_line like \"*anonfiles.com*\" or process.command_line like \"*bashupload.com*\" or process.command_line like \"*cdn.discordapp.com*\" or process.command_line like \"*chunk.io*\" or process.command_line like \"*ddns.net*\" or process.command_line like \"*dl.dropboxusercontent.com*\" or process.command_line like \"*ghostbin.co*\" or process.command_line like \"*github.com*\" or process.command_line like \"*glitch.me*\" or process.command_line like \"*gofile.io*\" or process.command_line like \"*hastebin.com*\" or process.command_line like \"*mediafire.com*\" or process.command_line like \"*mega.nz*\" or process.command_line like \"*onrender.com*\" or process.command_line like \"*pages.dev*\" or process.command_line like \"*paste.ee*\" or process.command_line like \"*pastebin.com*\" or process.command_line like \"*pastebin.pl*\" or process.command_line like \"*pastetext.net*\" or process.command_line like \"*pixeldrain.com*\" or process.command_line like \"*privatlab.com*\" or process.command_line like \"*privatlab.net*\" or process.command_line like \"*send.exploit.in*\" or process.command_line like \"*sendspace.com*\" or process.command_line like \"*storage.googleapis.com*\" or process.command_line like \"*storjshare.io*\" or process.command_line like \"*supabase.co*\" or process.command_line like \"*temp.sh*\" or process.command_line like \"*transfer.sh*\" or process.command_line like \"*trycloudflare.com*\" or process.command_line like \"*ufile.io*\" or process.command_line like \"*w3spaces.com*\" or process.command_line like \"*workers.dev*\" or process.command_line like \"*x0.at*\") and process.command_line like \"*http*\" and (process.command_line like \"* -O*\" or process.command_line like \"*--remote-name*\" or process.command_line like \"*--output*\") and (ends_with(process.command_line, \".ps1\") or ends_with(process.command_line, \".ps1'\") or ends_with(process.command_line, \".ps1\\\"\") or ends_with(process.command_line, \".dat\") or ends_with(process.command_line, \".dat'\") or ends_with(process.command_line, \".dat\\\"\") or ends_with(process.command_line, \".msi\") or ends_with(process.command_line, \".msi'\") or ends_with(process.command_line, \".msi\\\"\") or ends_with(process.command_line, \".bat\") or ends_with(process.command_line, \".bat'\") or ends_with(process.command_line, \".bat\\\"\") or ends_with(process.command_line, \".exe\") or ends_with(process.command_line, \".exe'\") or ends_with(process.command_line, \".exe\\\"\") or ends_with(process.command_line, \".vbs\") or ends_with(process.command_line, \".vbs'\") or ends_with(process.command_line, \".vbs\\\"\") or ends_with(process.command_line, \".vbe\") or ends_with(process.command_line, \".vbe'\") or ends_with(process.command_line, \".vbe\\\"\") or ends_with(process.command_line, \".hta\") or ends_with(process.command_line, \".hta'\") or ends_with(process.command_line, \".hta\\\"\") or ends_with(process.command_line, \".dll\") or ends_with(process.command_line, \".dll'\") or ends_with(process.command_line, \".dll\\\"\") or ends_with(process.command_line, \".psm1\") or ends_with(process.command_line, \".psm1'\") or ends_with(process.command_line, \".psm1\\\"\"))",
+     "sha256": "f1f93d4ae5034fbec4ccdeb185b125e6fd5cfdda8a6f3723968dd63d774a8ad7"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\curl.exe\" or process.pe.original_file_name:\"curl.exe\") and (process.command_line like~ (\"*.githubusercontent.com*\", \"*0x0.st*\", \"*anonfiles.com*\", \"*bashupload.com*\", \"*cdn.discordapp.com*\", \"*chunk.io*\", \"*ddns.net*\", \"*dl.dropboxusercontent.com*\", \"*ghostbin.co*\", \"*github.com*\", \"*glitch.me*\", \"*gofile.io*\", \"*hastebin.com*\", \"*mediafire.com*\", \"*mega.nz*\", \"*onrender.com*\", \"*pages.dev*\", \"*paste.ee*\", \"*pastebin.com*\", \"*pastebin.pl*\", \"*pastetext.net*\", \"*pixeldrain.com*\", \"*privatlab.com*\", \"*privatlab.net*\", \"*send.exploit.in*\", \"*sendspace.com*\", \"*storage.googleapis.com*\", \"*storjshare.io*\", \"*supabase.co*\", \"*temp.sh*\", \"*transfer.sh*\", \"*trycloudflare.com*\", \"*ufile.io*\", \"*w3spaces.com*\", \"*workers.dev*\", \"*x0.at*\")) and process.command_line:\"*http*\" and (process.command_line like~ (\"* -O*\", \"*--remote-name*\", \"*--output*\")) and (process.command_line like~ (\"*.ps1\", \"*.ps1'\", \"*.ps1\\\"\", \"*.dat\", \"*.dat'\", \"*.dat\\\"\", \"*.msi\", \"*.msi'\", \"*.msi\\\"\", \"*.bat\", \"*.bat'\", \"*.bat\\\"\", \"*.exe\", \"*.exe'\", \"*.exe\\\"\", \"*.vbs\", \"*.vbs'\", \"*.vbs\\\"\", \"*.vbe\", \"*.vbe'\", \"*.vbe\\\"\", \"*.hta\", \"*.hta'\", \"*.hta\\\"\", \"*.dll\", \"*.dll'\", \"*.dll\\\"\", \"*.psm1\", \"*.psm1'\", \"*.psm1\\\"\"))",
+     "sha256": "b79dcc601c0e43517a5d9db46d038619314591ad8a0a6d446dcf7fe57a180ab1"
+    }
+   }
+  },
+  {
+   "rule_id": "f9f62824-de4e-40ca-afe7-8358f76a876d",
+   "title": "Suspicious WSL InstallLocation Registry Key Modification Via CommandLine",
+   "file": "proc_creation_win_wsl_installlocation_modification_via_cmdline.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image IN (\"*\\\\powershell.exe\", \"*\\\\pwsh.exe\", \"*\\\\reg.exe\") OR OriginalFileName IN (\"powershell.exe\", \"pwsh.dll\", \"reg.exe\") CommandLine IN (\"* add *\", \"*New-ItemProperty*\", \"*Set-ItemProperty*\", \"*sp *\") CommandLine IN (\"*\\\\Lxss\\\\MSI*\", \"*/Lxss/MSI*\") CommandLine=\"*InstallLocation*\"",
+     "sha256": "56709f3a13e0f11a5b4086a6678234560c39d5cef276dac729416f9be16c078e"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ((FolderPath endswith \"\\\\powershell.exe\" or FolderPath endswith \"\\\\pwsh.exe\" or FolderPath endswith \"\\\\reg.exe\") or (ProcessVersionInfoOriginalFileName in~ (\"powershell.exe\", \"pwsh.dll\", \"reg.exe\"))) and (ProcessCommandLine contains \" add \" or ProcessCommandLine contains \"New-ItemProperty\" or ProcessCommandLine contains \"Set-ItemProperty\" or ProcessCommandLine contains \"sp \") and (ProcessCommandLine contains \"\\\\Lxss\\\\MSI\" or ProcessCommandLine contains \"/Lxss/MSI\") and ProcessCommandLine contains \"InstallLocation\"",
+     "sha256": "4bf3365becc222e86b19ea7a6f693a57c8e28c55f8a849ea4de04a8a9763bf3e"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "((process.executable.caseless:(*\\\\powershell.exe OR *\\\\pwsh.exe OR *\\\\reg.exe)) OR (process.pe.original_file_name:(powershell.exe OR pwsh.dll OR reg.exe))) AND (process.command_line:(*\\ add\\ * OR *New\\-ItemProperty* OR *Set\\-ItemProperty* OR *sp\\ *)) AND (process.command_line:(*\\\\Lxss\\\\MSI* OR *\\/Lxss\\/MSI*)) AND process.command_line:*InstallLocation*",
+     "sha256": "f6122ea49d87b7149884e303f1262851965e8479ff44789eed93487b42b375be"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\powershell.exe\") or ends_with(process.executable.caseless, \"\\\\pwsh.exe\") or ends_with(process.executable.caseless, \"\\\\reg.exe\") or process.pe.original_file_name in (\"powershell.exe\", \"pwsh.dll\", \"reg.exe\")) and (process.command_line like \"* add *\" or process.command_line like \"*New-ItemProperty*\" or process.command_line like \"*Set-ItemProperty*\" or process.command_line like \"*sp *\") and (process.command_line like \"*\\\\Lxss\\\\MSI*\" or process.command_line like \"*/Lxss/MSI*\") and process.command_line like \"*InstallLocation*\"",
+     "sha256": "7ac27b313f7edc25be5467743bf77683de890e00408cd1d50016ddbdd5972517"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where ((process.executable.caseless like~ (\"*\\\\powershell.exe\", \"*\\\\pwsh.exe\", \"*\\\\reg.exe\")) or (process.pe.original_file_name like~ (\"powershell.exe\", \"pwsh.dll\", \"reg.exe\"))) and (process.command_line like~ (\"* add *\", \"*New-ItemProperty*\", \"*Set-ItemProperty*\", \"*sp *\")) and (process.command_line like~ (\"*\\\\Lxss\\\\MSI*\", \"*/Lxss/MSI*\")) and process.command_line:\"*InstallLocation*\"",
+     "sha256": "c430ddf9031ae9288c281150d2dfb62cea094bee6d984ae22b0cd4ad4110b9cb"
+    }
+   }
+  },
+  {
+   "rule_id": "15b75071-74cc-47e0-b4c6-b43744a62a2b",
+   "title": "Suspicious Process Start Locations",
+   "file": "proc_creation_win_rundll32_run_locations.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image IN (\"*:\\\\RECYCLER\\\\*\", \"*:\\\\SystemVolumeInformation\\\\*\") OR Image IN (\"C:\\\\Windows\\\\Tasks\\\\*\", \"C:\\\\Windows\\\\debug\\\\*\", \"C:\\\\Windows\\\\fonts\\\\*\", \"C:\\\\Windows\\\\help\\\\*\", \"C:\\\\Windows\\\\drivers\\\\*\", \"C:\\\\Windows\\\\addins\\\\*\", \"C:\\\\Windows\\\\cursors\\\\*\", \"C:\\\\Windows\\\\system32\\\\tasks\\\\*\")",
+     "sha256": "a20f38c2878f9d18b52eecdbe620f904bc616786726100e7486e9feb24bd2411"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath contains \":\\\\RECYCLER\\\\\" or FolderPath contains \":\\\\SystemVolumeInformation\\\\\") or (FolderPath startswith \"C:\\\\Windows\\\\Tasks\\\\\" or FolderPath startswith \"C:\\\\Windows\\\\debug\\\\\" or FolderPath startswith \"C:\\\\Windows\\\\fonts\\\\\" or FolderPath startswith \"C:\\\\Windows\\\\help\\\\\" or FolderPath startswith \"C:\\\\Windows\\\\drivers\\\\\" or FolderPath startswith \"C:\\\\Windows\\\\addins\\\\\" or FolderPath startswith \"C:\\\\Windows\\\\cursors\\\\\" or FolderPath startswith \"C:\\\\Windows\\\\system32\\\\tasks\\\\\")",
+     "sha256": "5a67d892873ffd7e727d574b3e08c336e5ad4b637b43b8a110124721dc3071c9"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where (TargetProcessName contains \":\\\\RECYCLER\\\\\" or TargetProcessName contains \":\\\\SystemVolumeInformation\\\\\") or (TargetProcessName startswith \"C:\\\\Windows\\\\Tasks\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\debug\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\fonts\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\help\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\drivers\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\addins\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\cursors\\\\\" or TargetProcessName startswith \"C:\\\\Windows\\\\system32\\\\tasks\\\\\")",
+     "sha256": "c18cb7bed05c7b43e1b6604ab5760d69f37de66855e639f9c1dfdd24f9e5f510"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:(*\\:\\\\RECYCLER\\\\* OR *\\:\\\\SystemVolumeInformation\\\\*)) OR (process.executable.caseless:(C\\:\\\\Windows\\\\Tasks\\\\* OR C\\:\\\\Windows\\\\debug\\\\* OR C\\:\\\\Windows\\\\fonts\\\\* OR C\\:\\\\Windows\\\\help\\\\* OR C\\:\\\\Windows\\\\drivers\\\\* OR C\\:\\\\Windows\\\\addins\\\\* OR C\\:\\\\Windows\\\\cursors\\\\* OR C\\:\\\\Windows\\\\system32\\\\tasks\\\\*))",
+     "sha256": "6de44ca6e14bbc25d4bdabb4bf407b8aed08610ae21ea55462b50b621a8ae5c2"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where process.executable.caseless like \"*:\\\\RECYCLER\\\\*\" or process.executable.caseless like \"*:\\\\SystemVolumeInformation\\\\*\" or starts_with(process.executable.caseless, \"C:\\\\Windows\\\\Tasks\\\\\") or starts_with(process.executable.caseless, \"C:\\\\Windows\\\\debug\\\\\") or starts_with(process.executable.caseless, \"C:\\\\Windows\\\\fonts\\\\\") or starts_with(process.executable.caseless, \"C:\\\\Windows\\\\help\\\\\") or starts_with(process.executable.caseless, \"C:\\\\Windows\\\\drivers\\\\\") or starts_with(process.executable.caseless, \"C:\\\\Windows\\\\addins\\\\\") or starts_with(process.executable.caseless, \"C:\\\\Windows\\\\cursors\\\\\") or starts_with(process.executable.caseless, \"C:\\\\Windows\\\\system32\\\\tasks\\\\\")",
+     "sha256": "a90e55f327474b8b7f0b67508ddbdc0e3c4bfd1491e8001bf055f2ca7ae1760a"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless like~ (\"*:\\\\RECYCLER\\\\*\", \"*:\\\\SystemVolumeInformation\\\\*\")) or (process.executable.caseless like~ (\"C:\\\\Windows\\\\Tasks\\\\*\", \"C:\\\\Windows\\\\debug\\\\*\", \"C:\\\\Windows\\\\fonts\\\\*\", \"C:\\\\Windows\\\\help\\\\*\", \"C:\\\\Windows\\\\drivers\\\\*\", \"C:\\\\Windows\\\\addins\\\\*\", \"C:\\\\Windows\\\\cursors\\\\*\", \"C:\\\\Windows\\\\system32\\\\tasks\\\\*\"))",
+     "sha256": "f7e145739112fcaee168f13bca6270262a187b6ca36a4bd606ad7435071bee11"
+    }
+   }
+  },
+  {
+   "rule_id": "b1ec66c6-f4d1-4b5c-96dd-af28ccae7727",
+   "title": "New Generic Credentials Added Via Cmdkey.EXE",
+   "file": "proc_creation_win_cmdkey_adding_generic_creds.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\cmdkey.exe\" OR OriginalFileName=\"cmdkey.exe\" CommandLine=\"* -g*\" OR CommandLine=\"* /g*\" OR CommandLine=\"* \u2013g*\" OR CommandLine=\"* \u2014g*\" OR CommandLine=\"* \u2015g*\" CommandLine=\"* -u*\" OR CommandLine=\"* /u*\" OR CommandLine=\"* \u2013u*\" OR CommandLine=\"* \u2014u*\" OR CommandLine=\"* \u2015u*\" CommandLine=\"* -p*\" OR CommandLine=\"* /p*\" OR CommandLine=\"* \u2013p*\" OR CommandLine=\"* \u2014p*\" OR CommandLine=\"* \u2015p*\"",
+     "sha256": "f9329846e8bbdc2c261bbeea9017758ba88b1557de6a47bb93b4a391aff517d3"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\cmdkey.exe\" or ProcessVersionInfoOriginalFileName =~ \"cmdkey.exe\") and (ProcessCommandLine contains \" -g\" or ProcessCommandLine contains \" /g\" or ProcessCommandLine contains \" \u2013g\" or ProcessCommandLine contains \" \u2014g\" or ProcessCommandLine contains \" \u2015g\") and (ProcessCommandLine contains \" -u\" or ProcessCommandLine contains \" /u\" or ProcessCommandLine contains \" \u2013u\" or ProcessCommandLine contains \" \u2014u\" or ProcessCommandLine contains \" \u2015u\") and (ProcessCommandLine contains \" -p\" or ProcessCommandLine contains \" /p\" or ProcessCommandLine contains \" \u2013p\" or ProcessCommandLine contains \" \u2014p\" or ProcessCommandLine contains \" \u2015p\")",
+     "sha256": "33f95cb896f25b859bee96127ee4be15078f73bb786a89827c83555bfe4dfb28"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\cmdkey.exe OR process.pe.original_file_name:cmdkey.exe) AND process.command_line:(*\\ \\-g* OR *\\ \\/g* OR *\\ \u2013g* OR *\\ \u2014g* OR *\\ \u2015g*) AND process.command_line:(*\\ \\-u* OR *\\ \\/u* OR *\\ \u2013u* OR *\\ \u2014u* OR *\\ \u2015u*) AND process.command_line:(*\\ \\-p* OR *\\ \\/p* OR *\\ \u2013p* OR *\\ \u2014p* OR *\\ \u2015p*)",
+     "sha256": "d7ee385117a5bebf228258ab639fb2c9c7b855a0ddb08af3a858f459ed86cc51"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\cmdkey.exe\") or process.pe.original_file_name==\"cmdkey.exe\") and (process.command_line like \"* -g*\" or process.command_line like \"* /g*\" or process.command_line like \"* \u2013g*\" or process.command_line like \"* \u2014g*\" or process.command_line like \"* \u2015g*\") and (process.command_line like \"* -u*\" or process.command_line like \"* /u*\" or process.command_line like \"* \u2013u*\" or process.command_line like \"* \u2014u*\" or process.command_line like \"* \u2015u*\") and (process.command_line like \"* -p*\" or process.command_line like \"* /p*\" or process.command_line like \"* \u2013p*\" or process.command_line like \"* \u2014p*\" or process.command_line like \"* \u2015p*\")",
+     "sha256": "bd03b54a00132f2523f20706a0f6fc426cf326e2af5b72888e90a17382895c78"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\cmdkey.exe\" or process.pe.original_file_name:\"cmdkey.exe\") and process.command_line like~ (\"* -g*\", \"* /g*\", \"* \u2013g*\", \"* \u2014g*\", \"* \u2015g*\") and process.command_line like~ (\"* -u*\", \"* /u*\", \"* \u2013u*\", \"* \u2014u*\", \"* \u2015u*\") and process.command_line like~ (\"* -p*\", \"* /p*\", \"* \u2013p*\", \"* \u2014p*\", \"* \u2015p*\")",
+     "sha256": "0802cb2d4902da3197644124bc2157f60929d03dcbcd8f41882c670c8663bb41"
+    }
+   }
+  },
+  {
+   "rule_id": "f117933c-980c-4f78-b384-e3d838111165",
+   "title": "Windows Share Mount Via Net.EXE",
+   "file": "proc_creation_win_net_use_mount_share.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image IN (\"*\\\\net.exe\", \"*\\\\net1.exe\") OR OriginalFileName IN (\"net.exe\", \"net1.exe\") CommandLine IN (\"* use *\", \"* \\\\\\\\*\")",
+     "sha256": "5b446f36757e86b7cbef25589166e7de4ecf76fd49618f5d0e5d2e3b60653e42"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ((FolderPath endswith \"\\\\net.exe\" or FolderPath endswith \"\\\\net1.exe\") or (ProcessVersionInfoOriginalFileName in~ (\"net.exe\", \"net1.exe\"))) and (ProcessCommandLine contains \" use \" or ProcessCommandLine contains \" \\\\\\\\\")",
+     "sha256": "e209c2d1736f77fc00f3fc0d364303d445e483dcd06117425dc8f1dcad524dff"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "((process.executable.caseless:(*\\\\net.exe OR *\\\\net1.exe)) OR (process.pe.original_file_name:(net.exe OR net1.exe))) AND (process.command_line:(*\\ use\\ * OR *\\ \\\\\\\\*))",
+     "sha256": "4c3ff2addd33604d69fdbffef3fc24bd7890f8683fd5e541d5575afee942a0a0"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\net.exe\") or ends_with(process.executable.caseless, \"\\\\net1.exe\") or process.pe.original_file_name in (\"net.exe\", \"net1.exe\")) and (process.command_line like \"* use *\" or process.command_line like \"* \\\\\\\\*\")",
+     "sha256": "378d9506954300b5d3741baf4268d51497a481ca2d606e7d84fb6179e5d4a8be"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where ((process.executable.caseless like~ (\"*\\\\net.exe\", \"*\\\\net1.exe\")) or (process.pe.original_file_name like~ (\"net.exe\", \"net1.exe\"))) and (process.command_line like~ (\"* use *\", \"* \\\\\\\\*\"))",
+     "sha256": "21899ecc3daaa158be13e8f135eb6c3e1125f92ba3d41d7ad020f64dc7c518f4"
+    }
+   }
+  },
+  {
+   "rule_id": "c73124a7-3e89-44a3-bdc1-25fe4df754b1",
+   "title": "Copy From VolumeShadowCopy Via Cmd.EXE",
+   "file": "proc_creation_win_cmd_shadowcopy_access.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 CommandLine=\"*copy *\" CommandLine=\"*\\\\\\\\?\\\\GLOBALROOT\\\\Device\\\\HarddiskVolumeShadowCopy*\"",
+     "sha256": "798d11fd60a0d0bb1122cdcbf3736c787a94c8a4d2edddb54970679b1595ad21"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ProcessCommandLine contains \"copy \" and ProcessCommandLine contains \"\\\\\\\\?\\\\GLOBALROOT\\\\Device\\\\HarddiskVolumeShadowCopy\"",
+     "sha256": "72ca0c00cba8015ecaa5fa52f45dc8f8ce544c4a8c0665344764208cace5a540"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where TargetProcessCommandLine contains \"copy \" and TargetProcessCommandLine contains \"\\\\\\\\?\\\\GLOBALROOT\\\\Device\\\\HarddiskVolumeShadowCopy\"",
+     "sha256": "ad3593f5675de9a3995cde3e7af74099619bdf8e09f7b84326d2298c6c9fb93f"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.command_line:*copy\\ * AND process.command_line:*\\\\\\\\\\?\\\\GLOBALROOT\\\\Device\\\\HarddiskVolumeShadowCopy*",
+     "sha256": "c048a9d7a476dc91f775b36f65933386e22a71776a4ec903508a2802636c723a"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where process.command_line like \"*copy *\" and process.command_line like \"*\\\\\\\\\\?\\\\GLOBALROOT\\\\Device\\\\HarddiskVolumeShadowCopy*\"",
+     "sha256": "95935f646b7b231ea58164821971ea147e8bfff420986eaef58106e4add3ab65"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.command_line:\"*copy *\" and process.command_line:\"*\\\\\\\\\\?\\\\GLOBALROOT\\\\Device\\\\HarddiskVolumeShadowCopy*\"",
+     "sha256": "766e832f1dba6411c50e32498578ad4a1b822334db6cf5149e82fe92bfdabc7a"
+    }
+   }
+  },
+  {
+   "rule_id": "79df3f68-dccb-48e9-9171-b75cbc37c51d",
+   "title": "Potential Lateral Movement via Windows Remote Shell",
+   "file": "proc_creation_win_winrshost_command_execution.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 ParentImage=\"*\\\\winrshost.exe\" NOT Image=\"C:\\\\Windows\\\\System32\\\\conhost.exe\"",
+     "sha256": "e7e0c96d5be77e143674429e11df3eb2b127efea373497cc73a23ef97e017480"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where InitiatingProcessFolderPath endswith \"\\\\winrshost.exe\" and (not(FolderPath =~ \"C:\\\\Windows\\\\System32\\\\conhost.exe\"))",
+     "sha256": "7c0b1c7614f57a0a48d33a0fd2d04f81f117a8e8b0987438e441b7a64776213c"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\winrshost.exe\" or ActingProcessName endswith \"\\\\winrshost.exe\") and (not(TargetProcessName =~ \"C:\\\\Windows\\\\System32\\\\conhost.exe\"))",
+     "sha256": "b03b93d4130de7f14af3192e020d58080664bde4b03f11e68f382ef23a1428e0"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.parent.executable.caseless:*\\\\winrshost.exe AND (NOT process.executable.caseless:C\\:\\\\Windows\\\\System32\\\\conhost.exe)",
+     "sha256": "44f4636a47638acfc7f2af161670bab203ba40001419b3b93820bffaca605e15"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where ends_with(process.parent.executable.caseless, \"\\\\winrshost.exe\") and not process.executable.caseless==\"C:\\\\Windows\\\\System32\\\\conhost.exe\"",
+     "sha256": "1b84fad0a10726c76eb1be5acd8686bd47e11de13de6e2a1f3401a9993e7d2c2"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.parent.executable.caseless:\"*\\\\winrshost.exe\" and (not process.executable.caseless:\"C:\\\\Windows\\\\System32\\\\conhost.exe\")",
+     "sha256": "3f806edc580e8ab116ee9040637c9060f621eb1a0eb414e928553c066eb6141f"
+    }
+   }
+  },
+  {
+   "rule_id": "15619216-e993-4721-b590-4c520615a67d",
+   "title": "Potential Meterpreter/CobaltStrike Activity",
+   "file": "proc_creation_win_hktl_meterpreter_getsystem.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 ParentImage=\"*\\\\services.exe\" (CommandLine=\"*/c*\" CommandLine=\"*echo*\" CommandLine=\"*\\\\pipe\\\\*\" CommandLine IN (\"*cmd*\", \"*%COMSPEC%*\")) OR (CommandLine=\"*rundll32*\" CommandLine=\"*.dll,a*\" CommandLine=\"*/p:*\") NOT CommandLine=\"*MpCmdRun*\"",
+     "sha256": "75cca53b46db0f9562e2e3c6cdf2e58087e712cf826aa4ccd20a71378f2a638d"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where InitiatingProcessFolderPath endswith \"\\\\services.exe\" and (((ProcessCommandLine contains \"/c\" and ProcessCommandLine contains \"echo\" and ProcessCommandLine contains \"\\\\pipe\\\\\") and (ProcessCommandLine contains \"cmd\" or ProcessCommandLine contains \"%COMSPEC%\")) or (ProcessCommandLine contains \"rundll32\" and ProcessCommandLine contains \".dll,a\" and ProcessCommandLine contains \"/p:\")) and (not(ProcessCommandLine contains \"MpCmdRun\"))",
+     "sha256": "af469789de58c8763125b859ce82779ee78b073d647f40a12a792f6abcaf4fba"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where (ParentProcessName endswith \"\\\\services.exe\" or ActingProcessName endswith \"\\\\services.exe\") and (((TargetProcessCommandLine contains \"/c\" and TargetProcessCommandLine contains \"echo\" and TargetProcessCommandLine contains \"\\\\pipe\\\\\") and (TargetProcessCommandLine contains \"cmd\" or TargetProcessCommandLine contains \"%COMSPEC%\")) or (TargetProcessCommandLine contains \"rundll32\" and TargetProcessCommandLine contains \".dll,a\" and TargetProcessCommandLine contains \"/p:\")) and (not(TargetProcessCommandLine contains \"MpCmdRun\"))",
+     "sha256": "3a0d0325e7adedb41cc148dd80234e8b93122f15203e8128e28b685f13999b1c"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.parent.executable.caseless:*\\\\services.exe AND (((process.command_line:*\\/c* AND process.command_line:*echo* AND process.command_line:*\\\\pipe\\\\*) AND (process.command_line:(*cmd* OR *%COMSPEC%*))) OR (process.command_line:*rundll32* AND process.command_line:*.dll,a* AND process.command_line:*\\/p\\:*)) AND (NOT process.command_line:*MpCmdRun*)",
+     "sha256": "019f68f75ecf327cc909452398f70360181aa78f3e46fed9f4d7188583427b62"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where ends_with(process.parent.executable.caseless, \"\\\\services.exe\") and (process.command_line like \"*/c*\" and process.command_line like \"*echo*\" and process.command_line like \"*\\\\pipe\\\\*\" and (process.command_line like \"*cmd*\" or process.command_line like \"*%COMSPEC%*\") or process.command_line like \"*rundll32*\" and process.command_line like \"*.dll,a*\" and process.command_line like \"*/p:*\") and not process.command_line like \"*MpCmdRun*\"",
+     "sha256": "20a6fcc378502ec5a597b73648b4263b39e25f2981efa87a0e01f750f3132bd2"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.parent.executable.caseless:\"*\\\\services.exe\" and (((process.command_line:\"*/c*\" and process.command_line:\"*echo*\" and process.command_line:\"*\\\\pipe\\\\*\") and (process.command_line like~ (\"*cmd*\", \"*%COMSPEC%*\"))) or (process.command_line:\"*rundll32*\" and process.command_line:\"*.dll,a*\" and process.command_line:\"*/p:*\")) and (not process.command_line:\"*MpCmdRun*\")",
+     "sha256": "5c596882e6c9bca99b686f24ec9b73af50d2efc18a982ea3b096e400f72e14ee"
+    }
+   }
+  },
+  {
+   "rule_id": "bdeb2cff-af74-4094-8426-724dc937f20a",
+   "title": "PowerShell Script Change Permission Via Set-Acl",
+   "file": "proc_creation_win_powershell_set_acl.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 OriginalFileName IN (\"PowerShell.EXE\", \"pwsh.dll\") OR Image IN (\"*\\\\powershell.exe\", \"*\\\\pwsh.exe\") CommandLine=\"*Set-Acl *\" CommandLine=\"*-AclObject *\" CommandLine=\"*-Path *\"",
+     "sha256": "90387d4a3e1054da229ca058e90e2d3c068e56acb2c2707e0ac1ace08ef474a4"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ((ProcessVersionInfoOriginalFileName in~ (\"PowerShell.EXE\", \"pwsh.dll\")) or (FolderPath endswith \"\\\\powershell.exe\" or FolderPath endswith \"\\\\pwsh.exe\")) and (ProcessCommandLine contains \"Set-Acl \" and ProcessCommandLine contains \"-AclObject \" and ProcessCommandLine contains \"-Path \")",
+     "sha256": "943141503dbf265d0906ba0bcc0a00f1fe69aa6e0d436d97dfaeed0dde299548"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "((process.pe.original_file_name:(PowerShell.EXE OR pwsh.dll)) OR (process.executable.caseless:(*\\\\powershell.exe OR *\\\\pwsh.exe))) AND (process.command_line:*Set\\-Acl\\ * AND process.command_line:*\\-AclObject\\ * AND process.command_line:*\\-Path\\ *)",
+     "sha256": "ed2bb16ca36fc09d621856e38f86c4e9ff1109340fc0ddcb3c254afa4c14a75d"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (process.pe.original_file_name in (\"PowerShell.EXE\", \"pwsh.dll\") or ends_with(process.executable.caseless, \"\\\\powershell.exe\") or ends_with(process.executable.caseless, \"\\\\pwsh.exe\")) and process.command_line like \"*Set-Acl *\" and process.command_line like \"*-AclObject *\" and process.command_line like \"*-Path *\"",
+     "sha256": "3d15f17ce36bce1e51fba43e954f4a9ba980d5a13a41bb7b321bb67b2a84b205"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where ((process.pe.original_file_name like~ (\"PowerShell.EXE\", \"pwsh.dll\")) or (process.executable.caseless like~ (\"*\\\\powershell.exe\", \"*\\\\pwsh.exe\"))) and (process.command_line:\"*Set-Acl *\" and process.command_line:\"*-AclObject *\" and process.command_line:\"*-Path *\")",
+     "sha256": "16ff51d9cc1c7714cd20a03baa92aa8b3c3161e3c569ccaa35b0c15b8abde9a6"
+    }
+   }
+  },
+  {
+   "rule_id": "b66474aa-bd92-4333-a16c-298155b120df",
+   "title": "Potential Persistence Via Powershell Search Order Hijacking - Task",
+   "file": "proc_creation_win_schtasks_powershell_persistence.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 ParentImage=\"C:\\\\WINDOWS\\\\System32\\\\svchost.exe\" ParentCommandLine=\"*-k netsvcs*\" ParentCommandLine=\"*-s Schedule*\" CommandLine IN (\"* -windowstyle hidden\", \"* -w hidden\", \"* -ep bypass\", \"* -noni\")",
+     "sha256": "8c54bad8ba3831b5416ee2a0b4a5117a595cb48d532c7171b989222cc4ff27aa"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where InitiatingProcessFolderPath =~ \"C:\\\\WINDOWS\\\\System32\\\\svchost.exe\" and (InitiatingProcessCommandLine contains \"-k netsvcs\" and InitiatingProcessCommandLine contains \"-s Schedule\") and (ProcessCommandLine endswith \" -windowstyle hidden\" or ProcessCommandLine endswith \" -w hidden\" or ProcessCommandLine endswith \" -ep bypass\" or ProcessCommandLine endswith \" -noni\")",
+     "sha256": "8f680f8ad6026f6c880ab91fd710e440486f17f9cd0447600d2f99e479e052cb"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where (ParentProcessName =~ \"C:\\\\WINDOWS\\\\System32\\\\svchost.exe\" or ActingProcessName =~ \"C:\\\\WINDOWS\\\\System32\\\\svchost.exe\") and (ActingProcessCommandLine contains \"-k netsvcs\" and ActingProcessCommandLine contains \"-s Schedule\") and (TargetProcessCommandLine endswith \" -windowstyle hidden\" or TargetProcessCommandLine endswith \" -w hidden\" or TargetProcessCommandLine endswith \" -ep bypass\" or TargetProcessCommandLine endswith \" -noni\")",
+     "sha256": "d038552dadafda02806f51a02ea970b12b48118d7cedcbb313ec0c58f7584795"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.parent.executable.caseless:C\\:\\\\WINDOWS\\\\System32\\\\svchost.exe AND (process.parent.command_line:*\\-k\\ netsvcs* AND process.parent.command_line:*\\-s\\ Schedule*) AND (process.command_line:(*\\ \\-windowstyle\\ hidden OR *\\ \\-w\\ hidden OR *\\ \\-ep\\ bypass OR *\\ \\-noni))",
+     "sha256": "9714d79029436dacbf520ee038f3f43fef5258f1c594d4c9391bf56c3d7184a5"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where process.parent.executable.caseless==\"C:\\\\WINDOWS\\\\System32\\\\svchost.exe\" and process.parent.command_line like \"*-k netsvcs*\" and process.parent.command_line like \"*-s Schedule*\" and (ends_with(process.command_line, \" -windowstyle hidden\") or ends_with(process.command_line, \" -w hidden\") or ends_with(process.command_line, \" -ep bypass\") or ends_with(process.command_line, \" -noni\"))",
+     "sha256": "aa358a30d7a841af41f9bc72fdbc3f0e6a5f1b554c631e5937a40b2e6d4fc91d"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.parent.executable.caseless:\"C:\\\\WINDOWS\\\\System32\\\\svchost.exe\" and (process.parent.command_line:\"*-k netsvcs*\" and process.parent.command_line:\"*-s Schedule*\") and (process.command_line like~ (\"* -windowstyle hidden\", \"* -w hidden\", \"* -ep bypass\", \"* -noni\"))",
+     "sha256": "227a100814f5341fa5c919353721eba259adcc47af58f03d677a414f0209f315"
+    }
+   }
+  },
+  {
+   "rule_id": "38a1ac5f-9c74-47d2-a345-dd6f5eb4e7c8",
+   "title": "HKTL - SharpSuccessor Privilege Escalation Tool Execution",
+   "file": "proc_creation_win_hktl_sharpsuccessor_execution.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\SharpSuccessor.exe\" OR OriginalFileName=\"SharpSuccessor.exe\" OR CommandLine=\"*SharpSuccessor*\" OR (CommandLine=\"* add *\" CommandLine=\"* /impersonate*\" CommandLine=\"* /path*\" CommandLine=\"* /account*\" CommandLine=\"* /name*\")",
+     "sha256": "ab8f587292a823ed0953ee8b32231eb60591d4d4859ffec4034d4d9fcf3d4d91"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where FolderPath endswith \"\\\\SharpSuccessor.exe\" or ProcessVersionInfoOriginalFileName =~ \"SharpSuccessor.exe\" or ProcessCommandLine contains \"SharpSuccessor\" or (ProcessCommandLine contains \" add \" and ProcessCommandLine contains \" /impersonate\" and ProcessCommandLine contains \" /path\" and ProcessCommandLine contains \" /account\" and ProcessCommandLine contains \" /name\")",
+     "sha256": "4a7c7ce3ad86b9b171e9058b3601034bc94bb8fff27e17b93e66b4413e0a8166"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.executable.caseless:*\\\\SharpSuccessor.exe OR process.pe.original_file_name:SharpSuccessor.exe OR process.command_line:*SharpSuccessor* OR (process.command_line:*\\ add\\ * AND process.command_line:*\\ \\/impersonate* AND process.command_line:*\\ \\/path* AND process.command_line:*\\ \\/account* AND process.command_line:*\\ \\/name*)",
+     "sha256": "f80c535bd0efb81d9c304e4a44d6e75cc6c5d82ec638151886fe35dd7baabe2f"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where ends_with(process.executable.caseless, \"\\\\SharpSuccessor.exe\") or process.pe.original_file_name==\"SharpSuccessor.exe\" or process.command_line like \"*SharpSuccessor*\" or process.command_line like \"* add *\" and process.command_line like \"* /impersonate*\" and process.command_line like \"* /path*\" and process.command_line like \"* /account*\" and process.command_line like \"* /name*\"",
+     "sha256": "2ab3acaa9ae9663165911f756e9d80b0467207cd61ad1a3acddc64d9bea75160"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.executable.caseless:\"*\\\\SharpSuccessor.exe\" or process.pe.original_file_name:\"SharpSuccessor.exe\" or process.command_line:\"*SharpSuccessor*\" or (process.command_line:\"* add *\" and process.command_line:\"* /impersonate*\" and process.command_line:\"* /path*\" and process.command_line:\"* /account*\" and process.command_line:\"* /name*\")",
+     "sha256": "d7775ad127f5449cae25bab602a84d8ae281530bc9c3d44e2cfb838a5847795c"
+    }
+   }
+  },
+  {
+   "rule_id": "fa3c117a-bc0d-416e-a31b-0c0e80653efb",
+   "title": "Chopper Webshell Process Pattern",
+   "file": "proc_creation_win_webshell_chopper.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\w3wp.exe\" OR ParentImage=\"*\\\\w3wp.exe\" CommandLine IN (\"*&ipconfig&echo*\", \"*&quser&echo*\", \"*&whoami&echo*\", \"*&c:&echo*\", \"*&cd&echo*\", \"*&dir&echo*\", \"*&echo [E]*\", \"*&echo [S]*\")",
+     "sha256": "825dd5e87662e59400ea225be4a96dfa44063e30fd5560461aeddadfa60d2954"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\w3wp.exe\" or InitiatingProcessFolderPath endswith \"\\\\w3wp.exe\") and (ProcessCommandLine contains \"&ipconfig&echo\" or ProcessCommandLine contains \"&quser&echo\" or ProcessCommandLine contains \"&whoami&echo\" or ProcessCommandLine contains \"&c:&echo\" or ProcessCommandLine contains \"&cd&echo\" or ProcessCommandLine contains \"&dir&echo\" or ProcessCommandLine contains \"&echo [E]\" or ProcessCommandLine contains \"&echo [S]\")",
+     "sha256": "4a85820a8f159e16940a5c2024b8bc403a70344466698ac3d6253ba521b5053c"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where (TargetProcessName endswith \"\\\\w3wp.exe\" or (ParentProcessName endswith \"\\\\w3wp.exe\" or ActingProcessName endswith \"\\\\w3wp.exe\")) and (TargetProcessCommandLine contains \"&ipconfig&echo\" or TargetProcessCommandLine contains \"&quser&echo\" or TargetProcessCommandLine contains \"&whoami&echo\" or TargetProcessCommandLine contains \"&c:&echo\" or TargetProcessCommandLine contains \"&cd&echo\" or TargetProcessCommandLine contains \"&dir&echo\" or TargetProcessCommandLine contains \"&echo [E]\" or TargetProcessCommandLine contains \"&echo [S]\")",
+     "sha256": "92ed5ef7ba69b90de1ffd8c57da0cf0e8835f4647c0c9448e41ed70a017079b5"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\w3wp.exe OR process.parent.executable.caseless:*\\\\w3wp.exe) AND (process.command_line:(*\\&ipconfig\\&echo* OR *\\&quser\\&echo* OR *\\&whoami\\&echo* OR *\\&c\\:\\&echo* OR *\\&cd\\&echo* OR *\\&dir\\&echo* OR *\\&echo\\ \\[E\\]* OR *\\&echo\\ \\[S\\]*))",
+     "sha256": "38d8c6c2aaaff693db34183fdb36c2672e86d9445357c62cba19cadfc442e5cc"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\w3wp.exe\") or ends_with(process.parent.executable.caseless, \"\\\\w3wp.exe\")) and (process.command_line like \"*&ipconfig&echo*\" or process.command_line like \"*&quser&echo*\" or process.command_line like \"*&whoami&echo*\" or process.command_line like \"*&c:&echo*\" or process.command_line like \"*&cd&echo*\" or process.command_line like \"*&dir&echo*\" or process.command_line like \"*&echo [E]*\" or process.command_line like \"*&echo [S]*\")",
+     "sha256": "e4ce245473ac8b10716baa353226bfc0f1817ac491cb53d81655361b9a76e1be"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\w3wp.exe\" or process.parent.executable.caseless:\"*\\\\w3wp.exe\") and (process.command_line like~ (\"*&ipconfig&echo*\", \"*&quser&echo*\", \"*&whoami&echo*\", \"*&c:&echo*\", \"*&cd&echo*\", \"*&dir&echo*\", \"*&echo [E]*\", \"*&echo [S]*\"))",
+     "sha256": "9c7bb8e7cbdc37ee0def319b5a9b1db509e1f91a0fb790973f017cea24112dd4"
+    }
+   }
+  },
+  {
+   "rule_id": "3268b746-88d8-4cd3-bffc-30077d02c787",
+   "title": "HackTool - Empire PowerShell UAC Bypass",
+   "file": "proc_creation_win_hktl_empire_powershell_uac_bypass.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 CommandLine IN (\"* -NoP -NonI -w Hidden -c $x=$((gp HKCU:Software\\\\Microsoft\\\\Windows Update).Update)*\", \"* -NoP -NonI -c $x=$((gp HKCU:Software\\\\Microsoft\\\\Windows Update).Update);*\")",
+     "sha256": "fd0f07fcc8b01967add3c2628471284f6cac6ce86d279b788c54c1f55aa4b978"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ProcessCommandLine contains \" -NoP -NonI -w Hidden -c $x=$((gp HKCU:Software\\\\Microsoft\\\\Windows Update).Update)\" or ProcessCommandLine contains \" -NoP -NonI -c $x=$((gp HKCU:Software\\\\Microsoft\\\\Windows Update).Update);\"",
+     "sha256": "3e02ff9918f6aaa297669e50d7ad6691654740ec09241de5e2caf77b04fd053b"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where TargetProcessCommandLine contains \" -NoP -NonI -w Hidden -c $x=$((gp HKCU:Software\\\\Microsoft\\\\Windows Update).Update)\" or TargetProcessCommandLine contains \" -NoP -NonI -c $x=$((gp HKCU:Software\\\\Microsoft\\\\Windows Update).Update);\"",
+     "sha256": "c51b551a480c55bfec0137b4c462196b7653ba80836155fed305d77b186e28e4"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.command_line:(*\\ \\-NoP\\ \\-NonI\\ \\-w\\ Hidden\\ \\-c\\ $x\\=$\\(\\(gp\\ HKCU\\:Software\\\\Microsoft\\\\Windows\\ Update\\).Update\\)* OR *\\ \\-NoP\\ \\-NonI\\ \\-c\\ $x\\=$\\(\\(gp\\ HKCU\\:Software\\\\Microsoft\\\\Windows\\ Update\\).Update\\);*)",
+     "sha256": "bbaa5d63b552aa7fb0837a4119dea0e3a1780cab987634ef318d508058671a6c"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where process.command_line like \"* -NoP -NonI -w Hidden -c $x=$((gp HKCU:Software\\\\Microsoft\\\\Windows Update).Update)*\" or process.command_line like \"* -NoP -NonI -c $x=$((gp HKCU:Software\\\\Microsoft\\\\Windows Update).Update);*\"",
+     "sha256": "5aeab145b3e1096d241a710514307d01e478c908e168c31c110e65466d7d546e"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.command_line like~ (\"* -NoP -NonI -w Hidden -c $x=$((gp HKCU:Software\\\\Microsoft\\\\Windows Update).Update)*\", \"* -NoP -NonI -c $x=$((gp HKCU:Software\\\\Microsoft\\\\Windows Update).Update);*\")",
+     "sha256": "92555a177d675b7079ae26817d5f2f4cd1adef91557b865f83e2a72d7e28ece7"
+    }
+   }
+  },
+  {
+   "rule_id": "b53317a0-8acf-4fd1-8de8-a5401e776b96",
+   "title": "Application Removed Via Wmic.EXE",
+   "file": "proc_creation_win_wmic_uninstall_application.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\WMIC.exe\" OR OriginalFileName=\"wmic.exe\" CommandLine=\"*call*\" CommandLine=\"*uninstall*\"",
+     "sha256": "2aa8ccb7b97abed6e09e115818a5d076452c6f835b2125183a952311b9b6eff7"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\WMIC.exe\" or ProcessVersionInfoOriginalFileName =~ \"wmic.exe\") and (ProcessCommandLine contains \"call\" and ProcessCommandLine contains \"uninstall\")",
+     "sha256": "2355371c15ebcab3868d1a1621b0ef1f26ba87054d2a9fb8b1b34aa58f3293b2"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\WMIC.exe OR process.pe.original_file_name:wmic.exe) AND (process.command_line:*call* AND process.command_line:*uninstall*)",
+     "sha256": "2f8cb3433bd0fb10a452285b7a86a830760d34f28939a1d69b8f285e5ea8fcaf"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\WMIC.exe\") or process.pe.original_file_name==\"wmic.exe\") and process.command_line like \"*call*\" and process.command_line like \"*uninstall*\"",
+     "sha256": "14410092ec0cdabe54ed2870b020037bc11e15258ba8eceb6ebb8f6464b608aa"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\WMIC.exe\" or process.pe.original_file_name:\"wmic.exe\") and (process.command_line:\"*call*\" and process.command_line:\"*uninstall*\")",
+     "sha256": "675dfca00c6b7a8584981680a99dce2ebdd546ff3437b1b6c11541375ba8c428"
+    }
+   }
+  },
+  {
+   "rule_id": "d08a2711-ee8b-4323-bdec-b7d85e892b31",
+   "title": "PUA - CsExec Execution",
+   "file": "proc_creation_win_pua_csexec.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\csexec.exe\" OR Description=\"csexec\"",
+     "sha256": "482b3ec5c9e70f36344152639c363a145636bdb40e5d8798b9b05ce53cbcec28"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where FolderPath endswith \"\\\\csexec.exe\" or ProcessVersionInfoFileDescription =~ \"csexec\"",
+     "sha256": "c3d95ac2ee1b64d3b1edb72bf7d468a6fef9524506783e6c7ad80a357ced4f29"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where TargetProcessName endswith \"\\\\csexec.exe\" or TargetProcessFileDescription =~ \"csexec\"",
+     "sha256": "fc2e3612be172107b5276f90dd784ec7c56f499d32bb0d4bca716584c7bcb663"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.executable.caseless:*\\\\csexec.exe OR process.pe.description:csexec",
+     "sha256": "8b0fbabaa6dd18dbe24569eb0f2346b392812b8f69165c244d365f9b0cf1ad1b"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where ends_with(process.executable.caseless, \"\\\\csexec.exe\") or process.pe.description==\"csexec\"",
+     "sha256": "92e66a9f2c3a20ca59c1c228e5db1eb232d3237489afe7ba916ea526d69d4a6c"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.executable.caseless:\"*\\\\csexec.exe\" or process.pe.description:\"csexec\"",
+     "sha256": "197a5158f91772fb5eb2489d6649cd3eb2675ff5849bada4ee345c475a5a471e"
+    }
+   }
+  },
+  {
+   "rule_id": "51cbac1e-eee3-4a90-b1b7-358efb81fa0a",
+   "title": "Potential Windows Defender Tampering Via Wmic.EXE",
+   "file": "proc_creation_win_wmic_namespace_defender.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 OriginalFileName=\"wmic.exe\" OR Image=\"*\\\\WMIC.exe\" CommandLine=\"*/Namespace:\\\\\\\\root\\\\Microsoft\\\\Windows\\\\Defender*\"",
+     "sha256": "4555ade9e8d48e72d09a0b64b4ba7e06c33c2c3c7ef4b022377ce323a23fe64e"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (ProcessVersionInfoOriginalFileName =~ \"wmic.exe\" or FolderPath endswith \"\\\\WMIC.exe\") and ProcessCommandLine contains \"/Namespace:\\\\\\\\root\\\\Microsoft\\\\Windows\\\\Defender\"",
+     "sha256": "311c38c2c5abb8367367288385af566ebe8ecf0fab4c64979cc21460b2df648c"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.pe.original_file_name:wmic.exe OR process.executable.caseless:*\\\\WMIC.exe) AND process.command_line:*\\/Namespace\\:\\\\\\\\root\\\\Microsoft\\\\Windows\\\\Defender*",
+     "sha256": "ff35a7621fee57d3eee7939ada35facead7215ad7d82825d143298facd320495"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (process.pe.original_file_name==\"wmic.exe\" or ends_with(process.executable.caseless, \"\\\\WMIC.exe\")) and process.command_line like \"*/Namespace:\\\\\\\\root\\\\Microsoft\\\\Windows\\\\Defender*\"",
+     "sha256": "dce8cf6ba50b33ebe9d376db91693e624d8e00523ba59c299696bdecc15b3e9c"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.pe.original_file_name:\"wmic.exe\" or process.executable.caseless:\"*\\\\WMIC.exe\") and process.command_line:\"*/Namespace:\\\\\\\\root\\\\Microsoft\\\\Windows\\\\Defender*\"",
+     "sha256": "67e682fc8e6c5672f14c1901ad99c2a4d5c64faab51d733b4de8daf9b3650cbc"
+    }
+   }
+  },
+  {
+   "rule_id": "9386d78a-7207-4048-9c9f-a93a7c2d1c05",
+   "title": "Code Execution via Pcwutl.dll",
+   "file": "proc_creation_win_lolbin_pcwutl.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\rundll32.exe\" OR OriginalFileName=\"RUNDLL32.EXE\" CommandLine=\"*pcwutl*\" CommandLine=\"*LaunchApplication*\"",
+     "sha256": "af347ff0d93b06ac38c09ede435c47f4e2f5505856f74a0f2e91f522c1e27fa1"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\rundll32.exe\" or ProcessVersionInfoOriginalFileName =~ \"RUNDLL32.EXE\") and (ProcessCommandLine contains \"pcwutl\" and ProcessCommandLine contains \"LaunchApplication\")",
+     "sha256": "05702af654f480a8b33c1eb48d4b65c0994940432b7cf578a3af1e4a9fbd909b"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\rundll32.exe OR process.pe.original_file_name:RUNDLL32.EXE) AND (process.command_line:*pcwutl* AND process.command_line:*LaunchApplication*)",
+     "sha256": "f24fb403edf4188e16c193cc40d7b931045fc7634d55f97a79d95431864dee20"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\rundll32.exe\") or process.pe.original_file_name==\"RUNDLL32.EXE\") and process.command_line like \"*pcwutl*\" and process.command_line like \"*LaunchApplication*\"",
+     "sha256": "24bc7596a3a5d7e9f49e48e4a25a3339ee5fe69ecbbab3db4bc0e0e53bd4fdd1"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\rundll32.exe\" or process.pe.original_file_name:\"RUNDLL32.EXE\") and (process.command_line:\"*pcwutl*\" and process.command_line:\"*LaunchApplication*\")",
+     "sha256": "e2fdc62cf4d7ee37114c44b3a52641072abdf4263426a9330ce4b05b44409f12"
+    }
+   }
+  },
+  {
+   "rule_id": "44143844-0631-49ab-97a0-96387d6b2d7c",
+   "title": "File Download Using Notepad++ GUP Utility",
+   "file": "proc_creation_win_gup_download.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\GUP.exe\" OR OriginalFileName=\"gup.exe\" CommandLine=\"* -unzipTo *\" CommandLine=\"*http*\" NOT ParentImage=\"*\\\\notepad++.exe\"",
+     "sha256": "a90e7bf3ce5d3a5c5b42108d7ae18a577f8cb642c3c6dd1f15b46a90460a5b0b"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ((FolderPath endswith \"\\\\GUP.exe\" or ProcessVersionInfoOriginalFileName =~ \"gup.exe\") and (ProcessCommandLine contains \" -unzipTo \" and ProcessCommandLine contains \"http\")) and (not(InitiatingProcessFolderPath endswith \"\\\\notepad++.exe\"))",
+     "sha256": "9b7413868d74b76343ea4bfb46d182912375fc91d9f87967807ebb096f381c4e"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "((process.executable.caseless:*\\\\GUP.exe OR process.pe.original_file_name:gup.exe) AND (process.command_line:*\\ \\-unzipTo\\ * AND process.command_line:*http*)) AND (NOT process.parent.executable.caseless:*\\\\notepad\\+\\+.exe)",
+     "sha256": "39ec9df31c00d5b39eac87d26d33368ed7c32c3b9dc1694f3f0973f36504def3"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\GUP.exe\") or process.pe.original_file_name==\"gup.exe\") and process.command_line like \"* -unzipTo *\" and process.command_line like \"*http*\" and not ends_with(process.parent.executable.caseless, \"\\\\notepad++.exe\")",
+     "sha256": "ceb8a1edd7c0511cbabcef28399e523e10f85244188800f8445f40c72bb1c6ff"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where ((process.executable.caseless:\"*\\\\GUP.exe\" or process.pe.original_file_name:\"gup.exe\") and (process.command_line:\"* -unzipTo *\" and process.command_line:\"*http*\")) and (not process.parent.executable.caseless:\"*\\\\notepad++.exe\")",
+     "sha256": "f2f2ce9fa3ec1c6cfbea37632ab490b9fefcb0487cbc421f62ebb47bbb1b832a"
+    }
+   }
+  },
+  {
+   "rule_id": "193d5ccd-6f59-40c6-b5b0-8e32d5ddd3d1",
+   "title": "Xwizard.EXE Execution From Non-Default Location",
+   "file": "proc_creation_win_xwizard_execution_non_default_location.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\xwizard.exe\" OR OriginalFileName=\"xwizard.exe\" NOT (Image IN (\"C:\\\\Windows\\\\System32\\\\*\", \"C:\\\\Windows\\\\SysWOW64\\\\*\", \"C:\\\\Windows\\\\WinSxS\\\\*\"))",
+     "sha256": "cf88d21c31352842c623b9cc7a0dd9dc1cd9fb224db7ea5922afbc26b37033f2"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\xwizard.exe\" or ProcessVersionInfoOriginalFileName =~ \"xwizard.exe\") and (not((FolderPath startswith \"C:\\\\Windows\\\\System32\\\\\" or FolderPath startswith \"C:\\\\Windows\\\\SysWOW64\\\\\" or FolderPath startswith \"C:\\\\Windows\\\\WinSxS\\\\\")))",
+     "sha256": "a6ca61a68f96b4fae336de2a2241c49ca7e58201c650f99f23a688c8c246429f"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\xwizard.exe OR process.pe.original_file_name:xwizard.exe) AND (NOT (process.executable.caseless:(C\\:\\\\Windows\\\\System32\\\\* OR C\\:\\\\Windows\\\\SysWOW64\\\\* OR C\\:\\\\Windows\\\\WinSxS\\\\*)))",
+     "sha256": "2bc02837575f734c18d173dd7924ec3ab64a16cb56383f84447d922a98740177"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\xwizard.exe\") or process.pe.original_file_name==\"xwizard.exe\") and not (starts_with(process.executable.caseless, \"C:\\\\Windows\\\\System32\\\\\") or starts_with(process.executable.caseless, \"C:\\\\Windows\\\\SysWOW64\\\\\") or starts_with(process.executable.caseless, \"C:\\\\Windows\\\\WinSxS\\\\\"))",
+     "sha256": "85c37c8bcc0fb4969779ae2ed968bf3697705666f2c547f0123686c76ad8301e"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\xwizard.exe\" or process.pe.original_file_name:\"xwizard.exe\") and (not (process.executable.caseless like~ (\"C:\\\\Windows\\\\System32\\\\*\", \"C:\\\\Windows\\\\SysWOW64\\\\*\", \"C:\\\\Windows\\\\WinSxS\\\\*\")))",
+     "sha256": "77693abc6e63534401570bb77aa500b8c2274fb1fd28a7c436f7751158cb1b30"
+    }
+   }
+  },
+  {
+   "rule_id": "a2ea3ae7-d3d0-40a0-a55c-25a45c87cac1",
+   "title": "Suspicious Driver Install by pnputil.exe",
+   "file": "proc_creation_win_lolbin_susp_driver_installed_by_pnputil.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 CommandLine IN (\"*-i*\", \"*/install*\", \"*-a*\", \"*/add-driver*\", \"*.inf*\") Image=\"*\\\\pnputil.exe\"",
+     "sha256": "7fd197f3098d12ec4f870d1d2582cec243b4e79d7345f163868d55ad98ab0598"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (ProcessCommandLine contains \"-i\" or ProcessCommandLine contains \"/install\" or ProcessCommandLine contains \"-a\" or ProcessCommandLine contains \"/add-driver\" or ProcessCommandLine contains \".inf\") and FolderPath endswith \"\\\\pnputil.exe\"",
+     "sha256": "4e7cda729142f63f32f8c16f79ef8c567960d3eae9b7748b3dfad1363eb8f344"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where (TargetProcessCommandLine contains \"-i\" or TargetProcessCommandLine contains \"/install\" or TargetProcessCommandLine contains \"-a\" or TargetProcessCommandLine contains \"/add-driver\" or TargetProcessCommandLine contains \".inf\") and TargetProcessName endswith \"\\\\pnputil.exe\"",
+     "sha256": "d18d89f96d54af9627c453b55c15ceefb163291132a02f9358483d86572c9137"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.command_line:(*\\-i* OR *\\/install* OR *\\-a* OR *\\/add\\-driver* OR *.inf*)) AND process.executable.caseless:*\\\\pnputil.exe",
+     "sha256": "82db43da916f2fe01e68f55fd8bc261b71c9a72b7a00588000d770e69062ff1b"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (process.command_line like \"*-i*\" or process.command_line like \"*/install*\" or process.command_line like \"*-a*\" or process.command_line like \"*/add-driver*\" or process.command_line like \"*.inf*\") and ends_with(process.executable.caseless, \"\\\\pnputil.exe\")",
+     "sha256": "0eead5c6922b66a6e311a64dafa63c9a5c61b84958856f1ffc6dba85a589988b"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.command_line like~ (\"*-i*\", \"*/install*\", \"*-a*\", \"*/add-driver*\", \"*.inf*\")) and process.executable.caseless:\"*\\\\pnputil.exe\"",
+     "sha256": "98654ad9832df25e7ffeb1a5f4eab1e1c8717dee920e16a07692fb76c892e3ec"
+    }
+   }
+  },
+  {
+   "rule_id": "88656cec-6c3b-487c-82c0-f73ebb805503",
+   "title": "Remote Access Tool - UltraViewer Execution",
+   "file": "proc_creation_win_remote_access_tools_ultraviewer.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Product=\"UltraViewer\" OR Company=\"DucFabulous Co,ltd\" OR OriginalFileName=\"UltraViewer_Desktop.exe\"",
+     "sha256": "af9a4b003d302669405758bbc2684f397033bb2e62838555556419897a396c46"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ProcessVersionInfoProductName =~ \"UltraViewer\" or ProcessVersionInfoCompanyName =~ \"DucFabulous Co,ltd\" or ProcessVersionInfoOriginalFileName =~ \"UltraViewer_Desktop.exe\"",
+     "sha256": "dece70377aba07a300a62684f355003f5cd1d61b58ad4aa25a2472ba7cfa8596"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.pe.product:UltraViewer OR process.pe.company:\"DucFabulous Co,ltd\" OR process.pe.original_file_name:UltraViewer_Desktop.exe",
+     "sha256": "824dfb0f65a8f083260a1df25c1c8d5aaddf4720d2a7b78c282019f630892576"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where process.pe.product==\"UltraViewer\" or process.pe.company==\"DucFabulous Co,ltd\" or process.pe.original_file_name==\"UltraViewer_Desktop.exe\"",
+     "sha256": "b56d26ebdcf97e57216356bd8c4c0316b65d7248cf8b6343f59d1f345ef723c0"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.pe.product:\"UltraViewer\" or process.pe.company:\"DucFabulous Co,ltd\" or process.pe.original_file_name:\"UltraViewer_Desktop.exe\"",
+     "sha256": "0d94f7cd8dadc449f95985c3eacd74b18725344e069f1613c75df01b0196dd4c"
+    }
+   }
+  },
+  {
+   "rule_id": "add64136-62e5-48ea-807e-88638d02df1e",
+   "title": "Fsutil Suspicious Invocation",
+   "file": "proc_creation_win_fsutil_usage.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\fsutil.exe\" OR OriginalFileName=\"fsutil.exe\" CommandLine IN (\"*deletejournal*\", \"*createjournal*\", \"*setZeroData*\")",
+     "sha256": "9c072238070e7f69b0452c8daa06956dc4d12819dc3ac3e4696c31a26309fe09"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\fsutil.exe\" or ProcessVersionInfoOriginalFileName =~ \"fsutil.exe\") and (ProcessCommandLine contains \"deletejournal\" or ProcessCommandLine contains \"createjournal\" or ProcessCommandLine contains \"setZeroData\")",
+     "sha256": "620f0b796d25fca13288e700ecfc18c069ffb3968ef4453a38f69c1bb61d3a09"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\fsutil.exe OR process.pe.original_file_name:fsutil.exe) AND (process.command_line:(*deletejournal* OR *createjournal* OR *setZeroData*))",
+     "sha256": "8f3a1d7a73366070ae148ea70a4d1df99df3de41dcadfbf708f10213f3595dc7"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\fsutil.exe\") or process.pe.original_file_name==\"fsutil.exe\") and (process.command_line like \"*deletejournal*\" or process.command_line like \"*createjournal*\" or process.command_line like \"*setZeroData*\")",
+     "sha256": "3acbf7081e8e252d50823b1d9963f0e21c0272777d60bacc71ff933a479039a6"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\fsutil.exe\" or process.pe.original_file_name:\"fsutil.exe\") and (process.command_line like~ (\"*deletejournal*\", \"*createjournal*\", \"*setZeroData*\"))",
+     "sha256": "927bf5895e485b7e0672866a7ffa7bf88cb10f9f18e60e53d7925c4724cf070e"
+    }
+   }
+  },
+  {
+   "rule_id": "c248c896-e412-4279-8c15-1c558067b6fa",
+   "title": "Enumerate All Information With Whoami.EXE",
+   "file": "proc_creation_win_whoami_all_execution.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\whoami.exe\" OR OriginalFileName=\"whoami.exe\" CommandLine=\"* -all*\" OR CommandLine=\"* /all*\" OR CommandLine=\"* \u2013all*\" OR CommandLine=\"* \u2014all*\" OR CommandLine=\"* \u2015all*\"",
+     "sha256": "1ddcac20cdc9f8481fb51763fa8f48024e48adc0c0f01fb7a147d612d655bbbf"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\whoami.exe\" or ProcessVersionInfoOriginalFileName =~ \"whoami.exe\") and (ProcessCommandLine contains \" -all\" or ProcessCommandLine contains \" /all\" or ProcessCommandLine contains \" \u2013all\" or ProcessCommandLine contains \" \u2014all\" or ProcessCommandLine contains \" \u2015all\")",
+     "sha256": "07964d043ec90da8143fc94ad939c2760e55fa62771ff98078404441912e4104"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\whoami.exe OR process.pe.original_file_name:whoami.exe) AND process.command_line:(*\\ \\-all* OR *\\ \\/all* OR *\\ \u2013all* OR *\\ \u2014all* OR *\\ \u2015all*)",
+     "sha256": "e53cfe729ec48668f7be7803c763941ecbb52bf456cf2e9ce936ca6cdcf66069"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\whoami.exe\") or process.pe.original_file_name==\"whoami.exe\") and (process.command_line like \"* -all*\" or process.command_line like \"* /all*\" or process.command_line like \"* \u2013all*\" or process.command_line like \"* \u2014all*\" or process.command_line like \"* \u2015all*\")",
+     "sha256": "b26f2e02c498ab1d7c1c42f26b5b5a7692b81d739788fe68e3bcceda895c6f09"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\whoami.exe\" or process.pe.original_file_name:\"whoami.exe\") and process.command_line like~ (\"* -all*\", \"* /all*\", \"* \u2013all*\", \"* \u2014all*\", \"* \u2015all*\")",
+     "sha256": "2752c1c1035564e307e02f5082c87306ecbc1fd9198a43617f8232934649b773"
+    }
+   }
+  },
+  {
+   "rule_id": "2c1486f5-02e8-4f86-9099-b97f2da4ed77",
+   "title": "Insecure Proxy/DOH Transfer Via Curl.EXE",
+   "file": "proc_creation_win_curl_insecure_proxy_or_doh.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\curl.exe\" OR OriginalFileName=\"curl.exe\" CommandLine IN (\"*--doh-insecure*\", \"*--proxy-insecure*\")",
+     "sha256": "9b35d3860bfe90ab4a09be741ca6c940b5419704e66a13c5b779ff410a7e8573"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\curl.exe\" or ProcessVersionInfoOriginalFileName =~ \"curl.exe\") and (ProcessCommandLine contains \"--doh-insecure\" or ProcessCommandLine contains \"--proxy-insecure\")",
+     "sha256": "10ec1d30ff9e8077810d9f1f8e4a0469cab5cdc2fccba19719c8b0736d588689"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\curl.exe OR process.pe.original_file_name:curl.exe) AND (process.command_line:(*\\-\\-doh\\-insecure* OR *\\-\\-proxy\\-insecure*))",
+     "sha256": "cfcd3cae1a3ad447968f4bd6e34f731028ca1d827ef375810ed7f5b2cdac33cf"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\curl.exe\") or process.pe.original_file_name==\"curl.exe\") and (process.command_line like \"*--doh-insecure*\" or process.command_line like \"*--proxy-insecure*\")",
+     "sha256": "0cde4a9f835dac1ffc7a59daa1ed3f6abb62eb802fad2e05fdba35bde5918024"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\curl.exe\" or process.pe.original_file_name:\"curl.exe\") and (process.command_line like~ (\"*--doh-insecure*\", \"*--proxy-insecure*\"))",
+     "sha256": "194fbe8e5105d7d7715894290ea42dda2edcca31fd7f382fd26c825697aa9212"
+    }
+   }
+  },
+  {
+   "rule_id": "e568650b-5dcd-4658-8f34-ded0b1e13992",
+   "title": "Potential Product Class Reconnaissance Via Wmic.EXE",
+   "file": "proc_creation_win_wmic_recon_product_class.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\wmic.exe\" OR OriginalFileName=\"wmic.exe\" CommandLine IN (\"*AntiVirusProduct*\", \"*AntiSpywareProduct*\", \"*FirewallProduct*\")",
+     "sha256": "4aa90e1f9feb4a3068e5929fdfeb9cd802c9921c190596f9e09d1a33e639b113"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\wmic.exe\" or ProcessVersionInfoOriginalFileName =~ \"wmic.exe\") and (ProcessCommandLine contains \"AntiVirusProduct\" or ProcessCommandLine contains \"AntiSpywareProduct\" or ProcessCommandLine contains \"FirewallProduct\")",
+     "sha256": "3f3f89e9fbbd891acdecac1d65e9ea82db8ec2dafe9410c9de62312af2bfbfff"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\wmic.exe OR process.pe.original_file_name:wmic.exe) AND (process.command_line:(*AntiVirusProduct* OR *AntiSpywareProduct* OR *FirewallProduct*))",
+     "sha256": "c77515bd7f06642f1eddaed47b47e9add2d06bd464ec82cad4a2c96284b3ab37"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\wmic.exe\") or process.pe.original_file_name==\"wmic.exe\") and (process.command_line like \"*AntiVirusProduct*\" or process.command_line like \"*AntiSpywareProduct*\" or process.command_line like \"*FirewallProduct*\")",
+     "sha256": "07c80bd8665feab17ef8809666ed7913da4f2dab3937d4af081028d9586aa295"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\wmic.exe\" or process.pe.original_file_name:\"wmic.exe\") and (process.command_line like~ (\"*AntiVirusProduct*\", \"*AntiSpywareProduct*\", \"*FirewallProduct*\"))",
+     "sha256": "8e203e06cd6ebcd9f4a8a4ee5732f100270ee9bbc7f679c3d813e41f13413d8c"
+    }
+   }
+  },
+  {
+   "rule_id": "5a6e1e16-07de-48d8-8aae-faa766c05e88",
+   "title": "Potential Cookies Session Hijacking",
+   "file": "proc_creation_win_curl_cookie_hijacking.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\curl.exe\"\n| rex field=CommandLine \"(?<CommandLineMatch>\\\\s-c\\\\s)\"\n| eval CommandLineCondition=if(isnotnull(CommandLineMatch), \"true\", \"false\")\n| search OR OriginalFileName=\"curl.exe\" CommandLineCondition=\"true\" OR CommandLine=\"*--cookie-jar*\"",
+     "sha256": "a3d1901384672667713f46055aed8c7d1a9c1303116a0a49ee243df2da1242a0"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\curl.exe\" or ProcessVersionInfoOriginalFileName =~ \"curl.exe\") and (ProcessCommandLine matches regex \"\\\\s-c\\\\s\" or ProcessCommandLine contains \"--cookie-jar\")",
+     "sha256": "d60a218568d371e44cf65012ba9016cbafd4570f139a40b347c188d3418a1bed"
+    },
+    "kql_sentinel_asim": {
+     "status": "not_expressible",
+     "reason": "SigmaTransformationError: Invalid SigmaDetectionItem field name encountered: TargetProcessFilename. Please use valid fields for the imProcessCreate table, or the following fields that have fieldmappings in this pipeline:\nActingProcessCommandLine, ActingProcessCreationTime, ActingProcessFileCompany, ActingProcessFileDescription, ActingProcessFileInternalName, ActingProcessFileOriginalName, ActingProcessFileProduct, ActingPr"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "(process.executable.caseless:*\\\\curl.exe OR process.pe.original_file_name:curl.exe) AND (process.command_line:/\\s-c\\s/ OR process.command_line:*\\-\\-cookie\\-jar*)",
+     "sha256": "7e0fdd6e9959a9ef6de08bf7c68ea332568a6cd962da9e76c02c42fd1433b5d3"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, \"\\\\curl.exe\") or process.pe.original_file_name==\"curl.exe\") and (process.command_line rlike \"\\\\s-c\\\\s\" or process.command_line like \"*--cookie-jar*\")",
+     "sha256": "59f0349aadae461043ef97e467349031bda8601755c8393f284e383221b1b485"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where (process.executable.caseless:\"*\\\\curl.exe\" or process.pe.original_file_name:\"curl.exe\") and (process.command_line regex~ \"\\\\s-c\\\\s\" or process.command_line:\"*--cookie-jar*\")",
+     "sha256": "bfdc98fb815546f1566c1084f549f65d152706080de587188d27704c1af882a5"
+    }
+   }
+  }
+ ]
+}

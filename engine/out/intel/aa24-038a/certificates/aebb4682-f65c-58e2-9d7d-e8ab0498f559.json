@@ -1,0 +1,615 @@
+{
+  "body": {
+    "schema": "mithridate.certificate/1",
+    "engine": {
+      "name": "mithridate-engine",
+      "version": "0.4.2"
+    },
+    "rule": {
+      "id": "aebb4682-f65c-58e2-9d7d-e8ab0498f559",
+      "title": "Foreign ping.exe behaviour from incident 400b7ba4",
+      "sha256": "16a82ddaf5c8e199dd65c13822b800d56f9ec94a5a3a374358913117c3e936d0",
+      "yaml": "title: 'Foreign ping.exe behaviour from incident 400b7ba4'\nid: aebb4682-f65c-58e2-9d7d-e8ab0498f559\nstatus: experimental\ndescription: 'Bred by Mithridate from 1 seed event of incident 400b7ba48d9e. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'\nauthor: 'Mithridate engine 0.4.2 (response seed 1)'\ntags:\n  - attack.t1007\n  - attack.t1016.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    CommandLine|contains|all:\n        - 'redacted'\n        - 'address'\n  condition: selection\nfalsepositives:\n  - 'None in benign training events (negative selection). Holdout results are in the certificate.'\nlevel: medium\n"
+    },
+    "incident": {
+      "sha256": "400b7ba48d9e3a23659c6805fc9cd9d2b68f66b84b663016613f802e482e7fa2",
+      "events": 1,
+      "seedEventIds": [
+        "3bd481ddc71a7297"
+      ],
+      "technique": "T1007",
+      "source": "synthetic:intel:https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+      "derivedFrom": [],
+      "policy": "reported"
+    },
+    "corpus": {
+      "files": [
+        {
+          "name": "data/corpus/benign.train.jsonl",
+          "sha256": "d30d00434c01102cb04774922c30a8cac84865f95f8936dc43317c8ed5a42e65",
+          "events": 6141
+        },
+        {
+          "name": "data/corpus/benign.holdout.jsonl",
+          "sha256": "d5251fb5c56c74f993e509f2c09de87e343e83a2e2e19527ac816edaf5983069",
+          "events": 6313
+        },
+        {
+          "name": "data/rules/sigmahq (sorted path+sha256 digest)",
+          "sha256": "30889df8d4b6f49cbaa185cd88561ade6dea555f4bbb04ccf4d72970297c2b57",
+          "events": 1193
+        },
+        {
+          "name": "synthetic seed: events simulated from the report at https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a (sha256 is the extracted report text; not real telemetry)",
+          "sha256": "33a3b7d57c3ea63abe366a8bd84c7076a72cdffa47915811b37e19f6689c028f",
+          "events": 14
+        }
+      ],
+      "rulesetSha256": "30889df8d4b6f49cbaa185cd88561ade6dea555f4bbb04ccf4d72970297c2b57",
+      "rulesetRules": 1193,
+      "baselineDigest": "62a400c0991960d007d6497543071d1f81312031aed332f90e4a5d17ade79b32",
+      "self": {
+        "events": 6141,
+        "sources": [
+          {
+            "source": "evtx-baseline:win2022-0-20348-azure",
+            "events": 2181
+          },
+          {
+            "source": "evtx-baseline:Logs_Client",
+            "events": 1894
+          },
+          {
+            "source": "evtx-baseline:Logs_Win11",
+            "events": 1543
+          },
+          {
+            "source": "evtx-baseline:win7-x86",
+            "events": 523
+          }
+        ],
+        "provenance": "Public lab corpus (data/corpus/benign.train.jsonl, see its manifest), not the deploying organisation's own telemetry. Zero self hits say nothing about that organisation's ordinary software; review canary hits before enforce."
+      }
+    },
+    "seeds": {
+      "response": 1,
+      "trainingSeeds": [
+        1568978395,
+        1552200776,
+        1602533633,
+        1585756014,
+        1636088871,
+        1619311252,
+        1669644109,
+        1652866490,
+        1434757443,
+        1417979824,
+        484972776,
+        501750395,
+        518528014,
+        535305633,
+        552083252,
+        568860871
+      ],
+      "certificateSeeds": [
+        547930890,
+        564708509,
+        514375652,
+        531153271,
+        480820414,
+        497598033,
+        447265176,
+        464042795,
+        413709938,
+        430487557,
+        2846727255,
+        2829949636,
+        2880282493,
+        2863504874,
+        2779616779,
+        2762839160,
+        2813172017,
+        2796394398,
+        2712506303,
+        2695728684,
+        396753596,
+        413531215,
+        430308834,
+        447086453,
+        329643120,
+        346420739,
+        363198358,
+        379975977,
+        530974548,
+        547752167,
+        497566405,
+        480788786,
+        464011167,
+        447233548,
+        430455929,
+        413678310,
+        396900691,
+        380123072,
+        631787357,
+        615009738,
+        2879443850,
+        2896221469,
+        2845888612,
+        2862666231,
+        2812333374,
+        2829110993,
+        2778778136,
+        2795555755
+      ],
+      "heldOutFamily": "quote",
+      "trainingFamilies": [
+        "case",
+        "whitespace",
+        "pathalias",
+        "rename",
+        "parent"
+      ]
+    },
+    "selection": {
+      "generations": 8,
+      "populationSize": 24,
+      "candidatesBorn": 41,
+      "destroyedSelf": 2,
+      "destroyedInvalid": 2
+    },
+    "attack": {
+      "techniques": [
+        "T1007",
+        "T1016.001"
+      ],
+      "source": "intel-tdo"
+    },
+    "familyRecall": {
+      "perFamily": [
+        {
+          "family": "case",
+          "heldOut": false,
+          "tested": 12,
+          "caught": 12,
+          "recall": 1
+        },
+        {
+          "family": "whitespace",
+          "heldOut": false,
+          "tested": 12,
+          "caught": 12,
+          "recall": 1
+        },
+        {
+          "family": "rename",
+          "heldOut": false,
+          "tested": 12,
+          "caught": 12,
+          "recall": 1
+        },
+        {
+          "family": "quote",
+          "heldOut": true,
+          "tested": 12,
+          "caught": 4,
+          "recall": 0.3333333333333333
+        },
+        {
+          "family": "parent",
+          "heldOut": false,
+          "tested": 7,
+          "caught": 7,
+          "recall": 1
+        }
+      ],
+      "blindFamilies": [],
+      "warnings": []
+    },
+    "stp": {
+      "method": "stp-levels-v1",
+      "level": 2,
+      "levelName": "Implementation / Attacker-Controlled",
+      "levelMax": 3,
+      "limiter": {
+        "field": "CommandLine",
+        "item": "CommandLine|contains|all",
+        "value": "*redacted*",
+        "level": 2,
+        "levelMax": 3,
+        "status": "ambiguous"
+      },
+      "column": "ambiguous",
+      "columnNote": "QUICK files Sysmon ID 1 under User-Mode (U); KERNEL lists Sysmon ID 1 as a Kernel-Mode (K) sensor. Not resolved here; the score is the level alone.",
+      "ambiguous": [
+        {
+          "field": "CommandLine",
+          "status": "ambiguous",
+          "note": "QUICK lists it at both 3 and 2. By ADV the arguments select functionality of an adversary-brought tool (2); a command line that invokes pre-existing OS functionality is 3 (the WebDAV example). The rule text does not say which tool the arguments belong to."
+        }
+      ],
+      "sources": [
+        "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/levels/",
+        "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/levels/quicklevels/",
+        "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/detection-ttv/combiningobservables/",
+        "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/examples/robustness/scoringanalytic/"
+      ]
+    },
+    "baseRate": {
+      "events": 6313,
+      "hits": 0,
+      "upper95": 0.0004752098843655948,
+      "upper95Method": "rule-of-three",
+      "projections": [
+        {
+          "eventsPerDay": 10000,
+          "falseAlertsPerDayUpper": 4.752098843655948
+        },
+        {
+          "eventsPerDay": 100000,
+          "falseAlertsPerDayUpper": 47.52098843655948
+        },
+        {
+          "eventsPerDay": 1000000,
+          "falseAlertsPerDayUpper": 475.2098843655948
+        }
+      ],
+      "basis": "unique benign holdout events (each distinct event counted once, however often it recurs in real traffic)"
+    },
+    "scope": {
+      "telemetry": {
+        "source": "Sysmon EID 1",
+        "platform": "Windows"
+      },
+      "baseline": {
+        "train": {
+          "events": 6141,
+          "rawOccurrences": 7736,
+          "hosts": [
+            "Agamemnon",
+            "DESKTOP-6D0DBMB",
+            "DESKTOP-A8CALR3",
+            "evtx-PC"
+          ]
+        },
+        "holdout": {
+          "events": 6313,
+          "rawOccurrences": 7356,
+          "hosts": [
+            "WIN-FPV0DSIC9O6",
+            "WIN-FPV0DSIC9O6.sigma.fr",
+            "WIN-TKC15D7KHUR",
+            "WinDev2310Eval"
+          ]
+        }
+      },
+      "familiesTested": [
+        "case",
+        "whitespace",
+        "rename",
+        "quote",
+        "parent"
+      ],
+      "familiesNotApplicable": [
+        "caret",
+        "psparam",
+        "pathalias",
+        "argorder",
+        "encode",
+        "backtick"
+      ]
+    },
+    "model": {
+      "id": "none",
+      "promptSha256": null
+    },
+    "metrics": {
+      "seedEvents": {
+        "total": 1,
+        "caught": 1,
+        "recall": 1,
+        "ids": [
+          "3bd481ddc71a7297"
+        ]
+      },
+      "incidentEvents": {
+        "total": 1,
+        "caught": 1,
+        "recall": 1
+      },
+      "mutants": {
+        "seedSet": "B",
+        "perFamily": [
+          {
+            "family": "case",
+            "heldOut": false,
+            "applicable": true,
+            "generated": 12,
+            "duplicatesRemoved": 0,
+            "tested": 12,
+            "caught": 12,
+            "recall": 1,
+            "sigmahqCaught": 0,
+            "sigmahqRecall": 0
+          },
+          {
+            "family": "caret",
+            "heldOut": false,
+            "applicable": false,
+            "generated": 0,
+            "duplicatesRemoved": 0,
+            "tested": 0,
+            "caught": 0,
+            "recall": null,
+            "sigmahqCaught": 0,
+            "sigmahqRecall": null,
+            "note": "Does not apply: cmd.exe does not parse this command line, so carets would reach the program unchanged."
+          },
+          {
+            "family": "psparam",
+            "heldOut": false,
+            "applicable": false,
+            "generated": 0,
+            "duplicatesRemoved": 0,
+            "tested": 0,
+            "caught": 0,
+            "recall": null,
+            "sigmahqCaught": 0,
+            "sigmahqRecall": null,
+            "note": "Does not apply: not a PowerShell host."
+          },
+          {
+            "family": "whitespace",
+            "heldOut": false,
+            "applicable": true,
+            "generated": 12,
+            "duplicatesRemoved": 0,
+            "tested": 12,
+            "caught": 12,
+            "recall": 1,
+            "sigmahqCaught": 0,
+            "sigmahqRecall": 0
+          },
+          {
+            "family": "pathalias",
+            "heldOut": false,
+            "applicable": false,
+            "generated": 0,
+            "duplicatesRemoved": 48,
+            "tested": 0,
+            "caught": 0,
+            "recall": null,
+            "sigmahqCaught": 0,
+            "sigmahqRecall": null,
+            "note": "Does not apply to these events."
+          },
+          {
+            "family": "rename",
+            "heldOut": false,
+            "applicable": true,
+            "generated": 12,
+            "duplicatesRemoved": 8,
+            "tested": 12,
+            "caught": 12,
+            "recall": 1,
+            "sigmahqCaught": 3,
+            "sigmahqRecall": 0.25
+          },
+          {
+            "family": "argorder",
+            "heldOut": false,
+            "applicable": false,
+            "generated": 0,
+            "duplicatesRemoved": 0,
+            "tested": 0,
+            "caught": 0,
+            "recall": null,
+            "sigmahqCaught": 0,
+            "sigmahqRecall": null,
+            "note": "Does not apply: argument order of ping.exe is not known to be free."
+          },
+          {
+            "family": "encode",
+            "heldOut": false,
+            "applicable": false,
+            "generated": 0,
+            "duplicatesRemoved": 0,
+            "tested": 0,
+            "caught": 0,
+            "recall": null,
+            "sigmahqCaught": 0,
+            "sigmahqRecall": null,
+            "note": "Does not apply: not a PowerShell host."
+          },
+          {
+            "family": "backtick",
+            "heldOut": false,
+            "applicable": false,
+            "generated": 0,
+            "duplicatesRemoved": 0,
+            "tested": 0,
+            "caught": 0,
+            "recall": null,
+            "sigmahqCaught": 0,
+            "sigmahqRecall": null,
+            "note": "Does not apply: not a PowerShell host."
+          },
+          {
+            "family": "quote",
+            "heldOut": true,
+            "applicable": true,
+            "generated": 12,
+            "duplicatesRemoved": 0,
+            "tested": 12,
+            "caught": 4,
+            "recall": 0.3333333333333333,
+            "sigmahqCaught": 0,
+            "sigmahqRecall": 0
+          },
+          {
+            "family": "parent",
+            "heldOut": false,
+            "applicable": true,
+            "generated": 7,
+            "duplicatesRemoved": 41,
+            "tested": 7,
+            "caught": 7,
+            "recall": 1,
+            "sigmahqCaught": 2,
+            "sigmahqRecall": 0.2857142857142857
+          }
+        ],
+        "all": {
+          "tested": 55,
+          "caught": 47,
+          "recall": 0.8545454545454545
+        },
+        "trainingFamilies": {
+          "tested": 43,
+          "caught": 43,
+          "recall": 1
+        },
+        "heldOutFamily": "quote",
+        "heldOut": {
+          "tested": 12,
+          "caught": 4,
+          "recall": 0.3333333333333333
+        }
+      },
+      "holdout": {
+        "events": 6313,
+        "hits": 0,
+        "per10k": 0,
+        "upper95": 0.0004752098843655948,
+        "upper95Method": "rule-of-three",
+        "hitIds": [],
+        "weighted": {
+          "events": 7356,
+          "hits": 0,
+          "per10k": 0,
+          "note": "Weighted by _count, the raw occurrences behind each unique benign row. Occurrences are not independent trials, so no bound is given; the unique-event count carries the rule-of-three bound."
+        }
+      },
+      "sigmahq": {
+        "rules": 1193,
+        "seedsCaught": 0,
+        "seedRuleIds": [],
+        "mutantsCaught": 5,
+        "mutantsTested": 55,
+        "mutantRecall": 0.09090909090909091,
+        "onlyCandidate": 43,
+        "onlySigmahq": 0,
+        "both": 5,
+        "neither": 8,
+        "coverageDelta": 43,
+        "byLevel": [
+          {
+            "group": "informational/low",
+            "rules": 60,
+            "seedsCaught": 0,
+            "mutantsCaught": 0,
+            "mutantRecall": 0,
+            "firingRules": [],
+            "holdoutHits": 0
+          },
+          {
+            "group": "medium/high/critical",
+            "rules": 1133,
+            "seedsCaught": 0,
+            "mutantsCaught": 5,
+            "mutantRecall": 0.09090909090909091,
+            "firingRules": [
+              "3dfd06d2-eaf4-4532-9555-68aca59f57c4",
+              "869b9ca7-9ea2-4a5a-8325-e80e62f75445",
+              "bed2a484-9348-4143-8a8a-b801c979301c"
+            ],
+            "holdoutHits": 0
+          }
+        ]
+      },
+      "cost": {
+        "eventsTimed": 6313,
+        "repeats": 5,
+        "ruleMsPer100k": 10.388610803101573,
+        "rulesetMsPer100k": 34802.259226991926,
+        "share": 0.0002985039199709304,
+        "note": "Measured on this machine: median of 5 passes of the candidate over the holdout, against one pass of the whole existing ruleset over the same events."
+      },
+      "rule": {
+        "complexity": 2,
+        "genes": 2,
+        "values": 2
+      }
+    },
+    "gate": {
+      "verdict": "shadow",
+      "reasons": [
+        "Passed all 8 checks. Released to shadow: recorded, alerting off."
+      ],
+      "checks": [
+        {
+          "name": "seed recall",
+          "pass": true,
+          "value": "100.0%",
+          "threshold": ">= 100.0%",
+          "detail": "Caught 1 of 1 seed events."
+        },
+        {
+          "name": "mutant recall",
+          "pass": true,
+          "value": "85.5%",
+          "threshold": ">= 70.0%",
+          "detail": "Dosed with 55 fresh variants (seed set B). Survived 47."
+        },
+        {
+          "name": "mutant count",
+          "pass": true,
+          "value": "55",
+          "threshold": ">= 30",
+          "detail": "Enough variants to report."
+        },
+        {
+          "name": "every family reported",
+          "pass": true,
+          "value": "11 families",
+          "threshold": "all 11 shown",
+          "detail": "No family at 0."
+        },
+        {
+          "name": "holdout false positives",
+          "pass": true,
+          "value": "0 of 6,313",
+          "threshold": "<= 0",
+          "detail": "0 hits on 6,313 unique benign holdout events; 4.75 per 10k (95% upper, rule-of-three)."
+        },
+        {
+          "name": "holdout size",
+          "pass": true,
+          "value": "6,313",
+          "threshold": ">= 1,000",
+          "detail": "Holdout large enough for shadow."
+        },
+        {
+          "name": "new coverage over SigmaHQ",
+          "pass": true,
+          "value": "43",
+          "threshold": "> 0",
+          "detail": "43 events caught that no SigmaHQ rule catches (seeds plus fresh variants)."
+        },
+        {
+          "name": "runtime",
+          "pass": true,
+          "value": "0.030%",
+          "threshold": "<= 5.0%",
+          "detail": "10.39 ms per 100k events against 34802 ms for the ruleset."
+        }
+      ],
+      "configSha256": "68ab8ebe5d76c44d1f345ed5315415a6ae8ba5a6283b060372cd796f16385ef5"
+    },
+    "time": "2026-11-30T08:53:38.127Z"
+  },
+  "bodySha256": "154ab53565e438670e417885c2dbe710872cd3cd136bc7255e7a9d05e5e214ba",
+  "alg": "Ed25519",
+  "publicKey": "bf93286ee08452c010ccc6b606ad3719a05e5b922fbfb2631c112fe2bafacc4b",
+  "keyId": "e264dd60b579ea67",
+  "signature": "49c59fec938a7f5ab02564cc084724d8dccdabb706fee89d950a9afee86bf67f53fdc382c17119b689d5502d09fef768789dfec379de6e84a23ee9464092860a"
+}

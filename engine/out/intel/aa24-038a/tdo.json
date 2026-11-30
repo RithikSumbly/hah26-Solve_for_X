@@ -1,0 +1,1418 @@
+{
+  "schema": "mithridate.intel/1",
+  "generatedAt": "2026-11-30T08:53:34.353Z",
+  "engine": {
+    "name": "mithridate-engine",
+    "version": "0.4.2"
+  },
+  "report": {
+    "id": "aa24-038a",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+    "textSha256": "33a3b7d57c3ea63abe366a8bd84c7076a72cdffa47915811b37e19f6689c028f",
+    "retrievedAt": "2026-11-30T07:08:17Z"
+  },
+  "reportFile": "intel/raw/aa24-038a.html",
+  "rawSha256": "13e8b363e6d8f88a0381df9cc34b5b33dcc7af1a7735a5d8b9d1084b7a47b8db",
+  "seed": 1,
+  "summary": {
+    "observables": 14,
+    "tdos": 7,
+    "covered": 1,
+    "brittle": 0,
+    "gaps": 6,
+    "rulesBred": 4,
+    "verdicts": {
+      "shadow": 3,
+      "reject": 1,
+      "known": 0
+    },
+    "noRule": 6,
+    "holdoutFalsePositives": {
+      "released": 0,
+      "allBred": 0
+    },
+    "holdoutEvents": 6313,
+    "crossCheck": {
+      "rules": 0,
+      "events": 0,
+      "hits": 0
+    }
+  },
+  "modelStep": {
+    "rejected": []
+  },
+  "observables": [
+    {
+      "id": "8cb19b48baed04b0",
+      "command": "tasklist /v",
+      "offset": 24593,
+      "exe": "tasklist.exe",
+      "section": "Observed TTPs",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "f5d1100fd1087acd",
+      "command": "taskkill /f /im rdpservice.exe",
+      "offset": 24673,
+      "exe": "taskkill.exe",
+      "section": "Observed TTPs",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "858d211583d93a84",
+      "command": "net user",
+      "offset": 24762,
+      "exe": "net.exe",
+      "section": "Observed TTPs",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "65f6fe92c91cc091",
+      "command": "net start",
+      "offset": 25270,
+      "exe": "net.exe",
+      "section": "Observed TTPs",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "91119dfab499aa43",
+      "command": "tasklist /v",
+      "offset": 72091,
+      "exe": "tasklist.exe",
+      "section": "APPENDIX A: VOLT TYPHOON OBSERVED COMMANDS / LOTL ACTIVITY",
+      "techniques": [],
+      "via": "line",
+      "placeholders": false
+    },
+    {
+      "id": "c4b9cb99442cf2f7",
+      "command": "taskkill /f /im rdpservice.exe",
+      "offset": 72239,
+      "exe": "taskkill.exe",
+      "section": "APPENDIX A: VOLT TYPHOON OBSERVED COMMANDS / LOTL ACTIVITY",
+      "techniques": [],
+      "via": "line",
+      "placeholders": false
+    },
+    {
+      "id": "271edc3015403705",
+      "command": "ping -n 1 {redacted IP address}",
+      "offset": 72387,
+      "exe": "ping.exe",
+      "section": "APPENDIX A: VOLT TYPHOON OBSERVED COMMANDS / LOTL ACTIVITY",
+      "techniques": [],
+      "via": "line",
+      "placeholders": true
+    },
+    {
+      "id": "6ee2088826216b03",
+      "command": "ping -n 1 -w 1 {redacted IP address}",
+      "offset": 72485,
+      "exe": "ping.exe",
+      "section": "APPENDIX A: VOLT TYPHOON OBSERVED COMMANDS / LOTL ACTIVITY",
+      "techniques": [],
+      "via": "line",
+      "placeholders": true
+    },
+    {
+      "id": "e31ac31d4a48dffb",
+      "command": "netstat -ano",
+      "offset": 73931,
+      "exe": "netstat.exe",
+      "section": "APPENDIX A: VOLT TYPHOON OBSERVED COMMANDS / LOTL ACTIVITY",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "c349cb0cb2e2305a",
+      "command": "netstat -ano",
+      "offset": 74008,
+      "exe": "netstat.exe",
+      "section": "APPENDIX A: VOLT TYPHOON OBSERVED COMMANDS / LOTL ACTIVITY",
+      "techniques": [],
+      "via": "line",
+      "placeholders": false
+    },
+    {
+      "id": "1e549087d6a3a2ee",
+      "command": "net user",
+      "offset": 85356,
+      "exe": "net.exe",
+      "section": "APPENDIX B: INDICATORS OF COMPROMISE",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "add5db5686acd591",
+      "command": "tasklist /v",
+      "offset": 86833,
+      "exe": "tasklist.exe",
+      "section": "APPENDIX B: INDICATORS OF COMPROMISE",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "fe4ed68fee8bc4ad",
+      "command": "net start",
+      "offset": 87601,
+      "exe": "net.exe",
+      "section": "APPENDIX B: INDICATORS OF COMPROMISE",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "ced9159f4c08117f",
+      "command": "net start",
+      "offset": 87965,
+      "exe": "net.exe",
+      "section": "APPENDIX B: INDICATORS OF COMPROMISE",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    }
+  ],
+  "tdos": [
+    {
+      "id": "ce2318e538708a1f",
+      "title": "tasklist",
+      "exe": "tasklist.exe",
+      "skeleton": "tasklist /v",
+      "techniques": [
+        "T1057"
+      ],
+      "techniqueEvidence": {
+        "T1057": "mention"
+      },
+      "priority": "high",
+      "source": {
+        "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+        "offset": 24593,
+        "quote": "tasklist /v"
+      },
+      "observables": [
+        "8cb19b48baed04b0",
+        "91119dfab499aa43",
+        "add5db5686acd591"
+      ],
+      "syntheticEventIds": [
+        "63a366b30cb2f517",
+        "337ed45c05a9602a",
+        "25ebca912dd38f7a"
+      ],
+      "coverage": {
+        "class": "gap",
+        "events": 3,
+        "eventsCaught": 0,
+        "uncoveredEventIds": [
+          "63a366b30cb2f517",
+          "337ed45c05a9602a",
+          "25ebca912dd38f7a"
+        ],
+        "coveringRules": [],
+        "note": null
+      },
+      "robustness": {
+        "tested": 0,
+        "caughtByCovering": 0,
+        "recallCovering": null,
+        "caughtByAny": 0,
+        "recallAny": null,
+        "perFamily": [
+          {
+            "family": "case",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "caret",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "psparam",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "whitespace",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "pathalias",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "rename",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "argorder",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "encode",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "backtick",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "quote",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "parent",
+            "tested": 0,
+            "caughtByCovering": 0
+          }
+        ]
+      },
+      "excludedRulesForBreeding": [],
+      "bred": [
+        {
+          "ruleId": null,
+          "group": 0,
+          "verdict": "reject",
+          "reasons": [
+            "No behaviour to anchor a rule: the seed events' command lines carry no switch, verb, script call or registry target that is specific and silent on self. Program names, parent processes, generic syntax and this run's own strings cannot anchor a rule."
+          ],
+          "rulePath": null,
+          "certificatePath": null,
+          "certificateSigned": false,
+          "syntheticSeed": {
+            "seedRecall": null,
+            "freshVariants": null,
+            "heldOutFamily": null,
+            "existingOnSameVariants": null
+          },
+          "realBenignHoldout": null,
+          "stpRobustness": null,
+          "baseRate": null,
+          "realRecordingCrossCheck": null
+        },
+        {
+          "ruleId": null,
+          "group": 1,
+          "verdict": "reject",
+          "reasons": [
+            "No behaviour to anchor a rule: the seed events' command lines carry no switch, verb, script call or registry target that is specific and silent on self. Program names, parent processes, generic syntax and this run's own strings cannot anchor a rule."
+          ],
+          "rulePath": null,
+          "certificatePath": null,
+          "certificateSigned": false,
+          "syntheticSeed": {
+            "seedRecall": null,
+            "freshVariants": null,
+            "heldOutFamily": null,
+            "existingOnSameVariants": null
+          },
+          "realBenignHoldout": null,
+          "stpRobustness": null,
+          "baseRate": null,
+          "realRecordingCrossCheck": null
+        },
+        {
+          "ruleId": null,
+          "group": 2,
+          "verdict": "reject",
+          "reasons": [
+            "No behaviour to anchor a rule: the seed events' command lines carry no switch, verb, script call or registry target that is specific and silent on self. Program names, parent processes, generic syntax and this run's own strings cannot anchor a rule."
+          ],
+          "rulePath": null,
+          "certificatePath": null,
+          "certificateSigned": false,
+          "syntheticSeed": {
+            "seedRecall": null,
+            "freshVariants": null,
+            "heldOutFamily": null,
+            "existingOnSameVariants": null
+          },
+          "realBenignHoldout": null,
+          "stpRobustness": null,
+          "baseRate": null,
+          "realRecordingCrossCheck": null
+        }
+      ]
+    },
+    {
+      "id": "4dc038316f83d11a",
+      "title": "taskkill rdpservice.exe",
+      "exe": "taskkill.exe",
+      "skeleton": "taskkill /f /im rdpservice.exe",
+      "techniques": [
+        "T1057"
+      ],
+      "techniqueEvidence": {
+        "T1057": "mention"
+      },
+      "priority": "high",
+      "source": {
+        "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+        "offset": 24673,
+        "quote": "taskkill /f /im rdpservice.exe"
+      },
+      "observables": [
+        "f5d1100fd1087acd",
+        "c4b9cb99442cf2f7"
+      ],
+      "syntheticEventIds": [
+        "6601b512dc4533f4",
+        "4a37a055098e7997"
+      ],
+      "coverage": {
+        "class": "gap",
+        "events": 2,
+        "eventsCaught": 0,
+        "uncoveredEventIds": [
+          "6601b512dc4533f4",
+          "4a37a055098e7997"
+        ],
+        "coveringRules": [],
+        "note": null
+      },
+      "robustness": {
+        "tested": 0,
+        "caughtByCovering": 0,
+        "recallCovering": null,
+        "caughtByAny": 0,
+        "recallAny": null,
+        "perFamily": [
+          {
+            "family": "case",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "caret",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "psparam",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "whitespace",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "pathalias",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "rename",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "argorder",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "encode",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "backtick",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "quote",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "parent",
+            "tested": 0,
+            "caughtByCovering": 0
+          }
+        ]
+      },
+      "excludedRulesForBreeding": [],
+      "bred": [
+        {
+          "ruleId": "dcdb4989-b791-5e08-9fd1-165f46e05a4a",
+          "group": 0,
+          "verdict": "shadow",
+          "reasons": [
+            "Passed all 8 checks. Released to shadow: recorded, alerting off."
+          ],
+          "rulePath": "rules/dcdb4989-b791-5e08-9fd1-165f46e05a4a.yml",
+          "certificatePath": "certificates/dcdb4989-b791-5e08-9fd1-165f46e05a4a.json",
+          "certificateSigned": true,
+          "syntheticSeed": {
+            "seedRecall": {
+              "caught": 2,
+              "total": 2
+            },
+            "freshVariants": {
+              "caught": 48,
+              "tested": 48
+            },
+            "heldOutFamily": {
+              "family": "rename",
+              "caught": 12,
+              "tested": 12
+            },
+            "existingOnSameVariants": {
+              "who": "sigmahq-all",
+              "caught": 3,
+              "tested": 48
+            }
+          },
+          "realBenignHoldout": {
+            "events": 6313,
+            "hits": 0,
+            "upper95": 0.0004752098843655948,
+            "method": "rule-of-three"
+          },
+          "stpRobustness": {
+            "method": "stp-levels-v1",
+            "level": 2,
+            "levelName": "Implementation / Attacker-Controlled",
+            "levelMax": 3,
+            "limiter": {
+              "field": "CommandLine",
+              "item": "CommandLine|re|i",
+              "value": "r[\"^]{0,8}d[\"^]{0,8}p[\"^]{0,8}s[\"^]{0,8}e[\"^]{0,8}r[\"^]{0...",
+              "level": 2,
+              "levelMax": 3,
+              "status": "ambiguous"
+            },
+            "column": "ambiguous",
+            "columnNote": "QUICK files Sysmon ID 1 under User-Mode (U); KERNEL lists Sysmon ID 1 as a Kernel-Mode (K) sensor. Not resolved here; the score is the level alone.",
+            "ambiguous": [
+              {
+                "field": "CommandLine",
+                "status": "ambiguous",
+                "note": "QUICK lists it at both 3 and 2. By ADV the arguments select functionality of an adversary-brought tool (2); a command line that invokes pre-existing OS functionality is 3 (the WebDAV example). The rule text does not say which tool the arguments belong to."
+              },
+              {
+                "field": "OriginalFileName",
+                "status": "ambiguous",
+                "note": "The pages disagree: ADV puts it at Level 2 (a modified binary or another one evades it), QUICK at Level 3. PRE does not mention it."
+              }
+            ],
+            "sources": [
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/levels/",
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/levels/quicklevels/",
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/detection-ttv/combiningobservables/",
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/examples/robustness/scoringanalytic/"
+            ]
+          },
+          "baseRate": {
+            "events": 6313,
+            "hits": 0,
+            "upper95": 0.0004752098843655948,
+            "upper95Method": "rule-of-three",
+            "projections": [
+              {
+                "eventsPerDay": 10000,
+                "falseAlertsPerDayUpper": 4.752098843655948
+              },
+              {
+                "eventsPerDay": 100000,
+                "falseAlertsPerDayUpper": 47.52098843655948
+              },
+              {
+                "eventsPerDay": 1000000,
+                "falseAlertsPerDayUpper": 475.2098843655948
+              }
+            ],
+            "basis": "unique benign holdout events (each distinct event counted once, however often it recurs in real traffic)"
+          },
+          "realRecordingCrossCheck": null
+        }
+      ]
+    },
+    {
+      "id": "390adb7d63efeee5",
+      "title": "net user",
+      "exe": "net.exe",
+      "skeleton": "net user",
+      "techniques": [
+        "T1007",
+        "T1016.001",
+        "T1087.001"
+      ],
+      "techniqueEvidence": {
+        "T1007": "mention",
+        "T1016.001": "mention",
+        "T1087.001": "mention"
+      },
+      "priority": "high",
+      "source": {
+        "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+        "offset": 24762,
+        "quote": "net user"
+      },
+      "observables": [
+        "858d211583d93a84",
+        "1e549087d6a3a2ee"
+      ],
+      "syntheticEventIds": [
+        "be322df7d501cbf9",
+        "ad9ec3f873d7c58b"
+      ],
+      "coverage": {
+        "class": "covered",
+        "events": 2,
+        "eventsCaught": 2,
+        "uncoveredEventIds": [],
+        "coveringRules": [
+          {
+            "ruleId": "502b42de-4306-40b4-9596-6f590c81f073",
+            "title": "Local Accounts Discovery",
+            "level": "low",
+            "originalsCaught": 2,
+            "variantsCaught": 19,
+            "variantsTested": 37,
+            "recall": 0.5135135135135135
+          }
+        ],
+        "note": null
+      },
+      "robustness": {
+        "tested": 37,
+        "caughtByCovering": 19,
+        "recallCovering": 0.5135135135135135,
+        "caughtByAny": 31,
+        "recallAny": 0.8378378378378378,
+        "perFamily": [
+          {
+            "family": "case",
+            "tested": 12,
+            "caughtByCovering": 12
+          },
+          {
+            "family": "caret",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "psparam",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "whitespace",
+            "tested": 4,
+            "caughtByCovering": 4
+          },
+          {
+            "family": "pathalias",
+            "tested": 3,
+            "caughtByCovering": 3
+          },
+          {
+            "family": "rename",
+            "tested": 12,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "argorder",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "encode",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "backtick",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "quote",
+            "tested": 6,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "parent",
+            "tested": 0,
+            "caughtByCovering": 0
+          }
+        ]
+      },
+      "excludedRulesForBreeding": [],
+      "bred": []
+    },
+    {
+      "id": "b065abdaf45586fa",
+      "title": "net start",
+      "exe": "net.exe",
+      "skeleton": "net start",
+      "techniques": [
+        "T1007",
+        "T1016.001",
+        "T1087.001"
+      ],
+      "techniqueEvidence": {
+        "T1007": "mention",
+        "T1016.001": "mention",
+        "T1087.001": "mention"
+      },
+      "priority": "high",
+      "source": {
+        "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+        "offset": 25270,
+        "quote": "net start"
+      },
+      "observables": [
+        "65f6fe92c91cc091",
+        "fe4ed68fee8bc4ad",
+        "ced9159f4c08117f"
+      ],
+      "syntheticEventIds": [
+        "757ebf199850d47a",
+        "2c7f53f93986f07b",
+        "3f7a8ee3d08172f1"
+      ],
+      "coverage": {
+        "class": "gap",
+        "events": 3,
+        "eventsCaught": 0,
+        "uncoveredEventIds": [
+          "757ebf199850d47a",
+          "2c7f53f93986f07b",
+          "3f7a8ee3d08172f1"
+        ],
+        "coveringRules": [],
+        "note": null
+      },
+      "robustness": {
+        "tested": 0,
+        "caughtByCovering": 0,
+        "recallCovering": null,
+        "caughtByAny": 0,
+        "recallAny": null,
+        "perFamily": [
+          {
+            "family": "case",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "caret",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "psparam",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "whitespace",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "pathalias",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "rename",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "argorder",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "encode",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "backtick",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "quote",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "parent",
+            "tested": 0,
+            "caughtByCovering": 0
+          }
+        ]
+      },
+      "excludedRulesForBreeding": [],
+      "bred": [
+        {
+          "ruleId": null,
+          "group": 0,
+          "verdict": "reject",
+          "reasons": [
+            "No behaviour to anchor a rule: the seed events' command lines carry no switch, verb, script call or registry target that is specific and silent on self. Program names, parent processes, generic syntax and this run's own strings cannot anchor a rule."
+          ],
+          "rulePath": null,
+          "certificatePath": null,
+          "certificateSigned": false,
+          "syntheticSeed": {
+            "seedRecall": null,
+            "freshVariants": null,
+            "heldOutFamily": null,
+            "existingOnSameVariants": null
+          },
+          "realBenignHoldout": null,
+          "stpRobustness": null,
+          "baseRate": null,
+          "realRecordingCrossCheck": null
+        },
+        {
+          "ruleId": null,
+          "group": 1,
+          "verdict": "reject",
+          "reasons": [
+            "No behaviour to anchor a rule: the seed events' command lines carry no switch, verb, script call or registry target that is specific and silent on self. Program names, parent processes, generic syntax and this run's own strings cannot anchor a rule."
+          ],
+          "rulePath": null,
+          "certificatePath": null,
+          "certificateSigned": false,
+          "syntheticSeed": {
+            "seedRecall": null,
+            "freshVariants": null,
+            "heldOutFamily": null,
+            "existingOnSameVariants": null
+          },
+          "realBenignHoldout": null,
+          "stpRobustness": null,
+          "baseRate": null,
+          "realRecordingCrossCheck": null
+        },
+        {
+          "ruleId": null,
+          "group": 2,
+          "verdict": "reject",
+          "reasons": [
+            "No behaviour to anchor a rule: the seed events' command lines carry no switch, verb, script call or registry target that is specific and silent on self. Program names, parent processes, generic syntax and this run's own strings cannot anchor a rule."
+          ],
+          "rulePath": null,
+          "certificatePath": null,
+          "certificateSigned": false,
+          "syntheticSeed": {
+            "seedRecall": null,
+            "freshVariants": null,
+            "heldOutFamily": null,
+            "existingOnSameVariants": null
+          },
+          "realBenignHoldout": null,
+          "stpRobustness": null,
+          "baseRate": null,
+          "realRecordingCrossCheck": null
+        }
+      ]
+    },
+    {
+      "id": "2ecbb1ab8961ca3a",
+      "title": "ping",
+      "exe": "ping.exe",
+      "skeleton": "ping -n # <x>",
+      "techniques": [
+        "T1007",
+        "T1016.001"
+      ],
+      "techniqueEvidence": {
+        "T1007": "mention",
+        "T1016.001": "mention"
+      },
+      "priority": "medium",
+      "source": {
+        "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+        "offset": 72387,
+        "quote": "ping -n 1 {redacted IP address}"
+      },
+      "observables": [
+        "271edc3015403705"
+      ],
+      "syntheticEventIds": [
+        "5d206ccd7011c25f"
+      ],
+      "coverage": {
+        "class": "gap",
+        "events": 1,
+        "eventsCaught": 0,
+        "uncoveredEventIds": [
+          "5d206ccd7011c25f"
+        ],
+        "coveringRules": [],
+        "note": null
+      },
+      "robustness": {
+        "tested": 0,
+        "caughtByCovering": 0,
+        "recallCovering": null,
+        "caughtByAny": 0,
+        "recallAny": null,
+        "perFamily": [
+          {
+            "family": "case",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "caret",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "psparam",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "whitespace",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "pathalias",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "rename",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "argorder",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "encode",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "backtick",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "quote",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "parent",
+            "tested": 0,
+            "caughtByCovering": 0
+          }
+        ]
+      },
+      "excludedRulesForBreeding": [],
+      "bred": [
+        {
+          "ruleId": "78d8657e-1373-5be4-a09b-3e242f099d0b",
+          "group": 0,
+          "verdict": "shadow",
+          "reasons": [
+            "Passed all 8 checks. Released to shadow: recorded, alerting off."
+          ],
+          "rulePath": "rules/78d8657e-1373-5be4-a09b-3e242f099d0b.yml",
+          "certificatePath": "certificates/78d8657e-1373-5be4-a09b-3e242f099d0b.json",
+          "certificateSigned": true,
+          "syntheticSeed": {
+            "seedRecall": {
+              "caught": 1,
+              "total": 1
+            },
+            "freshVariants": {
+              "caught": 46,
+              "tested": 55
+            },
+            "heldOutFamily": {
+              "family": "quote",
+              "caught": 3,
+              "tested": 12
+            },
+            "existingOnSameVariants": {
+              "who": "sigmahq-all",
+              "caught": 5,
+              "tested": 55
+            }
+          },
+          "realBenignHoldout": {
+            "events": 6313,
+            "hits": 0,
+            "upper95": 0.0004752098843655948,
+            "method": "rule-of-three"
+          },
+          "stpRobustness": {
+            "method": "stp-levels-v1",
+            "level": 2,
+            "levelName": "Implementation / Attacker-Controlled",
+            "levelMax": 3,
+            "limiter": {
+              "field": "CommandLine",
+              "item": "CommandLine|contains|all",
+              "value": "*redacted*",
+              "level": 2,
+              "levelMax": 3,
+              "status": "ambiguous"
+            },
+            "column": "ambiguous",
+            "columnNote": "QUICK files Sysmon ID 1 under User-Mode (U); KERNEL lists Sysmon ID 1 as a Kernel-Mode (K) sensor. Not resolved here; the score is the level alone.",
+            "ambiguous": [
+              {
+                "field": "CommandLine",
+                "status": "ambiguous",
+                "note": "QUICK lists it at both 3 and 2. By ADV the arguments select functionality of an adversary-brought tool (2); a command line that invokes pre-existing OS functionality is 3 (the WebDAV example). The rule text does not say which tool the arguments belong to."
+              }
+            ],
+            "sources": [
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/levels/",
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/levels/quicklevels/",
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/detection-ttv/combiningobservables/",
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/examples/robustness/scoringanalytic/"
+            ]
+          },
+          "baseRate": {
+            "events": 6313,
+            "hits": 0,
+            "upper95": 0.0004752098843655948,
+            "upper95Method": "rule-of-three",
+            "projections": [
+              {
+                "eventsPerDay": 10000,
+                "falseAlertsPerDayUpper": 4.752098843655948
+              },
+              {
+                "eventsPerDay": 100000,
+                "falseAlertsPerDayUpper": 47.52098843655948
+              },
+              {
+                "eventsPerDay": 1000000,
+                "falseAlertsPerDayUpper": 475.2098843655948
+              }
+            ],
+            "basis": "unique benign holdout events (each distinct event counted once, however often it recurs in real traffic)"
+          },
+          "realRecordingCrossCheck": null
+        }
+      ]
+    },
+    {
+      "id": "300c89e294e5033c",
+      "title": "ping",
+      "exe": "ping.exe",
+      "skeleton": "ping -n # -w # <x>",
+      "techniques": [
+        "T1007",
+        "T1016.001"
+      ],
+      "techniqueEvidence": {
+        "T1007": "mention",
+        "T1016.001": "mention"
+      },
+      "priority": "medium",
+      "source": {
+        "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+        "offset": 72485,
+        "quote": "ping -n 1 -w 1 {redacted IP address}"
+      },
+      "observables": [
+        "6ee2088826216b03"
+      ],
+      "syntheticEventIds": [
+        "3bd481ddc71a7297"
+      ],
+      "coverage": {
+        "class": "gap",
+        "events": 1,
+        "eventsCaught": 0,
+        "uncoveredEventIds": [
+          "3bd481ddc71a7297"
+        ],
+        "coveringRules": [],
+        "note": null
+      },
+      "robustness": {
+        "tested": 0,
+        "caughtByCovering": 0,
+        "recallCovering": null,
+        "caughtByAny": 0,
+        "recallAny": null,
+        "perFamily": [
+          {
+            "family": "case",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "caret",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "psparam",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "whitespace",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "pathalias",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "rename",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "argorder",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "encode",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "backtick",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "quote",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "parent",
+            "tested": 0,
+            "caughtByCovering": 0
+          }
+        ]
+      },
+      "excludedRulesForBreeding": [],
+      "bred": [
+        {
+          "ruleId": "aebb4682-f65c-58e2-9d7d-e8ab0498f559",
+          "group": 0,
+          "verdict": "shadow",
+          "reasons": [
+            "Passed all 8 checks. Released to shadow: recorded, alerting off."
+          ],
+          "rulePath": "rules/aebb4682-f65c-58e2-9d7d-e8ab0498f559.yml",
+          "certificatePath": "certificates/aebb4682-f65c-58e2-9d7d-e8ab0498f559.json",
+          "certificateSigned": true,
+          "syntheticSeed": {
+            "seedRecall": {
+              "caught": 1,
+              "total": 1
+            },
+            "freshVariants": {
+              "caught": 47,
+              "tested": 55
+            },
+            "heldOutFamily": {
+              "family": "quote",
+              "caught": 4,
+              "tested": 12
+            },
+            "existingOnSameVariants": {
+              "who": "sigmahq-all",
+              "caught": 5,
+              "tested": 55
+            }
+          },
+          "realBenignHoldout": {
+            "events": 6313,
+            "hits": 0,
+            "upper95": 0.0004752098843655948,
+            "method": "rule-of-three"
+          },
+          "stpRobustness": {
+            "method": "stp-levels-v1",
+            "level": 2,
+            "levelName": "Implementation / Attacker-Controlled",
+            "levelMax": 3,
+            "limiter": {
+              "field": "CommandLine",
+              "item": "CommandLine|contains|all",
+              "value": "*redacted*",
+              "level": 2,
+              "levelMax": 3,
+              "status": "ambiguous"
+            },
+            "column": "ambiguous",
+            "columnNote": "QUICK files Sysmon ID 1 under User-Mode (U); KERNEL lists Sysmon ID 1 as a Kernel-Mode (K) sensor. Not resolved here; the score is the level alone.",
+            "ambiguous": [
+              {
+                "field": "CommandLine",
+                "status": "ambiguous",
+                "note": "QUICK lists it at both 3 and 2. By ADV the arguments select functionality of an adversary-brought tool (2); a command line that invokes pre-existing OS functionality is 3 (the WebDAV example). The rule text does not say which tool the arguments belong to."
+              }
+            ],
+            "sources": [
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/levels/",
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/levels/quicklevels/",
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/detection-ttv/combiningobservables/",
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/examples/robustness/scoringanalytic/"
+            ]
+          },
+          "baseRate": {
+            "events": 6313,
+            "hits": 0,
+            "upper95": 0.0004752098843655948,
+            "upper95Method": "rule-of-three",
+            "projections": [
+              {
+                "eventsPerDay": 10000,
+                "falseAlertsPerDayUpper": 4.752098843655948
+              },
+              {
+                "eventsPerDay": 100000,
+                "falseAlertsPerDayUpper": 47.52098843655948
+              },
+              {
+                "eventsPerDay": 1000000,
+                "falseAlertsPerDayUpper": 475.2098843655948
+              }
+            ],
+            "basis": "unique benign holdout events (each distinct event counted once, however often it recurs in real traffic)"
+          },
+          "realRecordingCrossCheck": null
+        }
+      ]
+    },
+    {
+      "id": "f2da178f1c6b6173",
+      "title": "netstat",
+      "exe": "netstat.exe",
+      "skeleton": "netstat -ano",
+      "techniques": [],
+      "techniqueEvidence": {},
+      "priority": "medium",
+      "source": {
+        "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+        "offset": 73931,
+        "quote": "netstat -ano"
+      },
+      "observables": [
+        "e31ac31d4a48dffb",
+        "c349cb0cb2e2305a"
+      ],
+      "syntheticEventIds": [
+        "4611be05776a70d2",
+        "71ae1872b82a97a2"
+      ],
+      "coverage": {
+        "class": "gap",
+        "events": 2,
+        "eventsCaught": 0,
+        "uncoveredEventIds": [
+          "4611be05776a70d2",
+          "71ae1872b82a97a2"
+        ],
+        "coveringRules": [],
+        "note": null
+      },
+      "robustness": {
+        "tested": 0,
+        "caughtByCovering": 0,
+        "recallCovering": null,
+        "caughtByAny": 0,
+        "recallAny": null,
+        "perFamily": [
+          {
+            "family": "case",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "caret",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "psparam",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "whitespace",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "pathalias",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "rename",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "argorder",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "encode",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "backtick",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "quote",
+            "tested": 0,
+            "caughtByCovering": 0
+          },
+          {
+            "family": "parent",
+            "tested": 0,
+            "caughtByCovering": 0
+          }
+        ]
+      },
+      "excludedRulesForBreeding": [],
+      "bred": [
+        {
+          "ruleId": "529c9099-9038-5bb3-86eb-1912213754df",
+          "group": 0,
+          "verdict": "reject",
+          "reasons": [
+            "Not deployed: mutant count 28, needs >= 30. Too few variants to trust yet. Dose it again."
+          ],
+          "rulePath": "rules/529c9099-9038-5bb3-86eb-1912213754df.yml",
+          "certificatePath": "certificates/529c9099-9038-5bb3-86eb-1912213754df.json",
+          "certificateSigned": false,
+          "syntheticSeed": {
+            "seedRecall": {
+              "caught": 2,
+              "total": 2
+            },
+            "freshVariants": {
+              "caught": 28,
+              "tested": 28
+            },
+            "heldOutFamily": {
+              "family": "pathalias",
+              "caught": 4,
+              "tested": 4
+            },
+            "existingOnSameVariants": {
+              "who": "sigmahq-all",
+              "caught": 6,
+              "tested": 28
+            }
+          },
+          "realBenignHoldout": {
+            "events": 6313,
+            "hits": 0,
+            "upper95": 0.0004752098843655948,
+            "method": "rule-of-three"
+          },
+          "stpRobustness": {
+            "method": "stp-levels-v1",
+            "level": 2,
+            "levelName": "Implementation / Attacker-Controlled",
+            "levelMax": 3,
+            "limiter": {
+              "field": "CommandLine",
+              "item": "CommandLine|contains",
+              "value": "*-ano*",
+              "level": 2,
+              "levelMax": 3,
+              "status": "ambiguous"
+            },
+            "column": "ambiguous",
+            "columnNote": "QUICK files Sysmon ID 1 under User-Mode (U); KERNEL lists Sysmon ID 1 as a Kernel-Mode (K) sensor. Not resolved here; the score is the level alone.",
+            "ambiguous": [
+              {
+                "field": "CommandLine",
+                "status": "ambiguous",
+                "note": "QUICK lists it at both 3 and 2. By ADV the arguments select functionality of an adversary-brought tool (2); a command line that invokes pre-existing OS functionality is 3 (the WebDAV example). The rule text does not say which tool the arguments belong to."
+              },
+              {
+                "field": "OriginalFileName",
+                "status": "ambiguous",
+                "note": "The pages disagree: ADV puts it at Level 2 (a modified binary or another one evades it), QUICK at Level 3. PRE does not mention it."
+              }
+            ],
+            "sources": [
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/levels/",
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/levels/quicklevels/",
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/detection-ttv/combiningobservables/",
+              "https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/examples/robustness/scoringanalytic/"
+            ]
+          },
+          "baseRate": {
+            "events": 6313,
+            "hits": 0,
+            "upper95": 0.0004752098843655948,
+            "upper95Method": "rule-of-three",
+            "projections": [
+              {
+                "eventsPerDay": 10000,
+                "falseAlertsPerDayUpper": 4.752098843655948
+              },
+              {
+                "eventsPerDay": 100000,
+                "falseAlertsPerDayUpper": 47.52098843655948
+              },
+              {
+                "eventsPerDay": 1000000,
+                "falseAlertsPerDayUpper": 475.2098843655948
+              }
+            ],
+            "basis": "unique benign holdout events (each distinct event counted once, however often it recurs in real traffic)"
+          },
+          "realRecordingCrossCheck": null
+        }
+      ]
+    }
+  ]
+}

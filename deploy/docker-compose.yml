@@ -1,0 +1,57 @@
+# Local run. Build context is the project root. No image is pushed anywhere.
+services:
+  mithridate:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+      # args:
+      #   NODE_IMAGE: node:24-slim@sha256:<digest>   # pin by digest for a release build
+    image: mithridate-server:local
+    ports:
+      - "127.0.0.1:8787:8787"   # loopback only; put a TLS proxy in front for anything else
+    environment:
+      # Plain HTTP inside the container is allowed only because the port above is bound to loopback.
+      # With a TLS proxy in front, list its address in MITHRIDATE_TRUST_PROXY: otherwise every client
+      # shares the proxy's address in the per-address failure counters and public rate limit.
+      MITHRIDATE_ALLOW_PLAINTEXT: "1"
+      MITHRIDATE_TRUST_PROXY: "${MITHRIDATE_TRUST_PROXY:-}"
+      MITHRIDATE_RATE_LIMIT: "600"
+      # Signed ledger head on the keys volume (not the state volume), checked at boot.
+      MITHRIDATE_LEDGER_HEAD_FILE: /keys/ledger-head.json
+      # Storage: quota and retention. Set the quota below the state volume's size.
+      MITHRIDATE_MAX_DB_BYTES: "${MITHRIDATE_MAX_DB_BYTES:-17179869184}"
+      MITHRIDATE_RETENTION_DAYS: "${MITHRIDATE_RETENTION_DAYS:-30}"
+      # Canary host group: named hosts and/or a share of hosts by keyed hash. Dwell before enforce.
+      MITHRIDATE_CANARY_HOSTS: "${MITHRIDATE_CANARY_HOSTS:-}"
+      MITHRIDATE_CANARY_PERCENT: "${MITHRIDATE_CANARY_PERCENT:-10}"
+      MITHRIDATE_CANARY_DWELL_S: "${MITHRIDATE_CANARY_DWELL_S:-3600}"
+      # Shadow evidence before canary (the walkthrough sets MITHRIDATE_SHADOW_MIN_EVENTS=0, which turns the gate off).
+      MITHRIDATE_SHADOW_MIN_EVENTS: "${MITHRIDATE_SHADOW_MIN_EVENTS:-5000}"
+      MITHRIDATE_SHADOW_MAX_HITS: "${MITHRIDATE_SHADOW_MAX_HITS:-0}"
+      MITHRIDATE_SHADOW_MIN_SPAN_S: "${MITHRIDATE_SHADOW_MIN_SPAN_S:-86400}"
+      MITHRIDATE_SHADOW_MIN_HOSTS: "${MITHRIDATE_SHADOW_MIN_HOSTS:-5}"
+      # Full ledger chain verification interval (also at boot). Operator overrides, each recorded: set once, then remove.
+      MITHRIDATE_LEDGER_VERIFY_S: "${MITHRIDATE_LEDGER_VERIFY_S:-600}"
+      MITHRIDATE_MIGRATION_OVERRIDE: "${MITHRIDATE_MIGRATION_OVERRIDE:-0}"
+      MITHRIDATE_LEDGER_BREAK_ACCEPT: "${MITHRIDATE_LEDGER_BREAK_ACCEPT:-}"
+      # Optional signed webhook. Both must be set. Generic JSON, HMAC-SHA256 in X-Mithridate-Signature.
+      MITHRIDATE_WEBHOOK_URL: "${MITHRIDATE_WEBHOOK_URL:-}"
+      MITHRIDATE_WEBHOOK_SECRET: "${MITHRIDATE_WEBHOOK_SECRET:-}"
+    volumes:
+      - mithridate-state:/var/lib/mithridate          # database and ledger
+      - mithridate-keys:/keys                         # signing seed, kept off the state volume
+      - ../data/corpus:/corpus:ro                      # benign.train.jsonl and benign.holdout.jsonl
+      - ../data/rules/sigmahq:/rules:ro                # the existing ruleset
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 1g
+    restart: unless-stopped
+
+volumes:
+  mithridate-state:
+  mithridate-keys:

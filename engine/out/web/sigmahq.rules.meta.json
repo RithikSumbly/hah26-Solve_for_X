@@ -1,0 +1,10 @@
+{
+  "files": 1193,
+  "compiled": 1193,
+  "refused": 0,
+  "rulesetSha256": "30889df8d4b6f49cbaa185cd88561ade6dea555f4bbb04ccf4d72970297c2b57",
+  "bytes": 1947155,
+  "gzipBytes": 425673,
+  "sha256": "0c190e7afaad13514e340cbf251fc637d1ff1ab0758d0a7bbcb471fe43602032",
+  "licence": "DRL 1.1 (SigmaHQ); attribution in data/rules/sigmahq/ATTRIBUTION.md"
+}

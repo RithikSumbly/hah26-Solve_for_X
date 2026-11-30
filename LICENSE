@@ -1,0 +1,49 @@
+Mithridate Evaluation License
+
+Copyright (c) 2026 Rithik Sumbly. All rights reserved.
+
+Mithridate is owned by the copyright holder. This licence lets you look at it
+and try it. It does not let you put it to real use.
+
+1. What you may do
+
+   You may download, read, build, run and test this software, its
+   documentation and the other materials in this repository, only to evaluate
+   it. Evaluating it includes judging it in the ACM-W Hack After Hours 2026
+   event, reviewing it, and running it on test systems or sample data to see
+   how it works. You may keep the copies you need for your own evaluation.
+
+2. What you may not do without written permission from the copyright holder
+
+   a. Use the software, or any part of it, in a production environment: on
+      real systems, networks, accounts or data that you or anyone else rely on
+      for security, operations or business.
+   b. Use it for any commercial purpose, including offering it as a service.
+   c. Copy, publish, distribute, sublicense or sell it, beyond the private
+      copies allowed in section 1.
+   d. Modify it or make derivative works, except for changes you need to run
+      it for your own evaluation. You may not share those changes.
+
+3. Asking for permission
+
+   Any other use needs written permission from the copyright holder. Contact
+   the owner of the repository this software was shared from.
+
+4. Other people's work in this repository
+
+   Files and dependencies made by others keep their own licences and are not
+   covered by this licence. They include the SigmaHQ detection rules (Detection
+   Rule License 1.1), datasets under the Apache License 2.0 and the MIT
+   License, fonts under the SIL Open Font License, sounds under CC0, and the
+   open-source libraries listed in THIRD_PARTY.md. Nothing in this licence
+   limits the rights those licences give you.
+
+5. No warranty
+
+   The software is provided "as is", without warranty of any kind, express or
+   implied. The copyright holder is not liable for any claim, damages or other
+   liability arising from the software or from its use.
+
+6. Ending
+
+   If you break these terms, your permission under this licence ends at once.

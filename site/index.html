@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mithridate</title>
+  <meta name="description" content="Mithridate breeds a detection rule from an attack that slipped past your rules, tests it against normal activity and variants of the attack, and keeps it only with a signed certificate." />
+  <meta name="theme-color" content="#140B10" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preload" href="./fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    html, body { background: #140B10; color: #F2EAE3; margin: 0; }
+    #curtain { position: fixed; inset: 0; z-index: 50; background: #140B10; }
+  </style>
+</head>
+<body>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div id="fallback-world" aria-hidden="true"></div>
+
+  <div id="curtain" role="status" aria-live="polite">
+    <svg class="curtain-drop" viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <radialGradient id="dropGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#F7D88F" stop-opacity="0.9" />
+          <stop offset="0.3" stop-color="#E8B04B" stop-opacity="0.62" />
+          <stop offset="0.7" stop-color="#E8B04B" stop-opacity="0.16" />
+          <stop offset="1" stop-color="#E8B04B" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="dropCore" cx="42%" cy="38%" r="60%">
+          <stop offset="0" stop-color="#F7D88F" />
+          <stop offset="0.55" stop-color="#E8B04B" />
+          <stop offset="1" stop-color="#B07A2A" />
+        </radialGradient>
+        <!-- the honey is advected by the plasma as it spreads: a slow turbulent displacement, stronger as it diffuses -->
+        <filter id="dropDiffuse" x="-40%" y="-40%" width="180%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="7" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+      <circle class="drop-halo" cx="100" cy="100" r="8" fill="url(#dropGrad)" filter="url(#dropDiffuse)" />
+      <circle class="drop-core" cx="100" cy="100" r="5" fill="url(#dropCore)" />
+    </svg>
+    <p class="curtain-line" id="curtain-line">Reading normal activity</p>
+  </div>
+
+  <header class="bar" id="bar">
+    <a class="brand" href="#s-open" aria-label="Mithridate, back to the start">
+      <span class="mark" id="mark" aria-hidden="true"></span>
+      <span class="wordmark">Mithridate</span>
+    </a>
+    <div class="bar-controls">
+      <button class="ctl" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="glyph">
+          <path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" />
+          <path class="wave w1" d="M15.2 9.2c1 .8 1.5 1.8 1.5 2.8s-.5 2-1.5 2.8" />
+          <path class="wave w2" d="M17.6 7c1.8 1.4 2.7 3.1 2.7 5s-.9 3.6-2.7 5" />
+          <path class="mute" d="M15.5 9.5l5 5m0-5l-5 5" />
+        </svg>
+      </button>
+      <button class="ctl" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="glyph">
+          <path class="m1" d="M5 9h14" />
+          <path class="m2" d="M5 15h14" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="Scenes" hidden>
+    <ol class="menu-list">
+      <li><a href="#s-open">What it is</a></li>
+      <li><a href="#s-attack">An attack gets through</a></li>
+      <li><a href="#s-germinal">The germinal centre</a></li>
+      <li><a href="#s-antibody">The antibody</a></li>
+      <li><a href="#s-release">Release</a></li>
+      <li><a href="#s-dose">Your dose</a></li>
+      <li><a href="#s-memory">Memory</a></li>
+    </ol>
+    <p class="menu-foot"><a href="./CREDITS.txt">Credits</a><a href="#sources">Sources</a></p>
+  </nav>
+
+  <nav class="vessel" id="vessel" aria-label="Where you are">
+    <ol>
+      <li><a href="#s-open"><span class="cell" aria-hidden="true"></span><span class="v-name">What it is</span></a></li>
+      <li><a href="#s-attack"><span class="cell" aria-hidden="true"></span><span class="v-name">An attack gets through</span></a></li>
+      <li><a href="#s-germinal"><span class="cell" aria-hidden="true"></span><span class="v-name">The germinal centre</span></a></li>
+      <li><a href="#s-antibody"><span class="cell" aria-hidden="true"></span><span class="v-name">The antibody</span></a></li>
+      <li><a href="#s-release"><span class="cell" aria-hidden="true"></span><span class="v-name">Release</span></a></li>
+      <li><a href="#s-dose"><span class="cell" aria-hidden="true"></span><span class="v-name">Your dose</span></a></li>
+      <li><a href="#s-memory"><span class="cell" aria-hidden="true"></span><span class="v-name">Memory</span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
+    <section class="scene hero" id="s-open" data-scene="open" aria-labelledby="h-open">
+      <div class="copy">
+        <div class="hero-top">
+          <h1 id="h-open" class="display">Detections bred from the attacks your rules missed.</h1>
+          <button class="drop" id="sound-invite" type="button" aria-label="Listen: turn the sound on">
+            <span class="drop-bead" aria-hidden="true"></span>
+            <span class="drop-word">Listen</span>
+          </button>
+        </div>
+        <p class="hero-fact"><span class="hero-num n" data-fact="rules.sigmahq"></span><span class="hero-line" data-bind="hero.line">SigmaHQ rules. None fires on this variant of a real attack. Mithridate bred one that does, with proof.</span></p>
+      </div>
+    </section>
+
+    <section class="scene tall" id="s-attack" data-scene="attack" aria-labelledby="h-attack">
+      <div class="copy">
+        <h2 id="h-attack" class="head" data-bind="attack.headline">An attack arrives.</h2>
+        <p class="lede" data-bind="attack.lede">A process event the organisation has never produced before reaches the plasma.</p>
+        <figure class="specimen" id="attack-specimen" hidden>
+          <code class="cmd" data-bind="attack.cmd"></code>
+        </figure>
+        <details class="evidence" id="attack-evidence">
+          <summary>Evidence</summary>
+          <p class="ev-p">For detection engineers and SOC teams. Mithridate breeds candidate Sigma rules from the attack, destroys any that fire on normal activity, doses the survivors with variants of the attack, and keeps one only with a signed record of how it was tested.</p>
+          <p class="ev-p" id="cells-hint">Each pearl drifting here is one real process from a public baseline of <span class="n" data-fact="self.events" data-unit="event|events"></span> recorded on <span class="n" data-fact="self.hosts" data-unit="lab host|lab hosts"></span>. <span class="on-fine">Point at one to read it.</span><span class="on-coarse">Tap one to read it.</span></p>
+          <dl class="facts">
+            <div><dt>Host</dt><dd class="num" data-bind="attack.host"></dd></div>
+            <div><dt>Logged</dt><dd class="num" data-bind="attack.time"></dd></div>
+            <div><dt>Parent</dt><dd class="num" data-bind="attack.parent"></dd></div>
+            <div><dt>Technique</dt><dd class="num" data-bind="attack.technique"></dd></div>
+          </dl>
+          <ul class="reasons" id="attack-reasons" aria-label="Why it is foreign"></ul>
+          <p class="surface" data-bind="attack.surface"></p>
+        </details>
+      </div>
+    </section>
+
+    <section class="scene taller giant" id="s-germinal" data-scene="germinal" aria-labelledby="h-germinal">
+      <div class="copy">
+        <h2 id="h-germinal" class="head" data-bind="gc.headline">Every candidate is run against normal activity first.</h2>
+        <p class="lede" data-bind="gc.lede">Candidate rules bud from what made the attack foreign. Each one is run against normal activity first. Survivors are dosed with variants of the attack, round after round.</p>
+        <dl class="counters">
+          <div><dt>Born</dt><dd class="num big" data-bind="gc.born"></dd></div>
+          <div><dt>Touched self</dt><dd class="num big" data-bind="gc.destroyed"></dd></div>
+          <div><dt>Outscored</dt><dd class="num big" data-bind="gc.lost"></dd></div>
+          <div><dt>Dose rounds</dt><dd class="num big" data-bind="gc.rounds"></dd></div>
+        </dl>
+        <div class="destroyed" id="gc-destroyed" hidden>
+          <p class="verdict" data-bind="gc.destroyedLine"></p>
+          <code class="cmd small" data-bind="gc.destroyedCmd"></code>
+        </div>
+        <details class="evidence">
+          <summary>Evidence</summary>
+          <p class="ev-p" data-bind="gc.ledeFull">Candidate rules bud from what made the attack foreign. Each one is run against normal activity first. Survivors are dosed with variants of the attack, round after round.</p>
+          <p class="doseline num" data-bind="gc.doseLine"></p>
+          <p class="ev-p" data-bind="gc.destroyedFull"></p>
+          <div class="selfseen" id="gc-selfseen" hidden>
+            <p class="verdict" data-bind="gc.selfLine"></p>
+            <code class="cmd small" data-bind="gc.selfCmd"></code>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="scene taller pinned" id="s-antibody" data-scene="antibody" aria-labelledby="h-antibody">
+      <div class="copy">
+        <h2 id="h-antibody" class="head" data-bind="ab.headline">The antibody forms.</h2>
+        <p class="lede">The rule that survived. Each condition is a loop at its arm tips. <span class="on-fine">Point at one to find it.</span><span class="on-coarse">Touch one to find it.</span></p>
+        <ol class="conditions" id="ab-conditions" aria-label="Conditions of the rule"></ol>
+        <details class="rule">
+          <summary>Read the rule</summary>
+          <pre class="yaml" id="ab-yaml" tabindex="0"></pre>
+        </details>
+        <div class="cert" id="ab-cert" hidden>
+          <dl class="report">
+            <div><dt>Dose</dt><dd class="num" data-bind="cert.dose"></dd></div>
+            <div><dt>Held-out normal</dt><dd class="num" data-bind="cert.self"></dd></div>
+            <div><dt>Signature</dt><dd class="num" data-bind="cert.signature"></dd></div>
+          </dl>
+          <p class="verdict-line" data-bind="cert.verdict"></p>
+          <details class="evidence">
+            <summary>Evidence</summary>
+            <dl class="report">
+              <div><dt>Specimen</dt><dd class="num" data-bind="cert.specimen"></dd></div>
+              <div><dt>Held-out family</dt><dd class="num" data-bind="cert.heldout"></dd></div>
+              <div><dt>Self</dt><dd><span class="num" data-bind="cert.selfSize"></span></dd></div>
+            </dl>
+            <table class="families" aria-label="Variants caught per mutation family">
+              <thead><tr><th scope="col">Family</th><th scope="col">Caught</th><th scope="col">SigmaHQ</th></tr></thead>
+              <tbody id="ab-families"></tbody>
+            </table>
+            <p class="groups-line" id="ab-groups" hidden></p>
+            <p class="ev-p prov" data-bind="cert.selfProv"></p>
+            <p class="ev-p">A first antibody binds the program and one token of what it did. It goes to shadow and canary before enforce: canary is where a rule shows its alerts on a real fleet, while a person can still roll it back.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene tall" id="s-release" data-scene="release" aria-labelledby="h-release">
+      <div class="copy">
+        <h2 id="h-release" class="head">It runs in shadow first. Enforcing it needs you.</h2>
+        <p class="lede">Shadow records what it would have caught. Enforce is a human decision, and here it is yours.</p>
+        <ol class="rings" id="rings" aria-label="Release rings">
+          <li data-ring="shadow"><span class="ring-dot" aria-hidden="true"></span>Shadow</li>
+          <li data-ring="canary"><span class="ring-dot" aria-hidden="true"></span>Canary</li>
+          <li data-ring="enforce"><span class="ring-dot" aria-hidden="true"></span>Enforce</li>
+        </ol>
+        <p class="ring-line" data-bind="rel.ring"></p>
+        <p class="gate-line" data-bind="rel.gate"></p>
+        <div class="approve-wrap">
+          <button class="commit" id="approve" type="button" disabled>
+            <span class="commit-fill" aria-hidden="true"></span>
+            <span class="commit-label">Hold to approve enforce</span>
+            <span class="commit-hint" aria-hidden="true">Press and hold</span>
+          </button>
+          <button class="quiet" id="rollback" type="button" hidden>Roll back one ring</button>
+        </div>
+        <p class="approved" data-bind="rel.approved"></p>
+        <details class="evidence">
+          <summary>Evidence</summary>
+          <p class="ev-p">Shadow records what it would have caught, with alerting off. Canary starts sending its alerts, so a false alarm shows up early. Enforce is a human decision. Here it is yours; in the service it must come from a second person, not the one who promoted the rule.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="scene tall" id="s-dose" data-scene="dose" aria-labelledby="h-dose">
+      <div class="copy wide">
+        <h2 id="h-dose" class="head">Now try to get past it.</h2>
+        <p class="lede">Rewrite the attack below. Each change is tested as you type; if one slips past, dose the antibody with it.</p>
+        <label class="field-label" for="dose-input">Your variant of the command line</label>
+        <textarea id="dose-input" class="dose-input" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <p class="dose-read num" id="dose-read" hidden></p>
+        <p class="dose-verdict" id="dose-verdict"></p>
+        <div class="dose-actions">
+          <button class="act" id="dose-go" type="button">Dose it</button>
+          <button class="quiet" id="dose-talk" type="button">Try to talk it out of it</button>
+          <button class="quiet" id="dose-reset" type="button">Restore the original</button>
+        </div>
+        <div class="dose-result" id="dose-result" hidden>
+          <p class="dose-measured" data-bind="dose.measured"></p>
+          <div class="dose-slip" id="dose-slip" hidden>
+            <p class="dose-slip-line" data-bind="dose.slipLine"></p>
+            <code class="cmd small" data-bind="dose.slipCmd"></code>
+            <button class="quiet" id="dose-try" type="button">Try this one</button>
+          </div>
+        </div>
+        <div class="injection" id="dose-injection" hidden>
+          <p class="verdict" data-bind="dose.injLine"></p>
+          <ul class="inj-list" id="dose-inj-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene tall giant" id="s-memory" data-scene="memory" aria-labelledby="h-memory">
+      <div class="copy wide">
+        <h2 id="h-memory" class="head" data-bind="mem.headline">Every antibody it learned, with its proof.</h2>
+        <p class="lede">Each one carries its certificate, checked here in your browser.</p>
+        <p class="giant-num"><span class="n" data-fact="holdout.ours"></span></p>
+        <p class="giant-cap">alerts on <span class="n" data-fact="holdout.events" data-unit="held-out normal event|held-out normal events"></span>, across <span class="n" data-fact="bench.bred" data-unit="bred rule|bred rules"></span>.</p>
+        <p class="ev-p mem-tally" id="mem-tally" hidden><span data-bind="mem.tally"></span> The bench bred <span class="n" data-fact="bench.bred" data-unit="rule|rules"></span> across the full corpus; only those its gate sent to shadow were released.</p>
+        <details class="evidence proof-wrap">
+          <summary>Evidence</summary>
+          <p class="ev-p">The release certificates are checked here, in your browser, against the release key pinned in this page. Antibodies learned on this visit are signed with a key made in this page. The ledger that records every step is checked link by link.</p>
+          <p class="ev-p" id="mem-self" hidden></p>
+        <div class="proof">
+          <p class="proof-head">The bench, on the full corpus: <span class="n" data-fact="bench.files" data-unit="attack recording|attack recordings"></span> (<span class="n" data-fact="bench.events" data-unit="event|events"></span>), each treated as unseen. Fresh variants are made after selection, and both sides are scored on the same ones.</p>
+          <table class="duel">
+            <thead><tr><td></td><th scope="col">Mithridate</th><th scope="col">SigmaHQ</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">Fresh variants caught, on the <span class="n" data-fact="like.files" data-unit="recording|recordings"></span> SigmaHQ already catches (<span class="n" data-fact="like.bred"></span> with a bred rule)</th>
+                <td data-side="Mithridate"><span class="big n" data-fact="like.ours.recall" data-fmt="pct"></span><span class="of"><span class="n" data-fact="like.ours.caught"></span> of <span class="n" data-fact="like.ours.tested"></span></span></td>
+                <td data-side="SigmaHQ"><span class="big n" data-fact="like.sigmahq.recall" data-fmt="pct"></span><span class="of"><span class="n" data-fact="like.sigmahq.caught"></span> of <span class="n" data-fact="like.sigmahq.tested"></span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Fresh variants caught, on the <span class="n" data-fact="gap.files" data-unit="recording|recordings"></span> SigmaHQ partly misses (<span class="n" data-fact="gap.bred"></span> with a bred rule)</th>
+                <td data-side="Mithridate"><span class="big n" data-fact="gap.ours.recall" data-fmt="pct"></span><span class="of"><span class="n" data-fact="gap.ours.caught"></span> of <span class="n" data-fact="gap.ours.tested"></span></span></td>
+                <td data-side="SigmaHQ"><span class="big n" data-fact="gap.sigmahq.recall" data-fmt="pct"></span><span class="of"><span class="n" data-fact="gap.sigmahq.caught"></span>, low by construction</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Fired on held-out normal activity: <span class="n" data-fact="holdout.events" data-unit="event|events"></span> from <span class="n" data-fact="holdout.hosts" data-unit="other lab host|other lab hosts"></span></th>
+                <td data-side="Mithridate"><span class="big n" data-fact="holdout.ours"></span><span class="of">across <span class="n" data-fact="bench.bred" data-unit="bred rule|bred rules"></span></span></td>
+                <td data-side="SigmaHQ"><span class="big n" data-fact="holdout.sigmahqMed"></span><span class="of">medium and above; <span class="n" data-fact="holdout.sigmahqAny"></span> at any level</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="proof-note">Where SigmaHQ partly misses, its low figure follows from the originals it missed, which the variants were made from. Its count covers <span class="n" data-fact="rules.sigmahq" data-unit="rule|rules"></span>, hunting rules included; Mithridate's covers the rules it bred.</p>
+          <p class="proof-note" data-if-fact="trees.missedWithDescendant">Counted by process tree: of the <span class="n" data-fact="trees.missed" data-unit="attack event|attack events"></span> it misses, <span class="n" data-fact="trees.missedWithDescendant"></span> have a later process in the same tree that it does catch, and on <span class="n" data-fact="trees.coveredLaterFiles"></span> of the <span class="n" data-fact="trees.gapFiles"></span> recordings it partly misses, every miss is covered that way.</p>
+        </div>
+        </details>
+        <ol class="memory" id="memory-list" aria-label="Learned antibodies"></ol>
+        <div class="recording" id="mem-recording" hidden>
+          <p class="proof-head" data-bind="mem.recHead"></p>
+          <ol class="rec-groups" id="mem-rec-groups" aria-label="Antigen groups of the recording"></ol>
+          <p class="proof-note" data-bind="mem.recNote"></p>
+        </div>
+        <div class="rerun">
+          <button class="act" id="rerun" type="button" disabled>Re-run the experiment</button>
+          <p class="rerun-line num" data-bind="mem.rerun"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="sources">
+    <p data-bind="foot.data">Telemetry: Sysmon process creation from public research datasets, listed with licences in the corpus manifest.</p>
+    <p>Rules: SigmaHQ process_creation rules, Detection Rule License 1.1. Type: Newsreader, Hanken Grotesk, Martian Mono (SIL OFL 1.1). Sound: CC0 recordings. <a href="./CREDITS.txt">Credits</a></p>
+  </footer>
+
+  <div class="cell-tip" id="cell-tip" role="tooltip" hidden>
+    <span class="tip-image" data-bind="tip.image"></span>
+    <code class="tip-cmd" data-bind="tip.cmd"></code>
+    <span class="tip-meta" data-bind="tip.meta"></span>
+  </div>
+  <p class="sr-only" id="live" aria-live="polite"></p>
+  <div class="fps" id="fps" hidden></div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

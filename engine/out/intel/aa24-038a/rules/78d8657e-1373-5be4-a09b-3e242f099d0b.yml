@@ -1,0 +1,20 @@
+title: 'Foreign ping.exe behaviour from incident aac0360c'
+id: 78d8657e-1373-5be4-a09b-3e242f099d0b
+status: experimental
+description: 'Bred by Mithridate from 1 seed event of incident aac0360cb5d9. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'
+author: 'Mithridate engine 0.4.2 (response seed 1)'
+tags:
+  - attack.t1007
+  - attack.t1016.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains|all:
+        - 'redacted'
+        - 'address'
+  condition: selection
+falsepositives:
+  - 'None in benign training events (negative selection). Holdout results are in the certificate.'
+level: medium

@@ -1,0 +1,1923 @@
+{
+  "generated_by": "docs/fill_numbers.mjs",
+  "template": "docs/README.template.md",
+  "written_at": "2026-11-30T20:41:33.689Z",
+  "sources": {
+    "engine/out/bench.json": {
+      "sha256": "32b15786aab629f05dbf28b039e63e28749154e12124c24449caa34f9f072e6a",
+      "modified": "2026-11-30T08:53:04.815Z",
+      "read_at": "2026-11-30T20:41:33.629Z"
+    },
+    "engine/out/bench/certificates/T1197__bitsadmin.json": {
+      "sha256": "b0263330cf0259588323008dd4730b5b4ce3184d240a301d7b5a07bd627902c2",
+      "modified": "2026-11-30T08:51:31.123Z",
+      "read_at": "2026-11-30T20:41:33.633Z"
+    },
+    "docs/history/bench-engine-0.2.0.json": {
+      "sha256": "4fad27728de1caf94ca61be84e5c2bfcbe0e519dd68902c236699a0a8afafd86",
+      "modified": "2026-11-30T01:02:49.360Z",
+      "read_at": "2026-11-30T20:41:33.634Z"
+    },
+    "docs/history/bench-engine-0.1.0.json": {
+      "sha256": "328a847884bf64df17978afc59ec46b111c5618cf08a2dd043c099d89382d1fc",
+      "modified": "2026-11-29T21:09:17.610Z",
+      "read_at": "2026-11-30T20:41:33.635Z"
+    },
+    "data/corpus/manifest.json": {
+      "sha256": "0123b3add5012811229a604022e4406481ad76302a63e440f471a77a975d06b6",
+      "modified": "2026-11-29T18:55:53.732Z",
+      "read_at": "2026-11-30T20:41:33.635Z"
+    },
+    "harness/out/sigmahq_matches.json": {
+      "sha256": "362c7cacda0107ae78723aaae4773cc2c289320f2a9329341c0c943c09638fcc",
+      "modified": "2026-11-29T18:55:10.642Z",
+      "read_at": "2026-11-30T20:41:33.636Z"
+    },
+    "data/corpus-web/manifest.json": {
+      "sha256": "f533250aff0e18439ee768e7836be44f99771aa903c03cf16a645b35bc993301",
+      "modified": "2026-11-29T18:55:53.732Z",
+      "read_at": "2026-11-30T20:41:33.636Z"
+    },
+    "data/corpus/attacks/T1197__bitsadmin.jsonl": {
+      "sha256": "339e012a3211b51728106c426937308ce0b11f3216c25c272229087acf51f654",
+      "modified": "2026-11-29T18:55:52.392Z",
+      "read_at": "2026-11-30T20:41:33.636Z"
+    },
+    "engine/gate.config.json": {
+      "sha256": "c37e9ecd41471c090159b94f5a10b054c551c4423684d2b22bf12ffca11af485",
+      "modified": "2026-11-29T19:17:39.701Z",
+      "read_at": "2026-11-30T20:41:33.648Z"
+    },
+    "engine/out/match-sigmahq.json": {
+      "sha256": "f24cdc892fa23bba3fca0a625cdc39e53bd9fdafe05f1cfe8ced58586c1ee847",
+      "modified": "2026-11-30T08:53:46.248Z",
+      "read_at": "2026-11-30T20:41:33.648Z"
+    },
+    "python3 harness/compare.py harness/out/sigmahq_matches.json engine/out/match-sigmahq.json": {
+      "sha256": null,
+      "modified": null,
+      "read_at": "2026-11-30T20:41:33.667Z",
+      "exit": 1
+    },
+    "docs/key-moment/run.log": {
+      "sha256": "d12501f0d13a6931e52b87db2687477fbd7167d441c33585a9cae56cb54e1841",
+      "modified": "2026-11-30T19:04:57.551Z",
+      "read_at": "2026-11-30T20:41:33.668Z"
+    },
+    "docs/key-moment/events.jsonl": {
+      "sha256": "890380faf7c6b5afaf2ed21fed6dbc34a4c3e80ce9b79c30f7a0ef6d7768dd3a",
+      "modified": "2026-11-30T19:04:57.550Z",
+      "read_at": "2026-11-30T20:41:33.669Z"
+    },
+    "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json": {
+      "sha256": "55089624b74ea05a770cb11b36863e5a7c0166e87bd4d570ad5b87b954a28b5b",
+      "modified": "2026-11-30T19:04:57.541Z",
+      "read_at": "2026-11-30T20:41:33.669Z"
+    },
+    "harness/export/out/parity.json": {
+      "sha256": "fe5dc3dfbf4a1b8c0778245be7b4b1d203cadf2957d19ec70f0f2973fa40fdfb",
+      "modified": "2026-11-30T07:48:34.703Z",
+      "read_at": "2026-11-30T20:41:33.671Z"
+    },
+    "site/public/CREDITS.txt": {
+      "sha256": "d989b16f07eca17023b79cde490e317d59963160bf19796a8cd56312b2939d2d",
+      "modified": "2026-11-29T18:50:33.498Z",
+      "read_at": "2026-11-30T20:41:33.674Z"
+    },
+    "docs/history/bench-engine-0.3.0.json": {
+      "sha256": "ce945ecb42473c16e544ee2db86fb2a6faa58b1c8d8887d267687b2430c03308",
+      "modified": "2026-11-30T01:02:49.376Z",
+      "read_at": "2026-11-30T20:41:33.675Z"
+    },
+    "docs/history/bench-engine-0.4.0.json": {
+      "sha256": "2a01fae46a3c09b3d0e22c81e3a613d02bf17a12ff9d1e2d9455408a61d7fb04",
+      "modified": "2026-11-30T01:33:09.716Z",
+      "read_at": "2026-11-30T20:41:33.676Z"
+    },
+    "docs/history/bench-engine-0.4.1.json": {
+      "sha256": "9a86de58632949bbd0783f87f766485a3c6c528d0262c863db0e1950a2bb5b8f",
+      "modified": "2026-11-30T02:43:52.115Z",
+      "read_at": "2026-11-30T20:41:33.678Z"
+    },
+    "docs/history/bench-engine-0.4.2.json": {
+      "sha256": "32b15786aab629f05dbf28b039e63e28749154e12124c24449caa34f9f072e6a",
+      "modified": "2026-11-30T19:04:53.672Z",
+      "read_at": "2026-11-30T20:41:33.679Z"
+    },
+    "engine/package-lock.json": {
+      "sha256": "14170176cce0dfb487cfb0a32ec3da9a3feb0844f92c984489ba0b2c7f9b0272",
+      "modified": "2026-11-30T03:24:53.432Z",
+      "read_at": "2026-11-30T20:41:33.682Z"
+    },
+    "server/package-lock.json": {
+      "sha256": "1a14e2db2dded27ed5d1a1d6b80e5d6558b2c658aebcad0dc6c4d0d29e679de0",
+      "modified": "2026-11-30T12:25:40.824Z",
+      "read_at": "2026-11-30T20:41:33.682Z"
+    },
+    "mcp/package-lock.json": {
+      "sha256": "2b8be723649b298b4f02bd105982985063ce173d6116efeaf2d66de97d1599f0",
+      "modified": "2026-11-30T07:12:07.691Z",
+      "read_at": "2026-11-30T20:41:33.683Z"
+    },
+    "site/package-lock.json": {
+      "sha256": "8f2a54cff2cc01d70f551c4d499cdf028ef6bdd36ffcd84889ec68360784245d",
+      "modified": "2026-11-29T18:41:38.560Z",
+      "read_at": "2026-11-30T20:41:33.684Z"
+    },
+    "console/package-lock.json": {
+      "sha256": "cfde13be5b12fd48c1faaefbad45faba226770168319e5be98a52cb17107121d",
+      "modified": "2026-11-30T12:25:42.317Z",
+      "read_at": "2026-11-30T20:41:33.684Z"
+    },
+    "transparency/package-lock.json": {
+      "sha256": "fa3f2bdcbe25af048295d2398a3c92f3b51b4057109e7d3964855fc233de2aec",
+      "modified": "2026-11-30T06:26:05.802Z",
+      "read_at": "2026-11-30T20:41:33.685Z"
+    },
+    "harness/uv.lock": {
+      "sha256": "2541787b0e47a72f1b3fe1eddd220bdae8669863a437d1cb07ee404a598feb8f",
+      "modified": "2026-11-29T18:40:03.430Z",
+      "read_at": "2026-11-30T20:41:33.686Z"
+    },
+    "data/uv.lock": {
+      "sha256": "aa0433981e35a96c8fad92bf3ceac739957ee5410709f80be58de70311e63ac4",
+      "modified": "2026-11-29T18:40:00.302Z",
+      "read_at": "2026-11-30T20:41:33.686Z"
+    },
+    "harness/export/uv.lock": {
+      "sha256": "3e2398e808852e5319b40c8b9ace234c9b5e3ee8ce3cb3da5fcbaf8132b45b5a",
+      "modified": "2026-11-30T06:24:49.725Z",
+      "read_at": "2026-11-30T20:41:33.686Z"
+    }
+  },
+  "values": {
+    "bench.engine": {
+      "value": "mithridate-engine 0.4.2",
+      "raw": "mithridate-engine 0.4.2",
+      "meaning": "engine that produced the benchmark",
+      "source": "engine/out/bench.json",
+      "path": "summary.engine",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.version": {
+      "value": "0.4.2",
+      "raw": "0.4.2",
+      "meaning": "engine version of the benchmark",
+      "source": "engine/out/bench.json",
+      "path": "summary.engine, version only",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "bench.seed": {
+      "value": "1",
+      "raw": 1,
+      "meaning": "response seed",
+      "source": "engine/out/bench.json",
+      "path": "summary.seed",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.generated": {
+      "value": "30 November 2026, 08:53 UTC",
+      "raw": "2026-11-30T08:53:04.802Z",
+      "meaning": "time the benchmark was generated",
+      "source": "engine/out/bench.json",
+      "path": "summary.generatedAt",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.files": {
+      "value": "28",
+      "raw": 28,
+      "meaning": "attack files",
+      "source": "engine/out/bench.json",
+      "path": "summary.files",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.attack_events": {
+      "value": "366",
+      "raw": 366,
+      "meaning": "attack events",
+      "source": "engine/out/bench.json",
+      "path": "summary.attackEvents",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.known_files": {
+      "value": "15",
+      "raw": 15,
+      "meaning": "files SigmaHQ already catches in full",
+      "source": "engine/out/bench.json",
+      "path": "summary.verdicts.known",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.known_fresh_tested": {
+      "value": "772",
+      "raw": 772,
+      "meaning": "fresh variants tested on those files",
+      "source": "engine/out/bench.json",
+      "path": "summary.freshVariantsKnownRows.ours.tested",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.known_fresh_ours_caught": {
+      "value": "737",
+      "raw": 737,
+      "meaning": "of those, caught by the rule bred for comparison",
+      "source": "engine/out/bench.json",
+      "path": "summary.freshVariantsKnownRows.ours.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.known_fresh_ours_pct": {
+      "value": "95%",
+      "raw": 0.9546632124352331,
+      "meaning": "its recall",
+      "source": "engine/out/bench.json",
+      "path": "summary.freshVariantsKnownRows.ours.recall",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.known_fresh_sigmahq_caught": {
+      "value": "768",
+      "raw": 768,
+      "meaning": "the same variants caught by any SigmaHQ rule",
+      "source": "engine/out/bench.json",
+      "path": "summary.freshVariantsKnownRows.sigmahqAny.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.known_fresh_sigmahq_pct": {
+      "value": "99%",
+      "raw": 0.9948186528497409,
+      "meaning": "SigmaHQ's recall on them",
+      "source": "engine/out/bench.json",
+      "path": "summary.freshVariantsKnownRows.sigmahqAny.recall",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.known_fresh_sigmahq_med_caught": {
+      "value": "759",
+      "raw": 759,
+      "meaning": "the same variants caught by SigmaHQ medium-and-above rules",
+      "source": "engine/out/bench.json",
+      "path": "summary.freshVariantsKnownRows.sigmahqMediumPlus.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.known_ours_better": {
+      "value": "1",
+      "raw": 1,
+      "meaning": "known files where Mithridate caught more",
+      "source": "engine/out/bench.json",
+      "path": "summary.perFileComparison.knownRows.oursBetter",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.known_ties": {
+      "value": "10",
+      "raw": 10,
+      "meaning": "known files with equal counts",
+      "source": "engine/out/bench.json",
+      "path": "summary.perFileComparison.knownRows.ties",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.known_sigmahq_better": {
+      "value": "4",
+      "raw": 4,
+      "meaning": "known files where SigmaHQ caught more",
+      "source": "engine/out/bench.json",
+      "path": "summary.perFileComparison.knownRows.sigmahqBetter",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "bench.known_norule": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "known files where no rule was bred for comparison",
+      "source": "engine/out/bench.json",
+      "path": "summary.perFileComparison.knownRows.noRule",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "cmp.like_for_like": {
+      "value": "SigmaHQ wins on recall",
+      "raw": "SigmaHQ wins on recall",
+      "meaning": "who wins on like-for-like recall, in words",
+      "source": "engine/out/bench.json",
+      "path": "summary.freshVariantsKnownRows.sigmahqAny.caught against .ours.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "bench.gap_files": {
+      "value": "13",
+      "raw": 13,
+      "meaning": "files where SigmaHQ misses at least one original event",
+      "source": "engine/out/bench.json",
+      "path": "count of rows[?verdict!='known']",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.gap_fresh_tested": {
+      "value": "526",
+      "raw": 526,
+      "meaning": "fresh variants tested on those files",
+      "source": "engine/out/bench.json",
+      "path": "sum of rows[?verdict!='known'].ours.tested",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.gap_fresh_ours_caught": {
+      "value": "524",
+      "raw": 524,
+      "meaning": "of those, caught by Mithridate's bred rule",
+      "source": "engine/out/bench.json",
+      "path": "sum of rows[?verdict!='known'].ours.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.gap_fresh_sigmahq_caught": {
+      "value": "173",
+      "raw": 173,
+      "meaning": "of the same variants, caught by any SigmaHQ rule",
+      "source": "engine/out/bench.json",
+      "path": "sum of rows[?verdict!='known'].sigmahqAny.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.gap_fresh_ours_pct": {
+      "value": "99.6%",
+      "raw": 0.9961977186311787,
+      "meaning": "Mithridate's recall on them",
+      "source": "engine/out/bench.json",
+      "path": "sum of rows[?verdict!='known'].ours.caught / sum of .ours.tested",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.gap_fresh_sigmahq_pct": {
+      "value": "33%",
+      "raw": 0.3288973384030418,
+      "meaning": "SigmaHQ's recall on them",
+      "source": "engine/out/bench.json",
+      "path": "sum of rows[?verdict!='known'].sigmahqAny.caught / sum of .ours.tested",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.gap_ours_better": {
+      "value": "11",
+      "raw": 11,
+      "meaning": "gap files where Mithridate caught more",
+      "source": "engine/out/bench.json",
+      "path": "summary.perFileComparison.gapRows.oursBetter",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.gap_ties": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "gap files with equal counts",
+      "source": "engine/out/bench.json",
+      "path": "summary.perFileComparison.gapRows.ties",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.gap_sigmahq_better": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "gap files where SigmaHQ caught more",
+      "source": "engine/out/bench.json",
+      "path": "summary.perFileComparison.gapRows.sigmahqBetter",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "bench.gap_norule": {
+      "value": "2",
+      "raw": 2,
+      "meaning": "gap files with no released rule",
+      "source": "engine/out/bench.json",
+      "path": "summary.perFileComparison.gapRows.noRule",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "norule.count": {
+      "value": "2",
+      "raw": 2,
+      "meaning": "attack files for which no rule was bred",
+      "source": "engine/out/bench.json",
+      "path": "count of rows[?!rule]",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "norule.files": {
+      "value": "`T1548.002__otrf-fodhelper` and `T1548.002__uac-bypass-fodhelper-eventvwr`",
+      "raw": "`T1548.002__otrf-fodhelper` and `T1548.002__uac-bypass-fodhelper-eventvwr`",
+      "meaning": "those files, by technique and name",
+      "source": "engine/out/bench.json",
+      "path": "rows[?!rule].file, joined",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "tree.gap_total": {
+      "value": "165",
+      "raw": 165,
+      "meaning": "process trees in the gap files",
+      "source": "engine/out/bench.json",
+      "path": "summary.trees.gapTrees.total",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "tree.gap_sigmahq": {
+      "value": "140",
+      "raw": 140,
+      "meaning": "of those, trees SigmaHQ catches somewhere",
+      "source": "engine/out/bench.json",
+      "path": "summary.trees.gapTrees.sigmahq",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "tree.gap_union": {
+      "value": "150",
+      "raw": 150,
+      "meaning": "of those, trees SigmaHQ or a released Mithridate rule catches",
+      "source": "engine/out/bench.json",
+      "path": "summary.trees.gapTrees.union",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "gen.b_caught": {
+      "value": "74",
+      "raw": 74,
+      "meaning": "report half: other-file events caught",
+      "source": "engine/out/bench.json",
+      "path": "summary.generalisationByHalf[half=='B'].allRules.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "gen.b_total": {
+      "value": "509",
+      "raw": 509,
+      "meaning": "report half: other-file events",
+      "source": "engine/out/bench.json",
+      "path": "summary.generalisationByHalf[half=='B'].allRules.total",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "gen.b_pct": {
+      "value": "14.5%",
+      "raw": 0.14538310412573674,
+      "meaning": "report half: share caught",
+      "source": "engine/out/bench.json",
+      "path": "summary.generalisationByHalf[half=='B'].allRules.caught / .total",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "gen.a_caught": {
+      "value": "2",
+      "raw": 2,
+      "meaning": "tuning half: other-file events caught",
+      "source": "engine/out/bench.json",
+      "path": "summary.generalisationByHalf[half=='A'].allRules.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "gen.a_total": {
+      "value": "49",
+      "raw": 49,
+      "meaning": "tuning half: other-file events",
+      "source": "engine/out/bench.json",
+      "path": "summary.generalisationByHalf[half=='A'].allRules.total",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "holdout.released_rules": {
+      "value": "11",
+      "raw": 11,
+      "meaning": "rules released to shadow",
+      "source": "engine/out/bench.json",
+      "path": "summary.headline.holdout.oursReleased.rules",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "holdout.released_hits": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "holdout events hit by them",
+      "source": "engine/out/bench.json",
+      "path": "summary.headline.holdout.oursReleased.hits",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "holdout.bred_rules": {
+      "value": "26",
+      "raw": 26,
+      "meaning": "all bred rules, rejected ones included",
+      "source": "engine/out/bench.json",
+      "path": "summary.headline.holdout.oursAllBred.rules",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "holdout.bred_hits": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "holdout events hit by them",
+      "source": "engine/out/bench.json",
+      "path": "summary.headline.holdout.oursAllBred.hits",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "holdout.comparison_rules": {
+      "value": "15",
+      "raw": 15,
+      "meaning": "rules bred only for comparison, on files SigmaHQ already catches",
+      "source": "engine/out/bench.json",
+      "path": "count of rows[?verdict=='known' && rule]",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "reject.with_rule": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "rejected responses (first and later antigen groups) that carried a rule",
+      "source": "engine/out/bench.json",
+      "path": "count of rows[?verdict=='reject' && rule] plus rows[].groups[?group>0 && verdict=='reject' && rule]",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "cmp.slipped": {
+      "value": "4",
+      "raw": 4,
+      "meaning": "like-for-like fresh variants that no SigmaHQ rule caught",
+      "source": "engine/out/bench.json",
+      "path": "sum of rows[?verdict=='known'].sigmahqMissedVariants",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "variant.rule_cell": {
+      "value": "`CommandLine\\|contains: /transfer` and (`OriginalFileName: bitsadmin.exe` or `CommandLine\\|contains: bitsadmin`)",
+      "raw": "`CommandLine\\|contains: /transfer` and (`OriginalFileName: bitsadmin.exe` or `CommandLine\\|contains: bitsadmin`)",
+      "meaning": "the rule bred from the slipped variant, escaped for a table cell",
+      "source": "engine/out/bench.json",
+      "path": "rows[?variant][0].variant.rule, detection block",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "ho.released_caught": {
+      "value": "132",
+      "raw": 132,
+      "meaning": "held-out family variants caught by the released rules",
+      "source": "engine/out/bench.json",
+      "path": "sum of rows[?verdict=='shadow'].heldOutOurs.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "ho.released_tested": {
+      "value": "132",
+      "raw": 132,
+      "meaning": "held-out family variants on the files with a released rule",
+      "source": "engine/out/bench.json",
+      "path": "sum of rows[?verdict=='shadow'].heldOutOurs.tested",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "ho.known_caught": {
+      "value": "139",
+      "raw": 139,
+      "meaning": "held-out family variants caught by the comparison rules",
+      "source": "engine/out/bench.json",
+      "path": "sum of rows[?verdict=='known'].heldOutOurs.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "ho.known_tested": {
+      "value": "169",
+      "raw": 169,
+      "meaning": "held-out family variants on the like-for-like files",
+      "source": "engine/out/bench.json",
+      "path": "sum of rows[?verdict=='known'].heldOutOurs.tested",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "ho.known_sigmahq": {
+      "value": "167",
+      "raw": 167,
+      "meaning": "of those, caught by SigmaHQ",
+      "source": "engine/out/bench.json",
+      "path": "sum of rows[?verdict=='known'].heldOutSigmahq.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "grp.multi": {
+      "value": "15",
+      "raw": 15,
+      "meaning": "attack files with more than one antigen group",
+      "source": "engine/out/bench.json",
+      "path": "summary.groups.filesWithMoreThanOneGroup",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "grp.later": {
+      "value": "56",
+      "raw": 56,
+      "meaning": "antigen groups bred beyond the first, all files",
+      "source": "engine/out/bench.json",
+      "path": "summary.groups.laterGroups",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "grp.later_shadow": {
+      "value": "24",
+      "raw": 24,
+      "meaning": "of those, released to shadow",
+      "source": "engine/out/bench.json",
+      "path": "summary.groups.laterShadow",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "grp.later_reject": {
+      "value": "14",
+      "raw": 14,
+      "meaning": "of those, rejected",
+      "source": "engine/out/bench.json",
+      "path": "summary.groups.laterReject",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "grp.later_known": {
+      "value": "18",
+      "raw": 18,
+      "meaning": "of those, already caught by SigmaHQ",
+      "source": "engine/out/bench.json",
+      "path": "summary.groups.laterKnown",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "grp.later_released_holdout": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "holdout hits of the later groups' released rules",
+      "source": "engine/out/bench.json",
+      "path": "summary.groups.laterReleasedHoldoutHits",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "grp.uncovered": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "events left past the cap of groups",
+      "source": "engine/out/bench.json",
+      "path": "summary.groups.uncoveredEvents",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "ra.single": {
+      "value": "190",
+      "raw": 190,
+      "meaning": "single quote-pair placements tested",
+      "source": "engine/out/bench.json",
+      "path": "summary.reviewAttacks.siblings[label~'every placement of one quote pair'].variants",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "ra.single_v1": {
+      "value": "146",
+      "raw": 146,
+      "meaning": "of those, caught by rule v1",
+      "source": "engine/out/bench.json",
+      "path": "summary.reviewAttacks.siblings[...one quote pair].v1",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "ra.single_v2": {
+      "value": "190",
+      "raw": 190,
+      "meaning": "of those, caught by rule v2",
+      "source": "engine/out/bench.json",
+      "path": "summary.reviewAttacks.siblings[...one quote pair].v2",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "ra.single_sigmahq": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "of those, caught by SigmaHQ",
+      "source": "engine/out/bench.json",
+      "path": "summary.reviewAttacks.siblings[...one quote pair].sigmahq",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "ra.family": {
+      "value": "200",
+      "raw": 200,
+      "meaning": "quote-family variants tested",
+      "source": "engine/out/bench.json",
+      "path": "summary.reviewAttacks.siblings[label~'quote family variants'].variants",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "ra.family_v1": {
+      "value": "140",
+      "raw": 140,
+      "meaning": "of those, caught by rule v1",
+      "source": "engine/out/bench.json",
+      "path": "summary.reviewAttacks.siblings[...quote family].v1",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "ra.family_v2": {
+      "value": "200",
+      "raw": 200,
+      "meaning": "of those, caught by rule v2",
+      "source": "engine/out/bench.json",
+      "path": "summary.reviewAttacks.siblings[...quote family].v2",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "ra.family_sigmahq": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "of those, caught by SigmaHQ",
+      "source": "engine/out/bench.json",
+      "path": "summary.reviewAttacks.siblings[...quote family].sigmahq",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "ra.train": {
+      "value": "16",
+      "raw": 16,
+      "meaning": "quote variants the dose trained on",
+      "source": "engine/out/bench.json",
+      "path": "summary.reviewAttacks.dose.learnedTrainingVariants",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "fam.count": {
+      "value": "11",
+      "raw": 11,
+      "meaning": "mutation families",
+      "source": "engine/out/bench/certificates/T1197__bitsadmin.json",
+      "path": "body.metrics.mutants.perFamily.length",
+      "read_at": "2026-11-30T20:41:33.633Z",
+      "in_readme": true
+    },
+    "policy.entries": {
+      "value": "28",
+      "raw": 28,
+      "meaning": "entries in the atom policy",
+      "source": "engine/out/bench.json",
+      "path": "summary.policy.entries.length",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.fresh_ours_caught": {
+      "value": "1,261",
+      "raw": 1261,
+      "meaning": "fresh variants caught, all files",
+      "source": "engine/out/bench.json",
+      "path": "summary.freshVariants.ours.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "bench.fresh_tested": {
+      "value": "1,298",
+      "raw": 1298,
+      "meaning": "fresh variants tested, all files",
+      "source": "engine/out/bench.json",
+      "path": "summary.freshVariants.ours.tested",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "bench.fresh_ours_pct": {
+      "value": "97%",
+      "raw": 0.9714946070878274,
+      "meaning": "recall on them",
+      "source": "engine/out/bench.json",
+      "path": "summary.freshVariants.ours.recall",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "bench.heldout_tested": {
+      "value": "301",
+      "raw": 301,
+      "meaning": "variants from the family each rule never trained on",
+      "source": "engine/out/bench.json",
+      "path": "summary.heldOutFamily.ours.tested",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.heldout_ours_caught": {
+      "value": "271",
+      "raw": 271,
+      "meaning": "of those, caught by Mithridate",
+      "source": "engine/out/bench.json",
+      "path": "summary.heldOutFamily.ours.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "bench.heldout_ours_pct": {
+      "value": "90%",
+      "raw": 0.9003322259136213,
+      "meaning": "Mithridate's recall on them",
+      "source": "engine/out/bench.json",
+      "path": "summary.heldOutFamily.ours.recall",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.heldout_sigmahq_pct": {
+      "value": "91%",
+      "raw": 0.9136212624584718,
+      "meaning": "SigmaHQ's recall on the same variants",
+      "source": "engine/out/bench.json",
+      "path": "summary.heldOutFamily.sigmahqAny.recall",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.holdout_events": {
+      "value": "6,313",
+      "raw": 6313,
+      "meaning": "unique benign holdout events",
+      "source": "engine/out/bench.json",
+      "path": "summary.holdout.events",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.holdout_ours_hits": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "hits by all bred rules together",
+      "source": "engine/out/bench.json",
+      "path": "summary.holdout.oursTotalHits",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "bench.holdout_shadow_hits": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "hits by the rules released to shadow",
+      "source": "engine/out/bench.json",
+      "path": "sum of rows[?verdict=='shadow'].holdoutOurs.hits",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "bench.holdout_sigmahq_any": {
+      "value": "236",
+      "raw": 236,
+      "meaning": "holdout events hit by any SigmaHQ rule",
+      "source": "engine/out/bench.json",
+      "path": "summary.holdout.sigmahqAnyRuleUniqueEventsHit",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.holdout_sigmahq_medium_plus": {
+      "value": "30",
+      "raw": 30,
+      "meaning": "holdout events hit by SigmaHQ rules at medium level or higher",
+      "source": "engine/out/bench.json",
+      "path": "summary.holdout.sigmahqMediumPlusUniqueEventsHit",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.verdict_known": {
+      "value": "15",
+      "raw": 15,
+      "meaning": "files left alone because SigmaHQ already catches them",
+      "source": "engine/out/bench.json",
+      "path": "summary.verdicts.known",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.verdict_shadow": {
+      "value": "11",
+      "raw": 11,
+      "meaning": "files whose rule was released to shadow",
+      "source": "engine/out/bench.json",
+      "path": "summary.verdicts.shadow",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.verdict_reject": {
+      "value": "2",
+      "raw": 2,
+      "meaning": "files whose rule the gate rejected",
+      "source": "engine/out/bench.json",
+      "path": "summary.verdicts.reject",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.variant_tested": {
+      "value": "57",
+      "raw": 57,
+      "meaning": "further variants tested on the rule bred from it",
+      "source": "engine/out/bench.json",
+      "path": "rows[?variant][0].variant.ours.tested",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.variant_ours_caught": {
+      "value": "56",
+      "raw": 56,
+      "meaning": "of those, caught by that rule",
+      "source": "engine/out/bench.json",
+      "path": "rows[?variant][0].variant.ours.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.variant_sigmahq_caught": {
+      "value": "9",
+      "raw": 9,
+      "meaning": "of the same variants, caught by SigmaHQ",
+      "source": "engine/out/bench.json",
+      "path": "rows[?variant][0].variant.sigmahqAny.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.context_ms": {
+      "value": "1,010",
+      "raw": 1010,
+      "meaning": "one-time setup: baseline fit and ruleset compile",
+      "source": "engine/out/bench.json",
+      "path": "summary.timing.contextMs",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.median_response_ms": {
+      "value": "777",
+      "raw": 777,
+      "meaning": "median time of one response",
+      "source": "engine/out/bench.json",
+      "path": "summary.timing.medianResponseMs",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.total_s": {
+      "value": "119.9",
+      "raw": 119942,
+      "meaning": "whole benchmark, seconds",
+      "source": "engine/out/bench.json",
+      "path": "summary.timing.totalMs / 1000",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.second_sample_caught": {
+      "value": "76",
+      "raw": 76,
+      "meaning": "events of other files of the same technique caught",
+      "source": "engine/out/bench.json",
+      "path": "summary.secondSample.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.second_sample_events": {
+      "value": "558",
+      "raw": 558,
+      "meaning": "events of other files of the same technique",
+      "source": "engine/out/bench.json",
+      "path": "summary.secondSample.events",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.second_sample_pct1": {
+      "value": "13.6%",
+      "raw": 0.13620071684587814,
+      "meaning": "share caught",
+      "source": "engine/out/bench.json",
+      "path": "summary.secondSample.caught / summary.secondSample.events",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "bench.second_same_program_caught": {
+      "value": "46",
+      "raw": 46,
+      "meaning": "of those from the same program, caught",
+      "source": "engine/out/bench.json",
+      "path": "summary.secondSample.sameProgramCaught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "bench.second_same_program_events": {
+      "value": "301",
+      "raw": 301,
+      "meaning": "events from the same program",
+      "source": "engine/out/bench.json",
+      "path": "summary.secondSample.sameProgramEvents",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "bench.innate_flagged": {
+      "value": "124",
+      "raw": 124,
+      "meaning": "attack events the default novelty model flags at a 1% benign rate",
+      "source": "engine/out/bench.json",
+      "path": "summary.innateFlagged",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "innate.events_a": {
+      "value": "90",
+      "raw": 90,
+      "meaning": "attack events in half A (tuning)",
+      "source": "engine/out/bench.json",
+      "path": "summary.innate.split.eventsA",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "innate.events_b": {
+      "value": "276",
+      "raw": 276,
+      "meaning": "attack events in half B (report)",
+      "source": "engine/out/bench.json",
+      "path": "summary.innate.split.eventsB",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "innate.v3_all_1": {
+      "value": "124",
+      "raw": 124,
+      "meaning": "default model, all attack events flagged at 1%",
+      "source": "engine/out/bench.json",
+      "path": "summary.innate.curves[label==chosen].points[alpha==0.01].all.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "innate.v3_b_1": {
+      "value": "98",
+      "raw": 98,
+      "meaning": "default model, half B flagged at 1%",
+      "source": "engine/out/bench.json",
+      "path": "summary.innate.curves[label==chosen].points[alpha==0.01].halfB.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "innate.missed_total": {
+      "value": "79",
+      "raw": 79,
+      "meaning": "attack events no SigmaHQ rule catches",
+      "source": "engine/out/bench.json",
+      "path": "summary.innate.curves[label==chosen].points[alpha==0.01].sigmahqMissed.total",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "innate.v3_missed_1": {
+      "value": "2",
+      "raw": 2,
+      "meaning": "default model, SigmaHQ-missed events flagged at 1%",
+      "source": "engine/out/bench.json",
+      "path": "summary.innate.curves[label==chosen].points[alpha==0.01].sigmahqMissed.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "innate.v3_missed_5": {
+      "value": "49",
+      "raw": 49,
+      "meaning": "default model, SigmaHQ-missed events flagged at 5%",
+      "source": "engine/out/bench.json",
+      "path": "summary.innate.curves[label==chosen].points[alpha==0.05].sigmahqMissed.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "innate.v2_missed_1": {
+      "value": "4",
+      "raw": 4,
+      "meaning": "engine 0.1.0 model, SigmaHQ-missed events flagged at 1%",
+      "source": "engine/out/bench.json",
+      "path": "summary.innate.curves[label=='v2 (engine 0.1.0)'].points[alpha==0.01].sigmahqMissed.caught",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "innate.v3_holdout_1": {
+      "value": "1.8%",
+      "raw": 0.017899572311104072,
+      "meaning": "default model, holdout flag rate at 1%",
+      "source": "engine/out/bench.json",
+      "path": "summary.innate.curves[label==chosen].points[alpha==0.01].holdout.caught / .holdout.total",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "sec.steps": {
+      "value": "11",
+      "raw": 11,
+      "meaning": "secondary-response steps",
+      "source": "engine/out/bench.json",
+      "path": "summary.secondaryResponse.steps",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "sec.both": {
+      "value": "1",
+      "raw": 1,
+      "meaning": "steps where both responses found a complete rule",
+      "source": "engine/out/bench.json",
+      "path": "summary.secondaryResponse.bothMatured",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "sec.secondary_only": {
+      "value": "10",
+      "raw": 10,
+      "meaning": "steps where only the memory-started response did",
+      "source": "engine/out/bench.json",
+      "path": "summary.secondaryResponse.secondaryOnly",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "sec.naive_only": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "steps where only the control did",
+      "source": "engine/out/bench.json",
+      "path": "summary.secondaryResponse.naiveOnly",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "sec.gen_tie": {
+      "value": "1",
+      "raw": 1,
+      "meaning": "steps where both needed the same number of generations",
+      "source": "engine/out/bench.json",
+      "path": "summary.secondaryResponse.generations.tie",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "sec.sel_secondary": {
+      "value": "11",
+      "raw": 11,
+      "meaning": "median selection time, memory-started (ms)",
+      "source": "engine/out/bench.json",
+      "path": "summary.secondaryResponse.selectionMs.secondaryMedian",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "sec.sel_naive": {
+      "value": "10",
+      "raw": 10,
+      "meaning": "median selection time, control (ms)",
+      "source": "engine/out/bench.json",
+      "path": "summary.secondaryResponse.selectionMs.naiveMedian",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "exp.techniques": {
+      "value": "9",
+      "raw": 9,
+      "meaning": "techniques with more than one file",
+      "source": "engine/out/bench.json",
+      "path": "count of summary.exposureSummary",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "exp.all_detected": {
+      "value": "7",
+      "raw": 7,
+      "meaning": "techniques where every file ended up detected",
+      "source": "engine/out/bench.json",
+      "path": "count of summary.exposureSummary[?finalFilesDetected==files]",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "exp.oos_files": {
+      "value": "12",
+      "raw": 12,
+      "meaning": "files tested before their own exposure",
+      "source": "engine/out/bench.json",
+      "path": "sum of summary.exposureSummary[].outOfSample.files",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "exp.oos_detected": {
+      "value": "1",
+      "raw": 1,
+      "meaning": "of those, already detected by the memory of earlier files",
+      "source": "engine/out/bench.json",
+      "path": "sum of summary.exposureSummary[].outOfSample.detected",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "exp.self_hits_max": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "most benign training events any remembered rule fired on",
+      "source": "engine/out/bench.json",
+      "path": "max of summary.exposureSummary[].selfHitsMax",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "dose.variants": {
+      "value": "445",
+      "raw": 445,
+      "meaning": "fresh command-line-only variants replayed through evaluateVariant",
+      "source": "engine/out/bench.json",
+      "path": "summary.dose.variants",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "dose.agreement": {
+      "value": "445",
+      "raw": 445,
+      "meaning": "times it agreed with the full rule test",
+      "source": "engine/out/bench.json",
+      "path": "summary.dose.agreement",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "dose.warm_median": {
+      "value": "0.51",
+      "raw": 0.505,
+      "meaning": "median warm time per variant (ms)",
+      "source": "engine/out/bench.json",
+      "path": "summary.dose.warmMs.median",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "dose.warm_p95": {
+      "value": "2.37",
+      "raw": 2.368,
+      "meaning": "95th percentile warm time (ms)",
+      "source": "engine/out/bench.json",
+      "path": "summary.dose.warmMs.p95",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "dose.cold_median": {
+      "value": "0.91",
+      "raw": 0.913,
+      "meaning": "median first call per rule (ms)",
+      "source": "engine/out/bench.json",
+      "path": "summary.dose.coldMs.median",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    },
+    "rules.bred_parent": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "bred rules with a ParentImage condition",
+      "source": "engine/out/bench.json",
+      "path": "count of rows[?rule] whose rule names ParentImage",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "rules.bred_harness": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "bred rules containing a test-harness string",
+      "source": "engine/out/bench.json",
+      "path": "count of rows[?rule] whose rule matches /atomics|AtomicRedTeam|Invoke-AtomicTest|redcanaryco|'Hello'|'World'/i",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "rules.exp_rules": {
+      "value": "20",
+      "raw": 20,
+      "meaning": "rules remembered or rejected across the exposure curves",
+      "source": "engine/out/bench.json",
+      "path": "count of summary.exposureCurves[].steps[].yaml and .rejectedYaml",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "rules.exp_flagged": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "of those, rules with a harness string or a ParentImage condition",
+      "source": "engine/out/bench.json",
+      "path": "count of those matching /atomics|AtomicRedTeam|Invoke-AtomicTest|redcanaryco|'Hello'|'World'/i or ParentImage",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "drop.obf": {
+      "value": "17",
+      "raw": 17,
+      "meaning": "other-file events lost by the obfuscated-powershell rule between 0.1.0 and 0.2.0",
+      "source": "docs/history/bench-engine-0.2.0.json",
+      "path": "0.1.0 rows[?file=='T1059.001__obfuscated-powershell.jsonl'].secondSample.caught minus the same in docs/history/bench-engine-0.2.0.json",
+      "read_at": "2026-11-30T20:41:33.634Z",
+      "in_readme": false
+    },
+    "drop.total": {
+      "value": "18",
+      "raw": 18,
+      "meaning": "other-file events lost between 0.1.0 and 0.2.0",
+      "source": "docs/history/bench-engine-0.2.0.json",
+      "path": "0.1.0 summary.secondSample.caught minus 0.2.0 summary.secondSample.caught",
+      "read_at": "2026-11-30T20:41:33.634Z",
+      "in_readme": false
+    },
+    "manifest.benign_train": {
+      "value": "6,141",
+      "raw": 6141,
+      "meaning": "benign training events (self)",
+      "source": "data/corpus/manifest.json",
+      "path": "totals.benign_train",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": true
+    },
+    "manifest.benign_holdout": {
+      "value": "6,313",
+      "raw": 6313,
+      "meaning": "benign held-out events",
+      "source": "data/corpus/manifest.json",
+      "path": "totals.benign_holdout",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": true
+    },
+    "manifest.train_hosts": {
+      "value": "4",
+      "raw": 4,
+      "meaning": "lab hosts in the training baseline",
+      "source": "data/corpus/manifest.json",
+      "path": "count of benign_stats[?split=='train']",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": true
+    },
+    "manifest.holdout_hosts": {
+      "value": "3",
+      "raw": 3,
+      "meaning": "lab hosts held out",
+      "source": "data/corpus/manifest.json",
+      "path": "count of benign_stats[?split=='holdout']",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": true
+    },
+    "manifest.all_hosts": {
+      "value": "7",
+      "raw": 7,
+      "meaning": "lab hosts in all",
+      "source": "data/corpus/manifest.json",
+      "path": "count of benign_stats",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": true
+    },
+    "manifest.attack_files": {
+      "value": "28",
+      "raw": 28,
+      "meaning": "attack files",
+      "source": "data/corpus/manifest.json",
+      "path": "totals.attack_files",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": false
+    },
+    "manifest.attack_events": {
+      "value": "366",
+      "raw": 366,
+      "meaning": "attack events",
+      "source": "data/corpus/manifest.json",
+      "path": "totals.attack_events",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": true
+    },
+    "manifest.techniques": {
+      "value": "16",
+      "raw": 16,
+      "meaning": "ATT&CK techniques",
+      "source": "data/corpus/manifest.json",
+      "path": "totals.attack_techniques.length",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": true
+    },
+    "manifest.rules": {
+      "value": "1,193",
+      "raw": 1193,
+      "meaning": "SigmaHQ process-creation rules",
+      "source": "data/corpus/manifest.json",
+      "path": "rules.count",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": true
+    },
+    "manifest.rules_commit": {
+      "value": "ddf1d4f",
+      "raw": "ddf1d4f",
+      "meaning": "SigmaHQ commit",
+      "source": "data/corpus/manifest.json",
+      "path": "rules.commit, first 7 characters",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": true
+    },
+    "manifest.splunk_events": {
+      "value": "356",
+      "raw": 356,
+      "meaning": "attack events from splunk/attack_data",
+      "source": "data/corpus/manifest.json",
+      "path": "sum of files[attacks/*, source_id splunk:*].events",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": true
+    },
+    "manifest.splunk_files": {
+      "value": "19",
+      "raw": 19,
+      "meaning": "attack files from splunk/attack_data",
+      "source": "data/corpus/manifest.json",
+      "path": "count of files[attacks/*, source_id splunk:*]",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": true
+    },
+    "manifest.otrf_events": {
+      "value": "10",
+      "raw": 10,
+      "meaning": "attack events from OTRF Security-Datasets",
+      "source": "data/corpus/manifest.json",
+      "path": "sum of files[attacks/*, source_id otrf:*].events",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": true
+    },
+    "manifest.otrf_files": {
+      "value": "9",
+      "raw": 9,
+      "meaning": "attack files from OTRF Security-Datasets",
+      "source": "data/corpus/manifest.json",
+      "path": "count of files[attacks/*, source_id otrf:*]",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": true
+    },
+    "manifest.sigmahq_caught": {
+      "value": "287",
+      "raw": 287,
+      "meaning": "original attack events any SigmaHQ rule catches",
+      "source": "harness/out/sigmahq_matches.json",
+      "path": "summary.attack_events_caught_by_any_rule",
+      "read_at": "2026-11-30T20:41:33.636Z",
+      "in_readme": false
+    },
+    "manifest.sigmahq_missed": {
+      "value": "79",
+      "raw": 79,
+      "meaning": "original attack events no SigmaHQ rule catches",
+      "source": "harness/out/sigmahq_matches.json",
+      "path": "summary.attack_events - summary.attack_events_caught_by_any_rule",
+      "read_at": "2026-11-30T20:41:33.636Z",
+      "in_readme": false
+    },
+    "manifest.holdout_bound_pct": {
+      "value": "0.048%",
+      "raw": "0.048%",
+      "meaning": "rule-of-three 95% upper bound for zero hits on the holdout, as a percentage",
+      "source": "data/corpus/manifest.json",
+      "path": "3 / totals.benign_holdout",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": false
+    },
+    "manifest.holdout_bound_10k": {
+      "value": "4.8",
+      "raw": "4.8",
+      "meaning": "the same bound per 10,000 events",
+      "source": "data/corpus/manifest.json",
+      "path": "3 / totals.benign_holdout * 10000",
+      "read_at": "2026-11-30T20:41:33.635Z",
+      "in_readme": true
+    },
+    "web.cap": {
+      "value": "5,000",
+      "raw": 5000,
+      "meaning": "benign events per file in the browser's sample",
+      "source": "data/corpus-web/manifest.json",
+      "path": "cap_per_benign_file",
+      "read_at": "2026-11-30T20:41:33.636Z",
+      "in_readme": true
+    },
+    "bits.events": {
+      "value": "9",
+      "raw": 9,
+      "meaning": "events in the BITS jobs incident",
+      "source": "data/corpus/attacks/T1197__bitsadmin.jsonl",
+      "path": "line count of data/corpus/attacks/T1197__bitsadmin.jsonl",
+      "read_at": "2026-11-30T20:41:33.636Z",
+      "in_readme": true
+    },
+    "tree.missed_cmd": {
+      "value": "45",
+      "raw": 45,
+      "meaning": "SigmaHQ-missed attack events that are cmd.exe",
+      "source": "harness/out/sigmahq_matches.json",
+      "path": "computed here: events in data/corpus/attacks/*.jsonl in no match list of harness/out/sigmahq_matches.json, linked to children by ProcessGuid and ParentProcessGuid within each file",
+      "read_at": "2026-11-30T20:41:33.636Z",
+      "in_readme": false
+    },
+    "tree.covered": {
+      "value": "37",
+      "raw": 37,
+      "meaning": "SigmaHQ-missed events whose child or grandchild SigmaHQ catches",
+      "source": "engine/out/bench.json",
+      "path": "summary.trees.sigmahqMissedWithCaughtChildOrGrandchild (checked against computed here: events in data/corpus/attacks/*.jsonl in no match list of harness/out/sigmahq_matches.json, linked to children by ProcessGuid and ParentProcessGuid within each file)",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "tree.gap_files_covered": {
+      "value": "6",
+      "raw": 6,
+      "meaning": "gap files whose every missed event has a caught child or grandchild",
+      "source": "engine/out/bench.json",
+      "path": "summary.trees.gapFilesMissesCoveredLater.length (checked against the same computation)",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "gate.mutant_recall": {
+      "value": "70%",
+      "raw": 0.7,
+      "meaning": "least share of fresh variants a rule must catch",
+      "source": "engine/gate.config.json",
+      "path": "mutantRecallMin",
+      "read_at": "2026-11-30T20:41:33.648Z",
+      "in_readme": true
+    },
+    "gate.min_mutants": {
+      "value": "30",
+      "raw": 30,
+      "meaning": "least number of fresh variants",
+      "source": "engine/gate.config.json",
+      "path": "minMutantsTested",
+      "read_at": "2026-11-30T20:41:33.648Z",
+      "in_readme": true
+    },
+    "gate.holdout_min": {
+      "value": "1,000",
+      "raw": 1000,
+      "meaning": "least number of held-out events",
+      "source": "engine/gate.config.json",
+      "path": "holdoutMinEvents",
+      "read_at": "2026-11-30T20:41:33.648Z",
+      "in_readme": true
+    },
+    "gate.runtime_share": {
+      "value": "5%",
+      "raw": 0.05,
+      "meaning": "most a rule may add to the ruleset's running time",
+      "source": "engine/gate.config.json",
+      "path": "runtimeShareMax",
+      "read_at": "2026-11-30T20:41:33.648Z",
+      "in_readme": true
+    },
+    "gate.checks": {
+      "value": "8",
+      "raw": 8,
+      "meaning": "checks the gate runs",
+      "source": "engine/out/bench/certificates/T1197__bitsadmin.json",
+      "path": "body.gate.checks.length",
+      "read_at": "2026-11-30T20:41:33.633Z",
+      "in_readme": true
+    },
+    "sigmahq.medium_plus_rules": {
+      "value": "1,133",
+      "raw": 1133,
+      "meaning": "SigmaHQ rules at medium, high or critical level",
+      "source": "engine/out/bench/certificates/T1197__bitsadmin.json",
+      "path": "body.metrics.sigmahq.byLevel[?group=='medium/high/critical'].rules",
+      "read_at": "2026-11-30T20:41:33.633Z",
+      "in_readme": true
+    },
+    "sigmahq.low_rules": {
+      "value": "60",
+      "raw": 60,
+      "meaning": "SigmaHQ rules at informational or low level",
+      "source": "engine/out/bench/certificates/T1197__bitsadmin.json",
+      "path": "body.metrics.sigmahq.byLevel[?group=='informational/low'].rules",
+      "read_at": "2026-11-30T20:41:33.633Z",
+      "in_readme": true
+    },
+    "parity.rules_compared": {
+      "value": "1,192",
+      "raw": 1192,
+      "meaning": "rules both evaluators ran",
+      "source": "python3 harness/compare.py harness/out/sigmahq_matches.json engine/out/match-sigmahq.json",
+      "path": "first line, the number after 'rules compared:'",
+      "read_at": "2026-11-30T20:41:33.667Z",
+      "in_readme": true
+    },
+    "parity.rules_identical": {
+      "value": "1,192",
+      "raw": 1192,
+      "meaning": "of those, rules that matched exactly the same events",
+      "source": "python3 harness/compare.py harness/out/sigmahq_matches.json engine/out/match-sigmahq.json",
+      "path": "first line, the number after 'identical:'",
+      "read_at": "2026-11-30T20:41:33.667Z",
+      "in_readme": true
+    },
+    "parity.events": {
+      "value": "6,679",
+      "raw": 6679,
+      "meaning": "real events both evaluators read",
+      "source": "harness/out/sigmahq_matches.json",
+      "path": "meta.events",
+      "read_at": "2026-11-30T20:41:33.636Z",
+      "in_readme": true
+    },
+    "key.context_ms": {
+      "value": "873",
+      "raw": 873,
+      "meaning": "one-time setup: baseline fit and ruleset compile",
+      "source": "docs/key-moment/run.log",
+      "path": "the number after 'context' on the line starting 'context'",
+      "read_at": "2026-11-30T20:41:33.668Z",
+      "in_readme": true
+    },
+    "key.response_ms": {
+      "value": "2,775",
+      "raw": 2775,
+      "meaning": "time from incident to signed certificate, after setup",
+      "source": "docs/key-moment/run.log",
+      "path": "the number after 'response' on the line starting 'context'",
+      "read_at": "2026-11-30T20:41:33.668Z",
+      "in_readme": true
+    },
+    "key.bred_ms": {
+      "value": "388",
+      "raw": 388,
+      "meaning": "time from incident to the winning rule",
+      "source": "docs/key-moment/events.jsonl",
+      "path": "t of the event with type 'winner'",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": true
+    },
+    "key.ruleset_pass_ms": {
+      "value": "2,327",
+      "raw": 2327.068583,
+      "meaning": "one timed pass of the whole SigmaHQ ruleset over the holdout",
+      "source": "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json",
+      "path": "body.metrics.cost.rulesetMsPer100k * body.metrics.holdout.events / 100000",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": true
+    },
+    "key.fresh_caught": {
+      "value": "67",
+      "raw": 67,
+      "meaning": "fresh variants caught",
+      "source": "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json",
+      "path": "body.metrics.mutants.all.caught",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": true
+    },
+    "key.fresh_tested": {
+      "value": "67",
+      "raw": 67,
+      "meaning": "fresh variants tested",
+      "source": "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json",
+      "path": "body.metrics.mutants.all.tested",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": true
+    },
+    "key.train_caught": {
+      "value": "55",
+      "raw": 55,
+      "meaning": "fresh variants caught in the families it trained on",
+      "source": "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json",
+      "path": "body.metrics.mutants.trainingFamilies.caught",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": true
+    },
+    "key.train_tested": {
+      "value": "55",
+      "raw": 55,
+      "meaning": "fresh variants tested in those families",
+      "source": "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json",
+      "path": "body.metrics.mutants.trainingFamilies.tested",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": true
+    },
+    "key.heldout_family": {
+      "value": "argorder",
+      "raw": "argorder",
+      "meaning": "the family it never trained on",
+      "source": "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json",
+      "path": "body.metrics.mutants.heldOutFamily",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": true
+    },
+    "key.heldout_caught": {
+      "value": "12",
+      "raw": 12,
+      "meaning": "variants of that family caught",
+      "source": "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json",
+      "path": "body.metrics.mutants.heldOut.caught",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": true
+    },
+    "key.heldout_tested": {
+      "value": "12",
+      "raw": 12,
+      "meaning": "variants of that family tested",
+      "source": "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json",
+      "path": "body.metrics.mutants.heldOut.tested",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": true
+    },
+    "key.sigmahq_fresh_caught": {
+      "value": "13",
+      "raw": 13,
+      "meaning": "the same variants caught by any SigmaHQ rule",
+      "source": "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json",
+      "path": "body.metrics.sigmahq.mutantsCaught",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": true
+    },
+    "key.holdout_hits": {
+      "value": "0",
+      "raw": 0,
+      "meaning": "hits on held-out benign events",
+      "source": "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json",
+      "path": "body.metrics.holdout.hits",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": true
+    },
+    "key.holdout_events": {
+      "value": "6,313",
+      "raw": 6313,
+      "meaning": "held-out benign events",
+      "source": "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json",
+      "path": "body.metrics.holdout.events",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": true
+    },
+    "key.verdict": {
+      "value": "shadow",
+      "raw": "shadow",
+      "meaning": "the gate's verdict",
+      "source": "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json",
+      "path": "body.gate.verdict",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": true
+    },
+    "key.rule": {
+      "value": "`CommandLine|contains|all: AntiSpyware, Defender`",
+      "raw": "`CommandLine|contains|all: AntiSpyware, Defender`",
+      "meaning": "the rule's detection",
+      "source": "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json",
+      "path": "body.rule.yaml, detection block",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": false
+    },
+    "key.rule_cell": {
+      "value": "`CommandLine\\|contains\\|all: AntiSpyware, Defender`",
+      "raw": "`CommandLine\\|contains\\|all: AntiSpyware, Defender`",
+      "meaning": "the rule's detection, escaped for a table cell",
+      "source": "docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json",
+      "path": "body.rule.yaml, detection block",
+      "read_at": "2026-11-30T20:41:33.669Z",
+      "in_readme": true
+    },
+    "export.rules": {
+      "value": "1,195",
+      "raw": 1195,
+      "meaning": "rules the export parity run checked",
+      "source": "harness/export/out/parity.json",
+      "path": "rows.length",
+      "read_at": "2026-11-30T20:41:33.671Z",
+      "in_readme": true
+    },
+    "export.bred_rules": {
+      "value": "2",
+      "raw": 2,
+      "meaning": "of those, rules from engine/out/rules (the rest are SigmaHQ's)",
+      "source": "harness/export/out/parity.json",
+      "path": "rows.length minus manifest rules.count",
+      "read_at": "2026-11-30T20:41:33.671Z",
+      "in_readme": true
+    },
+    "export.events": {
+      "value": "14,104",
+      "raw": 14104,
+      "meaning": "corpus events each exported query was evaluated on",
+      "source": "harness/export/out/parity.json",
+      "path": "events",
+      "read_at": "2026-11-30T20:41:33.671Z",
+      "in_readme": true
+    },
+    "export.targets": {
+      "value": "6",
+      "raw": 6,
+      "meaning": "query languages and products exported to",
+      "source": "harness/export/out/parity.json",
+      "path": "summary, number of targets",
+      "read_at": "2026-11-30T20:41:33.671Z",
+      "in_readme": true
+    },
+    "export.neg_cells": {
+      "value": "745",
+      "raw": 745,
+      "meaning": "cells the negative control altered",
+      "source": "harness/export/out/parity.json",
+      "path": "negative_control[*].mutated, summed",
+      "read_at": "2026-11-30T20:41:33.671Z",
+      "in_readme": true
+    },
+    "export.neg_detected": {
+      "value": "745",
+      "raw": 745,
+      "meaning": "of those, cells where the checker reported different hits",
+      "source": "harness/export/out/parity.json",
+      "path": "negative_control[*].detected, summed",
+      "read_at": "2026-11-30T20:41:33.671Z",
+      "in_readme": true
+    },
+    "export.pysigma": {
+      "value": "1.5.1",
+      "raw": "1.5.1",
+      "meaning": "pySigma version the exports ran on",
+      "source": "harness/export/out/parity.json",
+      "path": "versions.pysigma",
+      "read_at": "2026-11-30T20:41:33.671Z",
+      "in_readme": true
+    },
+    "export.differs": {
+      "value": "13",
+      "raw": 13,
+      "meaning": "cells whose query matches different events than the engine even when read as Sigma intends",
+      "source": "harness/export/out/parity.json",
+      "path": "summary[*].differs, summed",
+      "read_at": "2026-11-30T20:41:33.671Z",
+      "in_readme": false
+    },
+    "export.identical": {
+      "value": "745",
+      "raw": 745,
+      "meaning": "cells whose query matches exactly the engine's events, with at least one hit",
+      "source": "harness/export/out/parity.json",
+      "path": "summary[*].identical, summed",
+      "read_at": "2026-11-30T20:41:33.671Z",
+      "in_readme": false
+    },
+    "export.not_run": {
+      "value": "no Splunk, Defender, Sentinel or Elasticsearch instance (and no Kusto emulator) was available offline; every result is from this repository's own evaluators",
+      "raw": "no Splunk, Defender, Sentinel or Elasticsearch instance (and no Kusto emulator) was available offline; every result is from this repository's own evaluators",
+      "meaning": "what the parity run states it did not do",
+      "source": "harness/export/out/parity.json",
+      "path": "not_run",
+      "read_at": "2026-11-30T20:41:33.671Z",
+      "in_readme": false
+    },
+    "export.seconds": {
+      "value": "183",
+      "raw": 183,
+      "meaning": "seconds the parity run took",
+      "source": "harness/export/out/parity.json",
+      "path": "seconds",
+      "read_at": "2026-11-30T20:41:33.671Z",
+      "in_readme": false
+    },
+    "model.id": {
+      "value": "none",
+      "raw": "none",
+      "meaning": "model recorded in the benchmark certificate",
+      "source": "engine/out/bench/certificates/T1197__bitsadmin.json",
+      "path": "body.model.id",
+      "read_at": "2026-11-30T20:41:33.633Z",
+      "in_readme": true
+    },
+    "credits.sounds": {
+      "value": "9",
+      "raw": 9,
+      "meaning": "CC0 recordings credited in site/public/CREDITS.txt",
+      "source": "site/public/CREDITS.txt",
+      "path": "count of lines of the form \"title\" by author",
+      "read_at": "2026-11-30T20:41:33.674Z",
+      "in_readme": true
+    },
+    "credits.authors": {
+      "value": "bevibeldesign, Kinoton, Lunardrive, Tim_Verberne, TimBahrij, Trainscough5407, velkstar and waheegle",
+      "raw": "bevibeldesign, Kinoton, Lunardrive, Tim_Verberne, TimBahrij, Trainscough5407, velkstar and waheegle",
+      "meaning": "their authors",
+      "source": "site/public/CREDITS.txt",
+      "path": "the authors on those lines, sorted",
+      "read_at": "2026-11-30T20:41:33.674Z",
+      "in_readme": true
+    },
+    "block:history": {
+      "value": "(table)",
+      "meaning": "the same measures for every engine version, from docs/history/bench-engine-*.json and engine/out/bench.json",
+      "source": "engine/out/bench.json",
+      "path": "summary.innateFlagged, .attackEvents, .secondSample, .freshVariants.ours, .freshVariantsKnownRows.ours, .heldOutFamily.ours, .holdout.oursTotalHits, .verdicts, .timing.medianResponseMs of each benchmark",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": false
+    },
+    "block:version_notes": {
+      "value": "(table)",
+      "meaning": "what each engine version in the table changed, from docs/history/changes.md",
+      "source": "docs/history/changes.md",
+      "path": "the '## <version>' sections for every version after the first in the table",
+      "read_at": "2026-11-30T20:41:33.689Z",
+      "in_readme": false
+    },
+    "block:export_matrix": {
+      "value": "(table)",
+      "meaning": "the SIEM export round-trip parity matrix: per target, how many rules fell in each status",
+      "source": "harness/export/out/parity.json",
+      "path": "summary[target][status]",
+      "read_at": "2026-11-30T20:41:33.671Z",
+      "in_readme": true
+    },
+    "block:libraries": {
+      "value": "(table)",
+      "meaning": "libraries and their installed versions, from each package-lock.json and uv.lock",
+      "source": "the package-lock.json of engine, server, mcp, site, console and transparency, and the uv.lock of data, harness and harness/export",
+      "path": "package-lock.json packages[node_modules/<name>].version; uv.lock [[package]] version",
+      "read_at": "2026-11-30T20:41:33.674Z",
+      "in_readme": true
+    },
+    "block:innate_curve": {
+      "value": "(table)",
+      "meaning": "novelty against the benign alert rate, default model and the engine 0.1.0 model",
+      "source": "engine/out/bench.json",
+      "path": "summary.innate.curves[label==chosen and label=='v2 (engine 0.1.0)'].points[*]: oofRate, all, halfB, sigmahqMissed, holdout",
+      "read_at": "2026-11-30T20:41:33.629Z",
+      "in_readme": true
+    }
+  }
+}

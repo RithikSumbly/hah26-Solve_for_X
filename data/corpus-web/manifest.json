@@ -1,0 +1,249 @@
+{
+  "seed": 20261129,
+  "cap_per_benign_file": 5000,
+  "files": {
+    "benign.self.sample.jsonl": {
+      "from": "benign.train.jsonl",
+      "full_events": 6141,
+      "events": 5000,
+      "sha256": "b70b0714180af3a72a46db76e3fc181f0d5ae714a84068c32dcb74b94f9379a4",
+      "gzip_bytes": 578457,
+      "sampled": true
+    },
+    "benign.holdout.sample.jsonl": {
+      "from": "benign.holdout.jsonl",
+      "full_events": 6313,
+      "events": 5000,
+      "sha256": "17c3c027ccc476f67d4f3c757c9b545e66b7ad3fe2fdf981199cb2b8091b7188",
+      "gzip_bytes": 397608,
+      "sampled": true
+    },
+    "attacks/T1059.001__encoded-powershell.jsonl": {
+      "from": "attacks/T1059.001__encoded-powershell.jsonl",
+      "full_events": 1,
+      "events": 1,
+      "sha256": "90dfa3c81dda11282144ce08e350ea79f649286cddbbd1508a6dc7283ee369ca",
+      "gzip_bytes": 718,
+      "sampled": false
+    },
+    "attacks/T1059.001__download-cradle.jsonl": {
+      "from": "attacks/T1059.001__download-cradle.jsonl",
+      "full_events": 30,
+      "events": 30,
+      "sha256": "5406cd9febeda0d2c546d1a1f22d2348313413d1a89902252b7ee9a877f77b69",
+      "gzip_bytes": 3934,
+      "sampled": false
+    },
+    "attacks/T1059.001__encoded-hidden-powershell.jsonl": {
+      "from": "attacks/T1059.001__encoded-hidden-powershell.jsonl",
+      "full_events": 60,
+      "events": 60,
+      "sha256": "ae8efefd219a16c887f4645a7f3f6beabeeda0cd9a05917adf041d373253113d",
+      "gzip_bytes": 9556,
+      "sampled": false
+    },
+    "attacks/T1059.001__obfuscated-powershell.jsonl": {
+      "from": "attacks/T1059.001__obfuscated-powershell.jsonl",
+      "full_events": 23,
+      "events": 23,
+      "sha256": "4034fac4712af8835e9781707f1c924bd6ec6f46f708d6cf5943ca05056b6309",
+      "gzip_bytes": 4652,
+      "sampled": false
+    },
+    "attacks/T1218.011__rundll32-mshtml-and-dll.jsonl": {
+      "from": "attacks/T1218.011__rundll32-mshtml-and-dll.jsonl",
+      "full_events": 33,
+      "events": 33,
+      "sha256": "c90477d32025655f068d09a238649846575267f08c46a15ca0b31a224a2ce8eb",
+      "gzip_bytes": 3499,
+      "sampled": false
+    },
+    "attacks/T1218.005__mshta.jsonl": {
+      "from": "attacks/T1218.005__mshta.jsonl",
+      "full_events": 39,
+      "events": 39,
+      "sha256": "39d6cbacd5ace2a426405bef3d7f6581b33bee687363909a5e4c221be4c3d3ef",
+      "gzip_bytes": 3533,
+      "sampled": false
+    },
+    "attacks/T1218.010__regsvr32-scrobj.jsonl": {
+      "from": "attacks/T1218.010__regsvr32-scrobj.jsonl",
+      "full_events": 26,
+      "events": 26,
+      "sha256": "6f91d37f25c02e16490eeb0edeb03133c3b5a818f1a237d0c1657f7b45698970",
+      "gzip_bytes": 2749,
+      "sampled": false
+    },
+    "attacks/T1105__certutil-urlcache.jsonl": {
+      "from": "attacks/T1105__certutil-urlcache.jsonl",
+      "full_events": 15,
+      "events": 15,
+      "sha256": "14e057411564b2adb370383927daaea8b34d5ab99f1b977beff723c82dcbab42",
+      "gzip_bytes": 2211,
+      "sampled": false
+    },
+    "attacks/T1140__certutil-decode.jsonl": {
+      "from": "attacks/T1140__certutil-decode.jsonl",
+      "full_events": 6,
+      "events": 6,
+      "sha256": "ffe5b684440140908a95cd60da6665ca59b050d2d87ac8015f0a1c0f8626cbc0",
+      "gzip_bytes": 1295,
+      "sampled": false
+    },
+    "attacks/T1047__wmic-atomics.jsonl": {
+      "from": "attacks/T1047__wmic-atomics.jsonl",
+      "full_events": 16,
+      "events": 16,
+      "sha256": "bcdc0bbae6f3d41d18185e2b28eefdd684d15be1c8832ea9293d2df47d9f0c31",
+      "gzip_bytes": 2252,
+      "sampled": false
+    },
+    "attacks/T1053.005__schtasks-create.jsonl": {
+      "from": "attacks/T1053.005__schtasks-create.jsonl",
+      "full_events": 14,
+      "events": 14,
+      "sha256": "c47f208b09f958436210dfadc57e8bba088ab11b4c8097d6165cefc57e531091",
+      "gzip_bytes": 2146,
+      "sampled": false
+    },
+    "attacks/T1003.001__lsass-dump.jsonl": {
+      "from": "attacks/T1003.001__lsass-dump.jsonl",
+      "full_events": 17,
+      "events": 17,
+      "sha256": "85ab03ee8095bd3a87450086aba5f160680b5cd1d905c9f5cabb3fc8e38bd3de",
+      "gzip_bytes": 2852,
+      "sampled": false
+    },
+    "attacks/T1070.001__wevtutil-clear.jsonl": {
+      "from": "attacks/T1070.001__wevtutil-clear.jsonl",
+      "full_events": 3,
+      "events": 3,
+      "sha256": "c4aa1fd5b01c5f8c31b397bcb58414237dcd02fa842fc31e422b919c10d76ef4",
+      "gzip_bytes": 1571,
+      "sampled": false
+    },
+    "attacks/T1490__shadow-copy-delete.jsonl": {
+      "from": "attacks/T1490__shadow-copy-delete.jsonl",
+      "full_events": 12,
+      "events": 12,
+      "sha256": "e6ace854e8e2735d097f1030ef9d5748e5aa37073b1317e31cf5a1bcd75590ec",
+      "gzip_bytes": 2068,
+      "sampled": false
+    },
+    "attacks/T1562.001__defender-tamper.jsonl": {
+      "from": "attacks/T1562.001__defender-tamper.jsonl",
+      "full_events": 4,
+      "events": 4,
+      "sha256": "b2cf8e3d697c8e4e187ee7ed2b4c37bda99e0f51c8be17ead5e7c5d0eb3138db",
+      "gzip_bytes": 867,
+      "sampled": false
+    },
+    "attacks/T1562.001__defender-disable-atomics.jsonl": {
+      "from": "attacks/T1562.001__defender-disable-atomics.jsonl",
+      "full_events": 21,
+      "events": 21,
+      "sha256": "1e59e27e926fefc3aa5b40ddd94b8827b3d95e607258ed94a8b55059fbc119e2",
+      "gzip_bytes": 2058,
+      "sampled": false
+    },
+    "attacks/T1548.002__uac-bypass-fodhelper-eventvwr.jsonl": {
+      "from": "attacks/T1548.002__uac-bypass-fodhelper-eventvwr.jsonl",
+      "full_events": 20,
+      "events": 20,
+      "sha256": "91fdaa59d961e8cc8e34ced477822fe4a0b97034109870aa86dc7f834b62eaa4",
+      "gzip_bytes": 3031,
+      "sampled": false
+    },
+    "attacks/T1197__bitsadmin.jsonl": {
+      "from": "attacks/T1197__bitsadmin.jsonl",
+      "full_events": 9,
+      "events": 9,
+      "sha256": "339e012a3211b51728106c426937308ce0b11f3216c25c272229087acf51f654",
+      "gzip_bytes": 1599,
+      "sampled": false
+    },
+    "attacks/T1036.003__renamed-system-binary.jsonl": {
+      "from": "attacks/T1036.003__renamed-system-binary.jsonl",
+      "full_events": 7,
+      "events": 7,
+      "sha256": "5df99ec8400056904b44298e304844661ae45c3495aa9ba4a40968b68fa3c201",
+      "gzip_bytes": 1803,
+      "sampled": false
+    },
+    "attacks/T1003.001__otrf-comsvcs-minidump.jsonl": {
+      "from": "attacks/T1003.001__otrf-comsvcs-minidump.jsonl",
+      "full_events": 1,
+      "events": 1,
+      "sha256": "f35533e5baaaf4839379704e725b6cef1e332d5428e10f20f66a5ac85de8954a",
+      "gzip_bytes": 751,
+      "sampled": false
+    },
+    "attacks/T1197__otrf-bitsadmin-download.jsonl": {
+      "from": "attacks/T1197__otrf-bitsadmin-download.jsonl",
+      "full_events": 1,
+      "events": 1,
+      "sha256": "1107e34ad228e473b6b6a1da18a088fbf6149e2386c8a008a7cf14b2ab929b76",
+      "gzip_bytes": 790,
+      "sampled": false
+    },
+    "attacks/T1548.002__otrf-fodhelper.jsonl": {
+      "from": "attacks/T1548.002__otrf-fodhelper.jsonl",
+      "full_events": 2,
+      "events": 2,
+      "sha256": "d60d1876c42773b81fe31db9238c4ecd462203a54caf67daae514e3d1d9873da",
+      "gzip_bytes": 3014,
+      "sampled": false
+    },
+    "attacks/T1218.005__otrf-mshta-vbscript-hta.jsonl": {
+      "from": "attacks/T1218.005__otrf-mshta-vbscript-hta.jsonl",
+      "full_events": 1,
+      "events": 1,
+      "sha256": "940e362afa97c247a86a5dff8fbdf3ca2c2bfa49f5d61a50632ef9ca370fc83d",
+      "gzip_bytes": 749,
+      "sampled": false
+    },
+    "attacks/T1218.005__otrf-mshta-javascript-sct.jsonl": {
+      "from": "attacks/T1218.005__otrf-mshta-javascript-sct.jsonl",
+      "full_events": 1,
+      "events": 1,
+      "sha256": "47795dc78f63ce01484e65019f3bcc062139b9d6959c31ea2baf630efaeeeabd",
+      "gzip_bytes": 773,
+      "sampled": false
+    },
+    "attacks/T1218.010__otrf-regsvr32-sct.jsonl": {
+      "from": "attacks/T1218.010__otrf-regsvr32-sct.jsonl",
+      "full_events": 1,
+      "events": 1,
+      "sha256": "29d3971d0722fdac48a3855aba3d7cbee2f208442313e8349ba8bfc84c12008b",
+      "gzip_bytes": 757,
+      "sampled": false
+    },
+    "attacks/T1218.003__otrf-cmstp-uac.jsonl": {
+      "from": "attacks/T1218.003__otrf-cmstp-uac.jsonl",
+      "full_events": 1,
+      "events": 1,
+      "sha256": "09ec4f4e0155357e509d19a7ad25fd868969bc31dd777945d80756e4435532dc",
+      "gzip_bytes": 718,
+      "sampled": false
+    },
+    "attacks/T1053.005__otrf-empire-schtasks.jsonl": {
+      "from": "attacks/T1053.005__otrf-empire-schtasks.jsonl",
+      "full_events": 1,
+      "events": 1,
+      "sha256": "59ffa09987772db991bba2eb7a9cc8102830b8e9f1be744e148ce78cfd4b8e8c",
+      "gzip_bytes": 3031,
+      "sampled": false
+    },
+    "attacks/T1047__otrf-wmic-xsl.jsonl": {
+      "from": "attacks/T1047__otrf-wmic-xsl.jsonl",
+      "full_events": 1,
+      "events": 1,
+      "sha256": "a0d13ad2a505218266db37d5890afa66556e5009bd5abc903527a8c80a8e3cc5",
+      "gzip_bytes": 755,
+      "sampled": false
+    }
+  },
+  "note": "only ship:true sources; sampled with random.Random(seed).sample, original order kept",
+  "total_gzip_bytes": 1039797,
+  "total_raw_bytes": 14760058
+}

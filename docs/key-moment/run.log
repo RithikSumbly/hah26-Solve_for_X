@@ -1,0 +1,4 @@
+context 873 ms (baseline, ruleset compile), response 2775 ms
+verdict: shadow. Passed all 8 checks. Released to shadow: recorded, alerting off.
+seed recall 100.0% (1/1); fresh variants 100.0% (67/67); held-out argorder 100.0%; holdout 0/6313 (95% upper 4.75/10k, rule-of-three); SigmaHQ on the same variants 19.4%
+certificate: docs/key-moment/certificates/695f1bb8-abaf-5123-9928-25ecca8e92ea.json

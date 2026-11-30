@@ -1,0 +1,153 @@
+{
+  "schema": "mithridate.intel.observables/1",
+  "report": {
+    "id": "aa24-038a",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+    "textSha256": "33a3b7d57c3ea63abe366a8bd84c7076a72cdffa47915811b37e19f6689c028f",
+    "retrievedAt": "2026-11-30T07:08:17Z"
+  },
+  "rawSha256": "13e8b363e6d8f88a0381df9cc34b5b33dcc7af1a7735a5d8b9d1084b7a47b8db",
+  "count": 14,
+  "observables": [
+    {
+      "id": "8cb19b48baed04b0",
+      "command": "tasklist /v",
+      "offset": 24593,
+      "exe": "tasklist.exe",
+      "section": "Observed TTPs",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "f5d1100fd1087acd",
+      "command": "taskkill /f /im rdpservice.exe",
+      "offset": 24673,
+      "exe": "taskkill.exe",
+      "section": "Observed TTPs",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "858d211583d93a84",
+      "command": "net user",
+      "offset": 24762,
+      "exe": "net.exe",
+      "section": "Observed TTPs",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "65f6fe92c91cc091",
+      "command": "net start",
+      "offset": 25270,
+      "exe": "net.exe",
+      "section": "Observed TTPs",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "91119dfab499aa43",
+      "command": "tasklist /v",
+      "offset": 72091,
+      "exe": "tasklist.exe",
+      "section": "APPENDIX A: VOLT TYPHOON OBSERVED COMMANDS / LOTL ACTIVITY",
+      "techniques": [],
+      "via": "line",
+      "placeholders": false
+    },
+    {
+      "id": "c4b9cb99442cf2f7",
+      "command": "taskkill /f /im rdpservice.exe",
+      "offset": 72239,
+      "exe": "taskkill.exe",
+      "section": "APPENDIX A: VOLT TYPHOON OBSERVED COMMANDS / LOTL ACTIVITY",
+      "techniques": [],
+      "via": "line",
+      "placeholders": false
+    },
+    {
+      "id": "271edc3015403705",
+      "command": "ping -n 1 {redacted IP address}",
+      "offset": 72387,
+      "exe": "ping.exe",
+      "section": "APPENDIX A: VOLT TYPHOON OBSERVED COMMANDS / LOTL ACTIVITY",
+      "techniques": [],
+      "via": "line",
+      "placeholders": true
+    },
+    {
+      "id": "6ee2088826216b03",
+      "command": "ping -n 1 -w 1 {redacted IP address}",
+      "offset": 72485,
+      "exe": "ping.exe",
+      "section": "APPENDIX A: VOLT TYPHOON OBSERVED COMMANDS / LOTL ACTIVITY",
+      "techniques": [],
+      "via": "line",
+      "placeholders": true
+    },
+    {
+      "id": "e31ac31d4a48dffb",
+      "command": "netstat -ano",
+      "offset": 73931,
+      "exe": "netstat.exe",
+      "section": "APPENDIX A: VOLT TYPHOON OBSERVED COMMANDS / LOTL ACTIVITY",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "c349cb0cb2e2305a",
+      "command": "netstat -ano",
+      "offset": 74008,
+      "exe": "netstat.exe",
+      "section": "APPENDIX A: VOLT TYPHOON OBSERVED COMMANDS / LOTL ACTIVITY",
+      "techniques": [],
+      "via": "line",
+      "placeholders": false
+    },
+    {
+      "id": "1e549087d6a3a2ee",
+      "command": "net user",
+      "offset": 85356,
+      "exe": "net.exe",
+      "section": "APPENDIX B: INDICATORS OF COMPROMISE",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "add5db5686acd591",
+      "command": "tasklist /v",
+      "offset": 86833,
+      "exe": "tasklist.exe",
+      "section": "APPENDIX B: INDICATORS OF COMPROMISE",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "fe4ed68fee8bc4ad",
+      "command": "net start",
+      "offset": 87601,
+      "exe": "net.exe",
+      "section": "APPENDIX B: INDICATORS OF COMPROMISE",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    },
+    {
+      "id": "ced9159f4c08117f",
+      "command": "net start",
+      "offset": 87965,
+      "exe": "net.exe",
+      "section": "APPENDIX B: INDICATORS OF COMPROMISE",
+      "techniques": [],
+      "via": "code",
+      "placeholders": false
+    }
+  ]
+}

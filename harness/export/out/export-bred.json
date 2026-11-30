@@ -1,0 +1,139 @@
+{
+ "schema": "mithridate.export/1",
+ "versions": {
+  "pysigma": "1.5.1",
+  "pysigma-backend-splunk": "2.1.0",
+  "pysigma-backend-kusto": "1.0.1",
+  "pysigma-backend-elasticsearch": "2.1.1",
+  "pysigma-pipeline-sysmon": "2.0.0",
+  "pysigma-pipeline-windows": "2.0.1"
+ },
+ "targets": {
+  "splunk_spl": {
+   "language": "SPL",
+   "note": "Splunk SPL; sysmon_pipeline (adds Sysmon source and EventCode) then splunk_windows_pipeline."
+  },
+  "kql_xdr": {
+   "language": "KQL",
+   "note": "Microsoft Defender XDR advanced hunting, table DeviceProcessEvents (upstream: production-ready)."
+  },
+  "kql_sentinel_asim": {
+   "language": "KQL",
+   "note": "Microsoft Sentinel ASIM imProcessCreate (upstream: Beta)."
+  },
+  "es_lucene": {
+   "language": "Lucene",
+   "note": "Elasticsearch Lucene query string, ECS fields (ecs_windows)."
+  },
+  "es_esql": {
+   "language": "ES|QL",
+   "note": "Elasticsearch ES|QL, ECS fields (ecs_windows)."
+  },
+  "es_eql": {
+   "language": "EQL",
+   "note": "Elasticsearch EQL, ECS fields (ecs_windows)."
+  }
+ },
+ "counts": {
+  "splunk_spl": {
+   "exported": 2,
+   "not_expressible": 0
+  },
+  "kql_xdr": {
+   "exported": 2,
+   "not_expressible": 0
+  },
+  "kql_sentinel_asim": {
+   "exported": 2,
+   "not_expressible": 0
+  },
+  "es_lucene": {
+   "exported": 2,
+   "not_expressible": 0
+  },
+  "es_esql": {
+   "exported": 2,
+   "not_expressible": 0
+  },
+  "es_eql": {
+   "exported": 2,
+   "not_expressible": 0
+  }
+ },
+ "rules": [
+  {
+   "rule_id": "29bed88a-c53a-5e29-82c5-a48a1ec1cc34",
+   "title": "Foreign cmd.exe behaviour from incident d49f1183",
+   "file": "29bed88a-c53a-5e29-82c5-a48a1ec1cc34.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 CommandLine=\"*urlcache*\" CommandLine=\"*certutil*\"",
+     "sha256": "428794066ea068dbf6b4e95cd6ffd76e8f2d1efbccf57a7788c5a3870e406880"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ProcessCommandLine contains \"urlcache\" and ProcessCommandLine contains \"certutil\"",
+     "sha256": "5e256c6b513958d828815995f170e07a04044ae86e328e1288c4a3593de7d4a5"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where TargetProcessCommandLine contains \"urlcache\" and TargetProcessCommandLine contains \"certutil\"",
+     "sha256": "0093d1d18831287eacb131d5717f7a7ab5be952f34fbbe2a0f23ee28c8b87228"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.command_line:*urlcache* AND process.command_line:*certutil*",
+     "sha256": "d1a06c6496f9503de4590412e197a726b6fb9a282ee19832c0791d677b2f158d"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where process.command_line like \"*urlcache*\" and process.command_line like \"*certutil*\"",
+     "sha256": "741ec5b67d7e8a54ccab9d49ca135b1772b839bb4e580fa822c1e90b49e577ec"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.command_line:\"*urlcache*\" and process.command_line:\"*certutil*\"",
+     "sha256": "0a1aff8a2f5e2c61a991491e7f7c2fa5a5772a1336df93c1b470fecc9f2b9ff9"
+    }
+   }
+  },
+  {
+   "rule_id": "7b657de5-8168-531d-9de5-d678001e2ae3",
+   "title": "Foreign cmd.exe behaviour from incident ac73142b",
+   "file": "7b657de5-8168-531d-9de5-d678001e2ae3.yml",
+   "targets": {
+    "splunk_spl": {
+     "status": "exported",
+     "query": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 CommandLine=\"*bcdedit*\" CommandLine=\"*bootstatuspolicy*\"",
+     "sha256": "23b84c3c7faae45bb3da798e3c4a7398a1b3d97d871fd1ca9faba0e9434d6559"
+    },
+    "kql_xdr": {
+     "status": "exported",
+     "query": "DeviceProcessEvents\n| where ProcessCommandLine contains \"bcdedit\" and ProcessCommandLine contains \"bootstatuspolicy\"",
+     "sha256": "5d9f215507cfd68b8014b91ec611c20af86c54735a995fce7c4095185eb07e53"
+    },
+    "kql_sentinel_asim": {
+     "status": "exported",
+     "query": "imProcessCreate\n| where TargetProcessCommandLine contains \"bcdedit\" and TargetProcessCommandLine contains \"bootstatuspolicy\"",
+     "sha256": "9abde3a2513222058baee93ef100fb1db6654aa1f3009a7a5263e11eb7861bf5"
+    },
+    "es_lucene": {
+     "status": "exported",
+     "query": "process.command_line:*bcdedit* AND process.command_line:*bootstatuspolicy*",
+     "sha256": "62fddf8a6e3431ada980c6f00d275278cd2ab9be86c580ffbb94958d2aabba6e"
+    },
+    "es_esql": {
+     "status": "exported",
+     "query": "from * metadata _id, _index, _version | where process.command_line like \"*bcdedit*\" and process.command_line like \"*bootstatuspolicy*\"",
+     "sha256": "f4eac8e02057b64736aa878b3474ba025dcad7d4a621cf4a0381c440538af94e"
+    },
+    "es_eql": {
+     "status": "exported",
+     "query": "any where process.command_line:\"*bcdedit*\" and process.command_line:\"*bootstatuspolicy*\"",
+     "sha256": "3b52764e6e204a290c849adb8dad993ba2f51973f225282c425d3519500c5eca"
+    }
+   }
+  }
+ ]
+}

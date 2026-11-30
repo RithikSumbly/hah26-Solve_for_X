@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mithridate console</title>
+  <meta name="description" content="The operator console for the Mithridate service: the live immune response, rings, ledger and integrity." />
+  <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <canvas id="plasma" aria-hidden="true"></canvas>
+  <div class="shell app">
+    <aside class="side">
+      <a class="mark" href="#/overview" aria-label="Mithridate console, overview">
+        <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 29V17M16 17L8.5 8.5M16 17l7.5-8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="7" cy="6.8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="25" cy="6.8" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Mithridate</span>
+      </a>
+      <nav class="nav" aria-label="Console">
+        <a href="#/overview" data-page="overview"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 3h6v6H3zM11 3h6v4h-6zM11 9h6v8h-6zM3 11h6v6H3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Overview</span></a>
+        <a href="#/incidents" data-page="incidents"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v8M10 14.5v.5M3 17h14L10 3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Incidents</span></a>
+        <a href="#/detections" data-page="detections"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 17v-6M10 11L5 5.5M10 11l5-5.5M4 4.5a1.5 1.5 0 1 0 0.01 0M16 4.5a1.5 1.5 0 1 0 0.01 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Detections</span></a>
+        <a href="#/approvals" data-page="approvals"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 5.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Approvals</span> <span class="count" id="approvals-count" hidden></span></a>
+        <a href="#/events" data-page="events"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 10h3l2-5 3 10 2-5h6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Events</span></a>
+        <a href="#/sensors" data-page="sensors"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 10m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M6 6a5.5 5.5 0 0 0 0 8M14 6a5.5 5.5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sensors</span></a>
+        <a href="#/audit" data-page="audit"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 3h10v14H5zM8 7h4M8 10h4M8 13h4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Audit</span> <span class="count" id="integrity-count" hidden></span></a>
+        <a href="#/integrations" data-page="integrations"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 10h5M12 10h5M8 6.5v7a2 2 0 0 0 4 0v-7a2 2 0 0 0-4 0z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Integrations</span></a>
+        <a href="#/people" data-page="people"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 8a2.5 2.5 0 1 0 0.01 0M2.5 16c.5-3 2.3-4.5 4.5-4.5s4 1.5 4.5 4.5M14 8.5a2 2 0 1 0 0.01 0M13 12c2 0 3.6 1.2 4 3.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>People and access</span></a>
+        <a href="#/settings" data-page="settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 7.5a2.5 2.5 0 1 0 0.01 0M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18M4.3 4.3l1.8 1.8M13.9 13.9l1.8 1.8M4.3 15.7l1.8-1.8M13.9 6.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Settings</span></a>
+        <a href="/docs.html" class="ext"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M6 3h8l3 3v11H6zM9 8h5M9 11h5M9 14h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>API docs</span></a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="bar top">
+        <div class="org"><span class="org-name">Demo organisation</span><span class="env" id="env" title="Where this console is open">Console</span></div>
+        <div class="service" id="service" aria-live="polite">Connecting to the service.</div>
+        <label class="actor">
+          <span>Acting as</span>
+          <select id="actor" aria-label="Acting as"></select>
+        </label>
+      </header>
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+  <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

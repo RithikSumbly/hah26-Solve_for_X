@@ -1,0 +1,35 @@
+{
+  "schema": "mithridate.intel.manifest/1",
+  "reports": [
+    {
+      "id": "aa23-144a",
+      "title": "People's Republic of China State-Sponsored Cyber Actor Living off the Land to Evade Detection",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-144a",
+      "raw": "raw/aa23-144a.html",
+      "retrievedAt": "2026-11-30T07:08:16Z",
+      "retrievalNote": "UTC clock time read with date -u immediately after the curl download finished (second resolution)",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 114979,
+      "sha256": "d4959cf6ab4e768ae873549ebd28b9c30544d269fb227c3bba3660cd59499b63",
+      "tlp": "TLP:CLEAR per the task brief; the fetched page text carries no TLP marking",
+      "licence": "US government (CISA) publication on cisa.gov. The page states no licence. The raw page and the text extracted from it are kept local and gitignored; this repository quotes at most 25 words per opportunity, with the URL.",
+      "fetchMethod": "curl -L over HTTPS, HTML page (the PDF fallback was not needed)"
+    },
+    {
+      "id": "aa24-038a",
+      "title": "PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+      "raw": "raw/aa24-038a.html",
+      "retrievedAt": "2026-11-30T07:08:17Z",
+      "retrievalNote": "UTC clock time read with date -u immediately after the curl download finished (second resolution)",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 204425,
+      "sha256": "13e8b363e6d8f88a0381df9cc34b5b33dcc7af1a7735a5d8b9d1084b7a47b8db",
+      "tlp": "TLP:CLEAR per the task brief; the fetched page text carries no TLP marking",
+      "licence": "US government (CISA) publication on cisa.gov. The page states no licence. The raw page and the text extracted from it are kept local and gitignored; this repository quotes at most 25 words per opportunity, with the URL.",
+      "fetchMethod": "curl -L over HTTPS, HTML page (the PDF fallback was not needed)"
+    }
+  ]
+}

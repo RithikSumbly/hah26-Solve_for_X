@@ -1,0 +1,19 @@
+title: 'Foreign reg.exe behaviour from incident dfd06480'
+id: 695f1bb8-abaf-5123-9928-25ecca8e92ea
+status: experimental
+description: 'Bred by Mithridate from 1 seed event of incident dfd06480ef8b. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'
+author: 'Mithridate engine 0.4.2 (response seed 1)'
+tags:
+  - attack.t1562.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains|all:
+        - 'AntiSpyware'
+        - 'Defender'
+  condition: selection
+falsepositives:
+  - 'None in benign training events (negative selection). Holdout results are in the certificate.'
+level: medium

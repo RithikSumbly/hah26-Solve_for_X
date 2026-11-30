@@ -1,0 +1,18 @@
+title: 'Foreign NETSTAT.EXE behaviour from incident b104d10e'
+id: 529c9099-9038-5bb3-86eb-1912213754df
+status: experimental
+description: 'Bred by Mithridate from 2 seed events of incident b104d10e9ff0. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'
+author: 'Mithridate engine 0.4.2 (response seed 1)'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains: '-ano'
+  selection_alt1:
+    - OriginalFileName: 'netstat.exe'
+    - CommandLine|contains: 'netstat'
+  condition: selection and selection_alt1
+falsepositives:
+  - 'None in benign training events (negative selection). Holdout results are in the certificate.'
+level: medium

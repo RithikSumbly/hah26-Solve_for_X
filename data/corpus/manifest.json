@@ -1,0 +1,999 @@
+{
+  "generated_utc": "2026-11-29T18:55:49Z",
+  "files": {
+    "benign.train.jsonl": {
+      "kind": "benign",
+      "split": "train",
+      "ship": true,
+      "events": 6141,
+      "events_with_repeat_counts": 7736,
+      "sha256": "d30d00434c01102cb04774922c30a8cac84865f95f8936dc43317c8ed5a42e65",
+      "source_url": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/all-evtx.tgz",
+      "licence": "Apache-2.0 (NextronSystems/evtx-baseline; donated lab hosts, see data/README.md)",
+      "hosts": [
+        "Logs_Client",
+        "Logs_Win11",
+        "win2022-0-20348-azure",
+        "win7-x86"
+      ],
+      "label_derivation": "label benign by provenance: Sysmon EID1 from clean-install goodware EVTX captured with install of normal software plus basic user interaction. No attack was run on these hosts per the donor README. Not verified event by event.",
+      "dedupe": "exact duplicates on Image,CommandLine,ParentImage,ParentCommandLine,User,IntegrityLevel,CurrentDirectory collapsed per host; first occurrence kept; extra field _count holds the number of raw occurrences",
+      "caveats": [
+        "lab and VM captures lasting 1 to 9 hours each, not production traffic; do not claim a production false-positive rate",
+        "host-level split: holdout hosts are different machines and OS builds from train hosts",
+        "installer and admin activity (msiexec, powershell, sc, reg) is present and can trip broad rules; that is real benign behaviour, kept on purpose",
+        "unique events only are kept, so n here is the number of distinct behaviours, a conservative n for the 3/n bound"
+      ]
+    },
+    "benign.holdout.jsonl": {
+      "kind": "benign",
+      "split": "holdout",
+      "ship": true,
+      "events": 6313,
+      "events_with_repeat_counts": 7356,
+      "sha256": "d5251fb5c56c74f993e509f2c09de87e343e83a2e2e19527ac816edaf5983069",
+      "source_url": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/all-evtx.tgz",
+      "licence": "Apache-2.0 (NextronSystems/evtx-baseline; donated lab hosts, see data/README.md)",
+      "hosts": [
+        "Logs_Win11_2023",
+        "Win2022-AD",
+        "win2022-evtx"
+      ],
+      "label_derivation": "label benign by provenance: Sysmon EID1 from clean-install goodware EVTX captured with install of normal software plus basic user interaction. No attack was run on these hosts per the donor README. Not verified event by event.",
+      "dedupe": "exact duplicates on Image,CommandLine,ParentImage,ParentCommandLine,User,IntegrityLevel,CurrentDirectory collapsed per host; first occurrence kept; extra field _count holds the number of raw occurrences",
+      "caveats": [
+        "lab and VM captures lasting 1 to 9 hours each, not production traffic; do not claim a production false-positive rate",
+        "host-level split: holdout hosts are different machines and OS builds from train hosts",
+        "installer and admin activity (msiexec, powershell, sc, reg) is present and can trip broad rules; that is real benign behaviour, kept on purpose",
+        "unique events only are kept, so n here is the number of distinct behaviours, a conservative n for the 3/n bound"
+      ]
+    },
+    "attacks/T1059.001__encoded-powershell.jsonl": {
+      "kind": "attack",
+      "technique": "T1059.001",
+      "ship": true,
+      "events": 1,
+      "sha256": "90dfa3c81dda11282144ce08e350ea79f649286cddbbd1508a6dc7283ee369ca",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1059.001/encoded_powershell/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1059.001/encoded_powershell/windows-sysmon.log",
+      "source_eid1_rows": 64,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)powershell.*\\\\s[-/](e|ec|en|enc|enco|encod|encode|encoded|encodedc\\\\w*)\\\\s+[A-Za-z0-9+/=]{20,}'. powershell with -enc and a base64 payload. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1059.001__download-cradle.jsonl": {
+      "kind": "attack",
+      "technique": "T1059.001",
+      "ship": true,
+      "events": 30,
+      "sha256": "5406cd9febeda0d2c546d1a1f22d2348313413d1a89902252b7ee9a877f77b69",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1059.001/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1059.001/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 406,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)DownloadString|DownloadFile|Net\\\\.WebClient|Invoke-WebRequest|\\\\biwr\\\\b|FromBase64String|ServerXmlHttp|Net\\\\.Sockets' and not '(?i)Install-Atomic|invoke-atomicredteam|Test-Path C:\\\\\\\\AtomicRedTea'. powershell download cradles and in-memory script execution; excludes Atomic Red Team installer commands. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1059.001__encoded-hidden-powershell.jsonl": {
+      "kind": "attack",
+      "technique": "T1059.001",
+      "ship": true,
+      "events": 60,
+      "sha256": "ae8efefd219a16c887f4645a7f3f6beabeeda0cd9a05917adf041d373253113d",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1059.001/hidden_powershell/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1059.001/hidden_powershell/windows-sysmon.log",
+      "source_eid1_rows": 694,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)powershell.*(-encodedcommand|\\\\s-enc\\\\s|-window\\\\w*\\\\s+-?hidden)'. powershell -EncodedCommand / hidden window, plus cmd /C wrapper rows whose command line carries the same. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1059.001__obfuscated-powershell.jsonl": {
+      "kind": "attack",
+      "technique": "T1059.001",
+      "ship": true,
+      "events": 23,
+      "sha256": "4034fac4712af8835e9781707f1c924bd6ec6f46f708d6cf5943ca05056b6309",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1059.001/obfuscated_powershell/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1059.001/obfuscated_powershell/windows-sysmon.log",
+      "source_eid1_rows": 1261,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)powershell.*(-encodedcommand|\\\\)\\\\.replace\\\\(|\\\\[char\\\\]|-join)'. Invoke-Obfuscation style command lines: -EncodedCommand, .Replace, [char], -join. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1218.011__rundll32-mshtml-and-dll.jsonl": {
+      "kind": "attack",
+      "technique": "T1218.011",
+      "ship": true,
+      "events": 33,
+      "sha256": "c90477d32025655f068d09a238649846575267f08c46a15ca0b31a224a2ce8eb",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1218.011/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1218.011/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 491,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)rundll32'. any process whose image or command line names rundll32 (includes the cmd.exe /c wrapper). All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1218.005__mshta.jsonl": {
+      "kind": "attack",
+      "technique": "T1218.005",
+      "ship": true,
+      "events": 39,
+      "sha256": "39d6cbacd5ace2a426405bef3d7f6581b33bee687363909a5e4c221be4c3d3ef",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1218.005/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1218.005/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 261,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)mshta'. any process whose image or command line names mshta. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1218.010__regsvr32-scrobj.jsonl": {
+      "kind": "attack",
+      "technique": "T1218.010",
+      "ship": true,
+      "events": 26,
+      "sha256": "6f91d37f25c02e16490eeb0edeb03133c3b5a818f1a237d0c1657f7b45698970",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1218.010/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1218.010/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 106,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)regsvr32'. any process whose image or command line names regsvr32 (incl. renamed notregsvr32). All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1105__certutil-urlcache.jsonl": {
+      "kind": "attack",
+      "technique": "T1105",
+      "ship": true,
+      "events": 15,
+      "sha256": "14e057411564b2adb370383927daaea8b34d5ab99f1b977beff723c82dcbab42",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1105/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1105/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 63,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)certutil[^\\\\n]*(urlcache|verifyctl|/url)'. certutil download variants (incl. Unicode dash variants). All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1140__certutil-decode.jsonl": {
+      "kind": "attack",
+      "technique": "T1140",
+      "ship": true,
+      "events": 6,
+      "sha256": "ffe5b684440140908a95cd60da6665ca59b050d2d87ac8015f0a1c0f8626cbc0",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1140/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1140/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 42,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)certutil'. certutil encode/decode. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1047__wmic-atomics.jsonl": {
+      "kind": "attack",
+      "technique": "T1047",
+      "ship": true,
+      "events": 16,
+      "sha256": "bcdc0bbae6f3d41d18185e2b28eefdd684d15be1c8832ea9293d2df47d9f0c31",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1047/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1047/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 348,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)wmic' and not '(?i)amazon-ssm-agent'. any wmic process (includes discovery wmic); excludes calls whose parent is the lab SSM agent. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1053.005__schtasks-create.jsonl": {
+      "kind": "attack",
+      "technique": "T1053.005",
+      "ship": true,
+      "events": 14,
+      "sha256": "c47f208b09f958436210dfadc57e8bba088ab11b4c8097d6165cefc57e531091",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1053.005/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1053.005/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 345,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)schtasks'. any schtasks process (create, delete, change). All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1003.001__lsass-dump.jsonl": {
+      "kind": "attack",
+      "technique": "T1003.001",
+      "ship": true,
+      "events": 17,
+      "sha256": "85ab03ee8095bd3a87450086aba5f160680b5cd1d905c9f5cabb3fc8e38bd3de",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1003.001/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1003.001/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 421,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)comsvcs|procdump|mimikatz|sekurlsa|lsass[._]?(dump|\\\\.dmp|-c)|-ma\\\\s+lsass' and not '(?i)Install-Atomic|Test-Path C:\\\\\\\\AtomicRedTea|Invoke-WebRequest|^C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\lsass\\\\.exe '. LSASS dump via comsvcs MiniDump, procdump, mimikatz minidump. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1070.001__wevtutil-clear.jsonl": {
+      "kind": "attack",
+      "technique": "T1070.001",
+      "ship": true,
+      "events": 3,
+      "sha256": "c4aa1fd5b01c5f8c31b397bcb58414237dcd02fa842fc31e422b919c10d76ef4",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1070.001/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1070.001/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 340,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)wevtutil|Clear-EventLog|Remove-EventLog'. event log clearing. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1490__shadow-copy-delete.jsonl": {
+      "kind": "attack",
+      "technique": "T1490",
+      "ship": true,
+      "events": 12,
+      "sha256": "e6ace854e8e2735d097f1030ef9d5748e5aa37073b1317e31cf5a1bcd75590ec",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1490/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1490/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 25,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)vssadmin|shadowcopy|wbadmin|bcdedit'. inhibit system recovery: vssadmin, wmic shadowcopy, wbadmin, bcdedit. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1562.001__defender-tamper.jsonl": {
+      "kind": "attack",
+      "technique": "T1562.001",
+      "ship": true,
+      "events": 4,
+      "sha256": "b2cf8e3d697c8e4e187ee7ed2b4c37bda99e0f51c8be17ead5e7c5d0eb3138db",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1562.001/defender_exclusion_sysmon/sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1562.001/defender_exclusion_sysmon/sysmon.log",
+      "source_eid1_rows": 230,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)MpPreference'. Add-MpPreference/Set-MpPreference exclusions. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1562.001__defender-disable-atomics.jsonl": {
+      "kind": "attack",
+      "technique": "T1562.001",
+      "ship": true,
+      "events": 21,
+      "sha256": "1e59e27e926fefc3aa5b40ddd94b8827b3d95e607258ed94a8b55059fbc119e2",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1562.001/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1562.001/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 298,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)MpPreference|windefend|Windows Defender|sc\\\\s+(stop|config)|DisableAntiSpyware|MpCmdRun' and not '(?i)Install-Atomic|Test-Path C:\\\\\\\\AtomicRedTea'. defender and security tool disabling via sc, reg, schtasks, powershell. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1548.002__uac-bypass-fodhelper-eventvwr.jsonl": {
+      "kind": "attack",
+      "technique": "T1548.002",
+      "ship": true,
+      "events": 20,
+      "sha256": "91fdaa59d961e8cc8e34ced477822fe4a0b97034109870aa86dc7f834b62eaa4",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1548.002/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1548.002/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 371,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)fodhelper|eventvwr|ComputerDefaults|sdclt|ms-settings|mscfile'. auto-elevating binaries and their hijacked registry keys. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1197__bitsadmin.jsonl": {
+      "kind": "attack",
+      "technique": "T1197",
+      "ship": true,
+      "events": 9,
+      "sha256": "339e012a3211b51728106c426937308ce0b11f3216c25c272229087acf51f654",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1197/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1197/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 130,
+      "dropped_synthetic_rows": 2,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)bitsadmin|BitsTransfer'. BITS jobs; two 2026-dated rows with example.invalid dropped as synthetic. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1036.003__renamed-system-binary.jsonl": {
+      "kind": "attack",
+      "technique": "T1036.003",
+      "ship": true,
+      "events": 7,
+      "sha256": "5df99ec8400056904b44298e304844661ae45c3495aa9ba4a40968b68fa3c201",
+      "source_url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1036.003/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0 (splunk/attack_data)",
+      "source_id": "splunk:T1036.003/atomic_red_team/windows-sysmon.log",
+      "source_eid1_rows": 385,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex 'MASQ'. OriginalFileName is a system interpreter/LOLBin but Image is outside System32/SysWOW64/Program Files; or a system process name run from a user-writable path. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1003.001__otrf-comsvcs-minidump.jsonl": {
+      "kind": "attack",
+      "technique": "T1003.001",
+      "ship": true,
+      "events": 1,
+      "sha256": "f35533e5baaaf4839379704e725b6cef1e332d5428e10f20f66a5ac85de8954a",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip",
+      "licence": "MIT (OTRF/Security-Datasets)",
+      "source_id": "otrf:credential_access/host/psh_lsass_memory_dump_comsvcs.zip",
+      "source_eid1_rows": 1,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)comsvcs'. OTRF SDWIN-201018195009; rundll32 comsvcs.dll MiniDump. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1197__otrf-bitsadmin-download.jsonl": {
+      "kind": "attack",
+      "technique": "T1197",
+      "ship": true,
+      "events": 1,
+      "sha256": "1107e34ad228e473b6b6a1da18a088fbf6149e2386c8a008a7cf14b2ab929b76",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/cmd_bitsadmin_download_psh_script.zip",
+      "licence": "MIT (OTRF/Security-Datasets)",
+      "source_id": "otrf:defense_evasion/host/cmd_bitsadmin_download_psh_script.zip",
+      "source_eid1_rows": 2,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)bitsadmin'. OTRF SDWIN-201023023651. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1548.002__otrf-fodhelper.jsonl": {
+      "kind": "attack",
+      "technique": "T1548.002",
+      "ship": true,
+      "events": 2,
+      "sha256": "d60d1876c42773b81fe31db9238c4ecd462203a54caf67daae514e3d1d9873da",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip",
+      "licence": "MIT (OTRF/Security-Datasets)",
+      "source_id": "otrf:privilege_escalation/host/empire_uac_shellapi_fodhelper.zip",
+      "source_eid1_rows": 18,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)fodhelper|ms-settings'. OTRF SDWIN-200904032946 Empire fodhelper UAC bypass. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1218.005__otrf-mshta-vbscript-hta.jsonl": {
+      "kind": "attack",
+      "technique": "T1218.005",
+      "ship": true,
+      "events": 1,
+      "sha256": "940e362afa97c247a86a5dff8fbdf3ca2c2bfa49f5d61a50632ef9ca370fc83d",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip",
+      "licence": "MIT (OTRF/Security-Datasets)",
+      "source_id": "otrf:defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip",
+      "source_eid1_rows": 3,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)mshta'. OTRF SDWIN-201022025808. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1218.005__otrf-mshta-javascript-sct.jsonl": {
+      "kind": "attack",
+      "technique": "T1218.005",
+      "ship": true,
+      "events": 1,
+      "sha256": "47795dc78f63ce01484e65019f3bcc062139b9d6959c31ea2baf630efaeeeabd",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/cmd_mshta_javascript_getobject_sct.zip",
+      "licence": "MIT (OTRF/Security-Datasets)",
+      "source_id": "otrf:defense_evasion/host/cmd_mshta_javascript_getobject_sct.zip",
+      "source_eid1_rows": 5,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)mshta'. OTRF SDWIN-201022022144. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1218.010__otrf-regsvr32-sct.jsonl": {
+      "kind": "attack",
+      "technique": "T1218.010",
+      "ship": true,
+      "events": 1,
+      "sha256": "29d3971d0722fdac48a3855aba3d7cbee2f208442313e8349ba8bfc84c12008b",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/empire_launcher_sct_regsvr32.zip",
+      "licence": "MIT (OTRF/Security-Datasets)",
+      "source_id": "otrf:defense_evasion/host/empire_launcher_sct_regsvr32.zip",
+      "source_eid1_rows": 7,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)regsvr32|scrobj'. OTRF SDWIN-200721232741 Empire regsvr32 launcher. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1218.003__otrf-cmstp-uac.jsonl": {
+      "kind": "attack",
+      "technique": "T1218.003",
+      "ship": true,
+      "events": 1,
+      "sha256": "09ec4f4e0155357e509d19a7ad25fd868969bc31dd777945d80756e4435532dc",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/psh_cmstp_execution_bypassuac.zip",
+      "licence": "MIT (OTRF/Security-Datasets)",
+      "source_id": "otrf:defense_evasion/host/psh_cmstp_execution_bypassuac.zip",
+      "source_eid1_rows": 5,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)cmstp'. OTRF SDWIN-201022015432. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1053.005__otrf-empire-schtasks.jsonl": {
+      "kind": "attack",
+      "technique": "T1053.005",
+      "ship": true,
+      "events": 1,
+      "sha256": "59ffa09987772db991bba2eb7a9cc8102830b8e9f1be744e148ce78cfd4b8e8c",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip",
+      "licence": "MIT (OTRF/Security-Datasets)",
+      "source_id": "otrf:persistence/host/empire_schtasks_creation_execution_elevated_user.zip",
+      "source_eid1_rows": 216,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)schtasks'. OTRF SDWIN-200921175806. All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "attacks/T1047__otrf-wmic-xsl.jsonl": {
+      "kind": "attack",
+      "technique": "T1047",
+      "ship": true,
+      "events": 1,
+      "sha256": "a0d13ad2a505218266db37d5890afa66556e5009bd5abc903527a8c80a8e3cc5",
+      "source_url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/wmic_remote_xsl_jscript.zip",
+      "licence": "MIT (OTRF/Security-Datasets)",
+      "source_id": "otrf:defense_evasion/host/wmic_remote_xsl_jscript.zip",
+      "source_eid1_rows": 6,
+      "dropped_synthetic_rows": 0,
+      "label_derivation": "Sysmon EID1 rows from the source log kept when Image+CommandLine match regex '(?i)wmic'. OTRF SDWIN-201017061100 (T1220 XSL via wmic; process-creation shape is wmic /format:). All other EID1 rows of the file are discarded from the attack file.",
+      "caveats": [
+        "lab telemetry from scripted tests (Atomic Red Team / Empire / Covenant), not real intrusions",
+        "evidence regex can include benign setup commands that name the same binary and can miss child processes that do not name it",
+        "technique tag comes from the dataset folder, not from per-event analyst review",
+        "later rows in this file might still be lab noise if a command line happens to match; events within one file share a host and a few minutes of clock"
+      ]
+    },
+    "unknown.background.jsonl": {
+      "kind": "unknown",
+      "ship": false,
+      "events": 1284,
+      "sha256": "ff49479b91b0441efb3e6980deb6e841718d78c225c95e67388fc3b2ca48acdb",
+      "source_url": "multiple (splunk/attack_data and OTRF/Security-Datasets files listed under attacks)",
+      "licence": "Apache-2.0 / MIT",
+      "label_derivation": "EID1 rows from the attack source files that did NOT match the technique evidence regex, deduped on Image,CommandLine,ParentImage,ParentCommandLine,User,IntegrityLevel,CurrentDirectory",
+      "caveats": [
+        "CONTAMINATED: lab hosts that were running attacks at the time; rows can be attack, test harness or Splunk forwarder noise. Label is unknown on purpose.",
+        "never use as benign holdout or in a false-positive count; optional extra diversity for a novelty baseline only",
+        "not shipped to the browser"
+      ]
+    }
+  },
+  "sources": {
+    "evtx-baseline:Logs_Client": {
+      "url": "https://github.com/NextronSystems/evtx-baseline",
+      "release": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/all-evtx.tgz",
+      "licence": "Apache-2.0",
+      "host": "Logs_Client",
+      "archive_sha256": "4bbdd0db6b5dbd5025caf338eec90e2c041b6538911cf2ae40313580c24d45b0",
+      "split": "train",
+      "desc": "Windows 10 client (donated by phantinuss, Feb 2022)",
+      "raw_eid1": 2215,
+      "unique": 1894,
+      "first": "2022-02-08 11:41:19.334",
+      "last": "2022-02-08 12:45:09.570",
+      "computers": [
+        "DESKTOP-A8CALR3"
+      ],
+      "with_OriginalFileName": 1894
+    },
+    "evtx-baseline:Logs_Win11": {
+      "url": "https://github.com/NextronSystems/evtx-baseline",
+      "release": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/all-evtx.tgz",
+      "licence": "Apache-2.0",
+      "host": "Logs_Win11",
+      "archive_sha256": "4bbdd0db6b5dbd5025caf338eec90e2c041b6538911cf2ae40313580c24d45b0",
+      "split": "train",
+      "desc": "Windows 11 client (donated by frack113, Mar 2022)",
+      "raw_eid1": 2245,
+      "unique": 1543,
+      "first": "2022-03-01 16:52:00.283",
+      "last": "2022-03-02 18:26:41.590",
+      "computers": [
+        "DESKTOP-6D0DBMB"
+      ],
+      "with_OriginalFileName": 1543
+    },
+    "evtx-baseline:win2022-0-20348-azure": {
+      "url": "https://github.com/NextronSystems/evtx-baseline",
+      "release": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/all-evtx.tgz",
+      "licence": "Apache-2.0",
+      "host": "win2022-0-20348-azure",
+      "archive_sha256": "4bbdd0db6b5dbd5025caf338eec90e2c041b6538911cf2ae40313580c24d45b0",
+      "split": "train",
+      "desc": "Windows Server 2022 Azure VM (donated by Neo23x0, Sep 2022)",
+      "raw_eid1": 2617,
+      "unique": 2181,
+      "first": "2022-09-18 09:32:11.657",
+      "last": "2022-09-18 14:14:33.348",
+      "computers": [
+        "Agamemnon"
+      ],
+      "with_OriginalFileName": 2181
+    },
+    "evtx-baseline:win7-x86": {
+      "url": "https://github.com/NextronSystems/evtx-baseline",
+      "release": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/all-evtx.tgz",
+      "licence": "Apache-2.0",
+      "host": "win7-x86",
+      "archive_sha256": "4bbdd0db6b5dbd5025caf338eec90e2c041b6538911cf2ae40313580c24d45b0",
+      "split": "train",
+      "desc": "Windows 7 x86 (donated by pH-T, Apr 2022)",
+      "raw_eid1": 659,
+      "unique": 523,
+      "first": "2022-04-04 11:18:32.549",
+      "last": "2022-04-04 12:48:01.004",
+      "computers": [
+        "evtx-PC"
+      ],
+      "with_OriginalFileName": 523
+    },
+    "evtx-baseline:Logs_Win11_2023": {
+      "url": "https://github.com/NextronSystems/evtx-baseline",
+      "release": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/all-evtx.tgz",
+      "licence": "Apache-2.0",
+      "host": "Logs_Win11_2023",
+      "archive_sha256": "4bbdd0db6b5dbd5025caf338eec90e2c041b6538911cf2ae40313580c24d45b0",
+      "split": "holdout",
+      "desc": "Windows 11 dev eval VM (donated by nasbench, Nov 2023)",
+      "raw_eid1": 2323,
+      "unique": 1760,
+      "first": "2023-11-05 22:52:27.152",
+      "last": "2023-11-06 02:04:12.487",
+      "computers": [
+        "WinDev2310Eval"
+      ],
+      "with_OriginalFileName": 1760
+    },
+    "evtx-baseline:Win2022-AD": {
+      "url": "https://github.com/NextronSystems/evtx-baseline",
+      "release": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/all-evtx.tgz",
+      "licence": "Apache-2.0",
+      "host": "Win2022-AD",
+      "archive_sha256": "4bbdd0db6b5dbd5025caf338eec90e2c041b6538911cf2ae40313580c24d45b0",
+      "split": "holdout",
+      "desc": "Windows Server 2022 Active Directory DC (donated by frack113, Apr 2022)",
+      "raw_eid1": 3759,
+      "unique": 3308,
+      "first": "2022-04-07 08:10:57.318",
+      "last": "2022-04-07 17:41:19.611",
+      "computers": [
+        "WIN-FPV0DSIC9O6",
+        "WIN-FPV0DSIC9O6.sigma.fr"
+      ],
+      "with_OriginalFileName": 3308
+    },
+    "evtx-baseline:win2022-evtx": {
+      "url": "https://github.com/NextronSystems/evtx-baseline",
+      "release": "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/all-evtx.tgz",
+      "licence": "Apache-2.0",
+      "host": "win2022-evtx",
+      "archive_sha256": "4bbdd0db6b5dbd5025caf338eec90e2c041b6538911cf2ae40313580c24d45b0",
+      "split": "holdout",
+      "desc": "Windows Server 2022 (donated by Neo23x0, Apr 2022)",
+      "raw_eid1": 1274,
+      "unique": 1245,
+      "first": "2022-04-04 13:11:10.581",
+      "last": "2022-04-04 14:09:37.911",
+      "computers": [
+        "WIN-TKC15D7KHUR"
+      ],
+      "with_OriginalFileName": 1245
+    },
+    "splunk:T1059.001/encoded_powershell/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1059.001/encoded_powershell/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "b9c8438a0d8cd62714a38ed093fc583c3318d1cac768c6513ad40a3b8203fd05"
+    },
+    "splunk:T1059.001/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1059.001/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "8f71b2a0ef81892551cd6a9ad115b8ec5c42d9f2071547b064c496511898c4e9"
+    },
+    "splunk:T1059.001/hidden_powershell/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1059.001/hidden_powershell/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "bac9c10fe7ae07c2ede09014c44f92df074055d9764a92cde4161c0c8e19ef96"
+    },
+    "splunk:T1059.001/obfuscated_powershell/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1059.001/obfuscated_powershell/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "70d3c6982eb05a2897b9e4adcba25da2a5f1fbfbf07eca373cf4ca0c063f56a3"
+    },
+    "splunk:T1218.011/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1218.011/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "0805f7d8a89371dee4f75c001ef11574c2d759d91626c1625bca7c9174cfe29f"
+    },
+    "splunk:T1218.005/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1218.005/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "9cd448deed170bd087c9cf2ca7cd2e7d4bc9ce60b13b254b2d39e858e7b020b4"
+    },
+    "splunk:T1218.010/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1218.010/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "b0d914a6318d8f6bb663430890ae71c1b3b462a5f698c0a3ff87552697dc40b7"
+    },
+    "splunk:T1105/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1105/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "bd6bbf7884f44274988d159bcb3249505dc53623e551892b54a3fc87db06e18c"
+    },
+    "splunk:T1140/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1140/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "efe6db0ed29613b6374d3e57837c322d701290db3e29fd540e74dc7be3babb20"
+    },
+    "splunk:T1047/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1047/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "64651720e10813aa57d0f25ce149005ab06039b1974dbc09818b1fb45fbbc196"
+    },
+    "splunk:T1053.005/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1053.005/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "d346ab6c75b3151217dfc2c4c166c951fc16d68c31b7d5a8f3e577d9545ff9f0"
+    },
+    "splunk:T1003.001/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1003.001/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "a1905850598f1e943708c3329190e29c6cb046389c1575cb2afd6369b5f269f1"
+    },
+    "splunk:T1070.001/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1070.001/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "58a5e3465bdced284a1c0b625063c539be77beca8f9921e29238bbdc4d26de11"
+    },
+    "splunk:T1490/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1490/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "b2d2d3e6a15185fa73e7ace39dd57a3d499f65a462f7101b215161e1ccbb8e96"
+    },
+    "splunk:T1562.001/defender_exclusion_sysmon/sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1562.001/defender_exclusion_sysmon/sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "9898052d0f26516f344af733a7f58bcfe863848cdf1195549d94737c350bcd28"
+    },
+    "splunk:T1562.001/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1562.001/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "696e1d2800d215e13c8f1ea5252cf2c2118e1018c1cacda82c041fdbeeac403d"
+    },
+    "splunk:T1548.002/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1548.002/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "9871d7c2b348af4d9af6cb48797509f6a9567b15ea6dbaf0b622c9ca0c9fac0a"
+    },
+    "splunk:T1197/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1197/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "814d5b4e9d6f76d90fc2f08c12427557596080813cf042de4adbcf97cf47a6ac"
+    },
+    "splunk:T1036.003/atomic_red_team/windows-sysmon.log": {
+      "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1036.003/atomic_red_team/windows-sysmon.log",
+      "licence": "Apache-2.0",
+      "sha256_local_file": "c9e2c2d4c29fa0e6054617b0743cb2574b28aa03a6560d80e4a66a4ee607aa75"
+    },
+    "otrf:credential_access/host/psh_lsass_memory_dump_comsvcs.zip": {
+      "url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip",
+      "licence": "MIT",
+      "sha256_local_file": "0af9e920220d746432f0972be83ad057629695540aecd68c15869d190786e1ae"
+    },
+    "otrf:defense_evasion/host/cmd_bitsadmin_download_psh_script.zip": {
+      "url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/cmd_bitsadmin_download_psh_script.zip",
+      "licence": "MIT",
+      "sha256_local_file": "8fb7bc9f3d82f672dc39a55e50006137aa540c4a9860acdcc5d08a4fd609b594"
+    },
+    "otrf:privilege_escalation/host/empire_uac_shellapi_fodhelper.zip": {
+      "url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip",
+      "licence": "MIT",
+      "sha256_local_file": "b8cc7aae826f5e4aea3ea47b2b6db69b062c39201de8de9621d5081622d3c504"
+    },
+    "otrf:defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip": {
+      "url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip",
+      "licence": "MIT",
+      "sha256_local_file": "f5f700bc986bbe73edcc209754b28a3e0ad38c56877f7fc5ed6fd04bc036d9f4"
+    },
+    "otrf:defense_evasion/host/cmd_mshta_javascript_getobject_sct.zip": {
+      "url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/cmd_mshta_javascript_getobject_sct.zip",
+      "licence": "MIT",
+      "sha256_local_file": "976a705690dcc296ba132b9cd594c004265911e9e40d402c879dd06eddbbc057"
+    },
+    "otrf:defense_evasion/host/empire_launcher_sct_regsvr32.zip": {
+      "url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/empire_launcher_sct_regsvr32.zip",
+      "licence": "MIT",
+      "sha256_local_file": "abeb5c52c75286386e5eb999d7423d738a624191f4a95fb62694b471a10b2dab"
+    },
+    "otrf:defense_evasion/host/psh_cmstp_execution_bypassuac.zip": {
+      "url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/psh_cmstp_execution_bypassuac.zip",
+      "licence": "MIT",
+      "sha256_local_file": "a653c698e8f779261ba0b3ac92bd604d4abe3a510cda8ab1f5ccdd421d013d4c"
+    },
+    "otrf:persistence/host/empire_schtasks_creation_execution_elevated_user.zip": {
+      "url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip",
+      "licence": "MIT",
+      "sha256_local_file": "74662dc5c52f4ac2fc9dcb336bae7fb4e101217169c65adf5784b03015501d3b"
+    },
+    "otrf:defense_evasion/host/wmic_remote_xsl_jscript.zip": {
+      "url": "https://github.com/OTRF/Security-Datasets/blob/master/datasets/atomic/windows/defense_evasion/host/wmic_remote_xsl_jscript.zip",
+      "licence": "MIT",
+      "sha256_local_file": "f5766221059189dafc8b826abeecd46708bb8e5b21a480ecad6aa0a37f382320"
+    }
+  },
+  "notes": [
+    "QUARANTINED splunk/attack_data datasets/attack_techniques/T1059.001/msix_powershell/windows-sysmon.log: rows use placeholder hosts (DESKTOP-ABC123.contoso.local), placeholder hashes (SHA1=1A2B3C4D...) and placeholder GUIDs; not real telemetry",
+    "DROPPED synthetic-looking rows (regex example\\.invalid|contoso\\.local|1A2B3C4D5E6F|a1b2c3d4-e5f6-7890): e.g. two T1197 rows dated 2026-11-11 with example.invalid in the Splunk file, which postdate the lab captures of 2021"
+  ],
+  "benign_stats": {
+    "Logs_Client": {
+      "split": "train",
+      "desc": "Windows 10 client (donated by phantinuss, Feb 2022)",
+      "raw_eid1": 2215,
+      "unique": 1894,
+      "first": "2022-02-08 11:41:19.334",
+      "last": "2022-02-08 12:45:09.570",
+      "computers": [
+        "DESKTOP-A8CALR3"
+      ],
+      "with_OriginalFileName": 1894
+    },
+    "Logs_Win11": {
+      "split": "train",
+      "desc": "Windows 11 client (donated by frack113, Mar 2022)",
+      "raw_eid1": 2245,
+      "unique": 1543,
+      "first": "2022-03-01 16:52:00.283",
+      "last": "2022-03-02 18:26:41.590",
+      "computers": [
+        "DESKTOP-6D0DBMB"
+      ],
+      "with_OriginalFileName": 1543
+    },
+    "win2022-0-20348-azure": {
+      "split": "train",
+      "desc": "Windows Server 2022 Azure VM (donated by Neo23x0, Sep 2022)",
+      "raw_eid1": 2617,
+      "unique": 2181,
+      "first": "2022-09-18 09:32:11.657",
+      "last": "2022-09-18 14:14:33.348",
+      "computers": [
+        "Agamemnon"
+      ],
+      "with_OriginalFileName": 2181
+    },
+    "win7-x86": {
+      "split": "train",
+      "desc": "Windows 7 x86 (donated by pH-T, Apr 2022)",
+      "raw_eid1": 659,
+      "unique": 523,
+      "first": "2022-04-04 11:18:32.549",
+      "last": "2022-04-04 12:48:01.004",
+      "computers": [
+        "evtx-PC"
+      ],
+      "with_OriginalFileName": 523
+    },
+    "Logs_Win11_2023": {
+      "split": "holdout",
+      "desc": "Windows 11 dev eval VM (donated by nasbench, Nov 2023)",
+      "raw_eid1": 2323,
+      "unique": 1760,
+      "first": "2023-11-05 22:52:27.152",
+      "last": "2023-11-06 02:04:12.487",
+      "computers": [
+        "WinDev2310Eval"
+      ],
+      "with_OriginalFileName": 1760
+    },
+    "Win2022-AD": {
+      "split": "holdout",
+      "desc": "Windows Server 2022 Active Directory DC (donated by frack113, Apr 2022)",
+      "raw_eid1": 3759,
+      "unique": 3308,
+      "first": "2022-04-07 08:10:57.318",
+      "last": "2022-04-07 17:41:19.611",
+      "computers": [
+        "WIN-FPV0DSIC9O6",
+        "WIN-FPV0DSIC9O6.sigma.fr"
+      ],
+      "with_OriginalFileName": 3308
+    },
+    "win2022-evtx": {
+      "split": "holdout",
+      "desc": "Windows Server 2022 (donated by Neo23x0, Apr 2022)",
+      "raw_eid1": 1274,
+      "unique": 1245,
+      "first": "2022-04-04 13:11:10.581",
+      "last": "2022-04-04 14:09:37.911",
+      "computers": [
+        "WIN-TKC15D7KHUR"
+      ],
+      "with_OriginalFileName": 1245
+    }
+  },
+  "rules": {
+    "path": "data/rules/sigmahq",
+    "count": 1193,
+    "commit": "ddf1d4f87fd283513ac1dbf7e178c8a4064047df",
+    "licence": "DRL 1.1"
+  },
+  "totals": {
+    "benign_train": 6141,
+    "benign_holdout": 6313,
+    "attack_files": 28,
+    "attack_events": 366,
+    "attack_techniques": [
+      "T1003.001",
+      "T1036.003",
+      "T1047",
+      "T1053.005",
+      "T1059.001",
+      "T1070.001",
+      "T1105",
+      "T1140",
+      "T1197",
+      "T1218.003",
+      "T1218.005",
+      "T1218.010",
+      "T1218.011",
+      "T1490",
+      "T1548.002",
+      "T1562.001"
+    ]
+  },
+  "rejected_sources": [
+    {
+      "name": "WinLOLBIN-GT (Zenodo 20533434, CC-BY-4.0)",
+      "reason": "Opened the 500-row benign sample. Rows are generated: LOLBAS catalogue commands with fabricated hosts (CONTOSO), templated rationale text, implausible parent/child pairs (Visio.exe /help from excel.exe, rcsi.exe from services.exe). Not captured telemetry. Rejected to honour the no-synthetic rule."
+    },
+    {
+      "name": "Zenodo 24288523 cross-platform ransomware benign runs (CC-BY-4.0)",
+      "reason": "Sysmon process tree per run is about 5 KB of one scripted workload on one VM; not worth 2 GB."
+    },
+    {
+      "name": "COMISET (Zenodo 15375146)",
+      "reason": "31 GB single deflate stream of Elastic JSON from real student hosts; no Sysmon EID1 in the first 97 MB; not downloadable selectively."
+    },
+    {
+      "name": "EVTX-ATTACK-SAMPLES (GPL-3.0)",
+      "reason": "Not used in this build. If used later it must be ship:false."
+    }
+  ]
+}

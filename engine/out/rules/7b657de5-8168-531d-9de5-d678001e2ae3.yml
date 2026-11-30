@@ -1,0 +1,19 @@
+title: 'Foreign cmd.exe behaviour from incident ac73142b'
+id: 7b657de5-8168-531d-9de5-d678001e2ae3
+status: experimental
+description: 'Bred by Mithridate from 1 seed event of incident ac73142bf18a. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'
+author: 'Mithridate engine 0.1.0 (response seed 1)'
+tags:
+  - attack.t1490
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains|all:
+        - 'bcdedit'
+        - 'bootstatuspolicy'
+  condition: selection
+falsepositives:
+  - 'None in benign training events (negative selection). Holdout results are in the certificate.'
+level: medium

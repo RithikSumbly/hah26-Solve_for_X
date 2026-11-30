@@ -1,0 +1,11 @@
+{
+  "seedRecallMin": 1,
+  "mutantRecallMin": 0.7,
+  "minMutantsTested": 30,
+  "requireEveryFamilyReported": true,
+  "holdoutHitsMax": 0,
+  "holdoutMinEvents": 1000,
+  "requireNewCoverage": true,
+  "runtimeShareMax": 0.05,
+  "_source": "Thresholds proposed in research/00-verdict.md and research/03-technique.md: 100% of seed events, at least 0.7 mutant recall with every family shown (N >= 30 mutants), 0 benign holdout hits with the rule-of-three bound printed, new coverage over SigmaHQ, under 5% added runtime. holdoutMinEvents is an engine proposal (the 1M-event bar in the verdict is for enforce, not shadow)."
+}

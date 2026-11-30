@@ -1,0 +1,23 @@
+title: 'Foreign netsh.exe behaviour from incident b46eb5d6'
+id: b00ff5ab-c425-5845-ac7d-85de5148f777
+status: experimental
+description: 'Bred by Mithridate from 1 seed event of incident b46eb5d6e322. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'
+author: 'Mithridate engine 0.4.2 (response seed 1)'
+tags:
+  - attack.t1016
+  - attack.t1069.001
+  - attack.t1069.002
+  - attack.t1082
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|re|i: 'i["^]{0,8}n["^]{0,8}t["^]{0,8}e["^]{0,8}r["^]{0,8}f["^]{0,8}a["^]{0,8}c["^]{0,8}e'
+  selection_alt1:
+    - OriginalFileName: 'netsh.exe'
+    - CommandLine|contains: 'netsh'
+  condition: selection and selection_alt1
+falsepositives:
+  - 'None in benign training events (negative selection). Holdout results are in the certificate.'
+level: medium

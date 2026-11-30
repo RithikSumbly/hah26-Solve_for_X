@@ -1,0 +1,24 @@
+{
+  "name": "mithridate-console",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mithridate operator console: the live response, rings, ledger and integrity, over the real service.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "e2e": "node --disable-warning=ExperimentalWarning test/e2e.ts",
+    "crawl": "node --disable-warning=ExperimentalWarning test/crawl.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "puppeteer-core": "25.17.0",
+    "redoc": "2.5.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  },
+  "dependencies": {
+    "mithridate-transparency": "file:../transparency"
+  }
+}

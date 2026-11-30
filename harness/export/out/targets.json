@@ -1,0 +1,74 @@
+{
+ "schema": "mithridate.export/1",
+ "versions": {
+  "pysigma": "1.5.1",
+  "pysigma-backend-splunk": "2.1.0",
+  "pysigma-backend-kusto": "1.0.1",
+  "pysigma-backend-elasticsearch": "2.1.1",
+  "pysigma-pipeline-sysmon": "2.0.0",
+  "pysigma-pipeline-windows": "2.0.1"
+ },
+ "targets": {
+  "splunk_spl": {
+   "language": "SPL",
+   "backend": "SplunkBackend",
+   "output_format": "default",
+   "pipeline": "<lambda>",
+   "packages": [
+    "pysigma-backend-splunk",
+    "pysigma-pipeline-sysmon"
+   ],
+   "note": "Splunk SPL; sysmon_pipeline (adds Sysmon source and EventCode) then splunk_windows_pipeline."
+  },
+  "kql_xdr": {
+   "language": "KQL",
+   "backend": "KustoBackend",
+   "output_format": "default",
+   "pipeline": "microsoft_xdr_pipeline",
+   "packages": [
+    "pysigma-backend-kusto"
+   ],
+   "note": "Microsoft Defender XDR advanced hunting, table DeviceProcessEvents (upstream: production-ready)."
+  },
+  "kql_sentinel_asim": {
+   "language": "KQL",
+   "backend": "KustoBackend",
+   "output_format": "default",
+   "pipeline": "sentinel_asim_pipeline",
+   "packages": [
+    "pysigma-backend-kusto"
+   ],
+   "note": "Microsoft Sentinel ASIM imProcessCreate (upstream: Beta)."
+  },
+  "es_lucene": {
+   "language": "Lucene",
+   "backend": "LuceneBackend",
+   "output_format": "default",
+   "pipeline": "ecs_windows",
+   "packages": [
+    "pysigma-backend-elasticsearch"
+   ],
+   "note": "Elasticsearch Lucene query string, ECS fields (ecs_windows)."
+  },
+  "es_esql": {
+   "language": "ES|QL",
+   "backend": "ESQLBackend",
+   "output_format": "default",
+   "pipeline": "ecs_windows",
+   "packages": [
+    "pysigma-backend-elasticsearch"
+   ],
+   "note": "Elasticsearch ES|QL, ECS fields (ecs_windows)."
+  },
+  "es_eql": {
+   "language": "EQL",
+   "backend": "EqlBackend",
+   "output_format": "default",
+   "pipeline": "ecs_windows",
+   "packages": [
+    "pysigma-backend-elasticsearch"
+   ],
+   "note": "Elasticsearch EQL, ECS fields (ecs_windows)."
+  }
+ }
+}

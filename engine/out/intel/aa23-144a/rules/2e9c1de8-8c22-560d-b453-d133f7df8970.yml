@@ -1,0 +1,21 @@
+title: 'Foreign netsh.exe behaviour from incident 84779d46'
+id: 2e9c1de8-8c22-560d-b453-d133f7df8970
+status: experimental
+description: 'Bred by Mithridate from 1 seed event of incident 84779d46929b. Destroyed on any hit against benign training events, then dosed with behaviour-preserving variants.'
+author: 'Mithridate engine 0.4.2 (response seed 1)'
+tags:
+  - attack.t1016
+  - attack.t1069.001
+  - attack.t1069.002
+  - attack.t1082
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|re|i: '(?:^|[\\/ \t"])netsh(?:\.exe)?"?[ \t]{1,8}firewall\b'
+    CommandLine|contains: 'firewall'
+  condition: selection
+falsepositives:
+  - 'None in benign training events (negative selection). Holdout results are in the certificate.'
+level: medium
